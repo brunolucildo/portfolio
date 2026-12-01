@@ -28,6 +28,7 @@ const slugs = [
   "prompt-test-framework",
   "lora-fine-tuning",
   "cnn-from-scratch",
+  "mini-gpt-from-scratch",
 ] as const;
 
 const omissions: Record<Locale, Record<string, string>> = {
@@ -59,6 +60,8 @@ const copy = {
     captions: {
       rag: "Example of the grounding report, as documented in the repository's README. The program prints in Portuguese; the answer and the excerpts are omitted.",
       cnn: "Training log of the saved model, trimmed to a few epochs. Accuracy is shown as counts: the original log prints percentages. The program prints in English.",
+      miniGpt:
+        "Training log of the saved model, as recorded in the repository, with nothing trimmed. The program prints in English.",
       judgeTerminal:
         "Output of the verifier calibration, rebuilt from the saved results file: the program's own table format filled with the stored values. Percentage columns are shown as counts. The file name shown is the saved one; the program prints a name with date and time. The program prints in Portuguese.",
       consistencyTerminal:
@@ -138,6 +141,8 @@ const copy = {
     captions: {
       rag: "Exemplo do relatório de fundamentação, como documentado no README do repositório. O programa imprime em português; a resposta e os trechos foram omitidos.",
       cnn: "Registro do treino do modelo salvo, reduzido a algumas épocas. O acerto aparece como contagem: o registro original imprime percentuais. O programa imprime em inglês.",
+      miniGpt:
+        "Registro do treino do modelo salvo, como gravado no repositório, sem cortes. O programa imprime em inglês.",
       judgeTerminal:
         "Saída da calibração do verificador, reconstruída a partir do arquivo de resultados salvo: o formato de tabela do próprio programa preenchido com os valores guardados. As colunas de percentual aparecem como contagem. O nome de arquivo mostrado é o do arquivo salvo; o programa imprime um nome com data e hora. O programa imprime em português.",
       consistencyTerminal:
@@ -248,6 +253,42 @@ const cnnLines = (locale: Locale) => [
   "Tempo total: 3m39.589s",
 ];
 
+const miniGptLines = [
+  "npx tsx cli/mini-gpt/train.ts",
+  "TextDataset",
+  "  vocab:     29",
+  "  train ids: 1247",
+  "  val ids:   1247",
+  "  test ids:  1247",
+  "  context:   96",
+  "  train wins:1151",
+  "TinyGPT",
+  "  vocab:    29",
+  "  dim:      64",
+  "  context:  96",
+  "  blocks:   1 (single-head attention + FFN)",
+  "  params:   43101",
+  "Training next-token on documents (no question/answer pairs)…",
+  "Train examples: 460 (from 23 document sentences)",
+  "Epoch 1/60 loss=1.1441",
+  "Epoch 2/60 loss=0.2126",
+  "Epoch 3/60 loss=0.1714",
+  "Epoch 4/60 loss=0.0990",
+  "Epoch 5/60 loss=0.0393",
+  "Epoch 6/60 loss=0.0388",
+  "Epoch 7/60 loss=0.0368",
+  "Epoch 8/60 loss=0.2033",
+  "Epoch 9/60 loss=0.3889",
+  "Epoch 10/60 loss=0.1640",
+  "Epoch 11/60 loss=0.0792",
+  "Epoch 12/60 loss=0.0351",
+  "Early stop at epoch 12 (loss < 0.06)",
+  "Validation loss: 0.0341",
+  "Test loss:       0.0341",
+  "Saved model → ./models\\mini-gpt.json",
+  "Indexed 23 knowledge chunks → ./models\\doc-store.json",
+];
+
 const judgeHeadLine =
   "Calibração do verificador: 30 afirmações rotuladas × 3 repetições — eval-results/judge-calibration-2026-11-05.json";
 const judgeHeader = [
@@ -355,6 +396,7 @@ test.describe("configuração das evidências do AI Lab", () => {
         "promptTestFramework",
         "loraFineTuning",
         "cnnFromScratch",
+        "miniGptFromScratch",
       ].sort(),
     );
 
@@ -440,6 +482,7 @@ for (const { locale, base } of locales) {
         "prompt-test-framework": { section: "approach", figures: "diagram" },
         "lora-fine-tuning": { section: "results", figures: "table" },
         "cnn-from-scratch": { section: "results", figures: "terminal,filters" },
+        "mini-gpt-from-scratch": { section: "results", figures: "terminal" },
       };
 
       for (const slug of slugs) {
@@ -538,6 +581,29 @@ for (const { locale, base } of locales) {
         (line) => line === "Model has overfitted!",
       );
       expect(warnings).toHaveLength(2);
+    });
+
+    test("o terminal do mini GPT mostra o log do repositório inteiro, sem cortes nem conversões", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(`${base}/mini-gpt-from-scratch`);
+      const figure = terminal(page, "training-log");
+
+      await expect(figure).toHaveAttribute("data-terminal-kind", "recorded");
+      expect(await lineTexts(page, "training-log")).toEqual(miniGptLines);
+      await expect(figure.locator("code")).toHaveAttribute("lang", "en");
+      await expect(figure.getByRole("link")).toHaveAttribute(
+        "href",
+        "https://github.com/brunolucildo/mini-gpt-from-scratch/blob/main/logs/train-output.txt",
+      );
+      await expect(figure.locator("figcaption")).toHaveText(t.captions.miniGpt);
+
+      // A perda sobe nas épocas 8 e 9 e o treino para na 12: tudo isso está no log.
+      const lines = await lineTexts(page, "training-log");
+      expect(lines).toContain("Epoch 9/60 loss=0.3889");
+      expect(lines).toContain("Early stop at epoch 12 (loss < 0.06)");
+      expect(lines.filter((line) => line.includes("%"))).toEqual([]);
     });
 
     test("os terminais reconstruídos mostram o formato do programa com os valores salvos", async ({

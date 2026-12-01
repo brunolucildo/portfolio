@@ -3,6 +3,7 @@ import {
   cnnTrainingLines,
   consistencyLines,
   judgeCalibrationLines,
+  miniGptTrainingLines,
 } from "./aiLabEvidenceLines";
 
 /**
@@ -40,6 +41,7 @@ export type TerminalLine =
 export type TerminalCaptionKey =
   | "rag"
   | "cnn"
+  | "miniGpt"
   | "judgeTerminal"
   | "consistencyTerminal";
 
@@ -87,6 +89,8 @@ const footballRepository =
   "https://github.com/brunolucildo/football-stat-analytics-cli/blob/main";
 const neuralNetworkRepository =
   "https://github.com/brunolucildo/neural-network/blob/main";
+const miniGptRepository =
+  "https://github.com/brunolucildo/mini-gpt-from-scratch/blob/main";
 
 /**
  * Relatório de fundamentação documentado no README do Football (conferido em
@@ -192,6 +196,21 @@ export const aiLabEvidence: Partial<
       lines: cnnTrainingLines,
     },
     { type: "filters", id: "learned-filters", placement: "results" },
+  ],
+  miniGptFromScratch: [
+    {
+      type: "terminal",
+      id: "training-log",
+      placement: "results",
+      kind: "recorded",
+      lang: "en",
+      source: {
+        label: "logs/train-output.txt",
+        url: `${miniGptRepository}/logs/train-output.txt`,
+      },
+      caption: "miniGpt",
+      lines: miniGptTrainingLines,
+    },
   ],
 };
 

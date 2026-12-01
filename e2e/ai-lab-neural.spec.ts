@@ -284,6 +284,7 @@ test("o destaque e a numeração EXP seguem a ordem da lista", () => {
     "EXP / 007",
     "EXP / 008",
     "EXP / 009",
+    "EXP / 010",
   ]);
 });
 
@@ -403,7 +404,7 @@ for (const lab of locales) {
       await expect(buttons.first()).toHaveAttribute("aria-pressed", "true");
       await expect(visible).toHaveCount(tileCount);
       await expect(status).toHaveText(
-        `${lab.experiments.showing} 9 ${lab.experiments.of} 9`,
+        `${lab.experiments.showing} 10 ${lab.experiments.of} 10`,
       );
 
       await buttons.nth(1).click();
@@ -411,20 +412,20 @@ for (const lab of locales) {
       await expect(buttons.first()).toHaveAttribute("aria-pressed", "false");
       await expect(visible).toHaveCount(2);
       await expect(status).toHaveText(
-        `${lab.experiments.showing} 2 ${lab.experiments.of} 9`,
+        `${lab.experiments.showing} 2 ${lab.experiments.of} 10`,
       );
 
       await buttons.nth(2).click();
-      await expect(visible).toHaveCount(6);
+      await expect(visible).toHaveCount(7);
       await expect(status).toHaveText(
-        `${lab.experiments.showing} 6 ${lab.experiments.of} 9`,
+        `${lab.experiments.showing} 7 ${lab.experiments.of} 10`,
       );
 
       // O Rondo é o único "Completed project" e aparece só sob "Projects".
       await buttons.nth(3).click();
       await expect(visible).toHaveCount(1);
       await expect(status).toHaveText(
-        `${lab.experiments.showing} 1 ${lab.experiments.of} 9`,
+        `${lab.experiments.showing} 1 ${lab.experiments.of} 10`,
       );
 
       await buttons.first().click();
@@ -459,8 +460,8 @@ for (const lab of locales) {
         .evaluateAll((items) =>
           items.map((item) => item.getAttribute("data-filter")),
         );
-      expect(research).toEqual(Array(6).fill("research"));
-      expect(await types("#ai-lab-list > li:visible")).toBe(6);
+      expect(research).toEqual(Array(7).fill("research"));
+      expect(await types("#ai-lab-list > li:visible")).toBe(7);
 
       // Os itens escondidos continuam no HTML e saem da ordem de tabulação.
       await expect(page.locator("#ai-lab-list > li")).toHaveCount(tileCount);
@@ -487,7 +488,7 @@ for (const lab of locales) {
 
       await buttons.nth(2).focus();
       await page.keyboard.press("Space");
-      await expect(page.locator("#ai-lab-list > li:visible")).toHaveCount(6);
+      await expect(page.locator("#ai-lab-list > li:visible")).toHaveCount(7);
 
       const outline = await buttons
         .first()
@@ -947,7 +948,7 @@ test.describe("rede neural: estado, densidade e interação", () => {
 test.describe("sem JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("o conteúdo, o desenho estático e os oito experimentos continuam visíveis", async ({
+  test("o conteúdo, o desenho estático e os dez experimentos continuam visíveis", async ({
     page,
   }) => {
     await page.goto("/en/ai-lab");

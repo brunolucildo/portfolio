@@ -121,3 +121,49 @@ export const consistencyLines: readonly TerminalLine[] = [
   },
   { role: "omission", key: "consistencyRows" },
 ];
+
+/**
+ * `logs/train-output.txt` do mini-gpt-from-scratch (commit `3571a06`), inteiro e literal, sem
+ * nenhuma conversão: o log só traz perdas, sem percentuais.
+ */
+export const miniGptTrainingLines: readonly TerminalLine[] = [
+  { role: "command", text: "npx tsx cli/mini-gpt/train.ts" },
+  { role: "output", text: "TextDataset" },
+  { role: "output", text: "  vocab:     29" },
+  { role: "output", text: "  train ids: 1247" },
+  { role: "output", text: "  val ids:   1247" },
+  { role: "output", text: "  test ids:  1247" },
+  { role: "output", text: "  context:   96" },
+  { role: "output", text: "  train wins:1151" },
+  { role: "output", text: "TinyGPT" },
+  { role: "output", text: "  vocab:    29" },
+  { role: "output", text: "  dim:      64" },
+  { role: "output", text: "  context:  96" },
+  { role: "output", text: "  blocks:   1 (single-head attention + FFN)" },
+  { role: "output", text: "  params:   43101" },
+  {
+    role: "output",
+    text: "Training next-token on documents (no question/answer pairs)…",
+  },
+  { role: "output", text: "Train examples: 460 (from 23 document sentences)" },
+  { role: "output", text: "Epoch 1/60 loss=1.1441" },
+  { role: "output", text: "Epoch 2/60 loss=0.2126" },
+  { role: "output", text: "Epoch 3/60 loss=0.1714" },
+  { role: "output", text: "Epoch 4/60 loss=0.0990" },
+  { role: "output", text: "Epoch 5/60 loss=0.0393" },
+  { role: "output", text: "Epoch 6/60 loss=0.0388" },
+  { role: "output", text: "Epoch 7/60 loss=0.0368" },
+  { role: "output", text: "Epoch 8/60 loss=0.2033" },
+  { role: "output", text: "Epoch 9/60 loss=0.3889" },
+  { role: "output", text: "Epoch 10/60 loss=0.1640" },
+  { role: "output", text: "Epoch 11/60 loss=0.0792" },
+  { role: "output", text: "Epoch 12/60 loss=0.0351" },
+  { role: "output", text: "Early stop at epoch 12 (loss < 0.06)" },
+  { role: "output", text: "Validation loss: 0.0341" },
+  { role: "output", text: "Test loss:       0.0341" },
+  { role: "output", text: "Saved model → ./models\\mini-gpt.json" },
+  {
+    role: "output",
+    text: "Indexed 23 knowledge chunks → ./models\\doc-store.json",
+  },
+];
