@@ -15,6 +15,7 @@ export type AiLabExperimentKey =
   | "promptTestFramework"
   | "loraFineTuning"
   | "cnnFromScratch"
+  | "miniGptFromScratch"
   | "rondo";
 
 /**
@@ -128,6 +129,18 @@ export const aiLabExperiments: readonly AiLabExperiment[] = [
     technologies: ["TypeScript", "Node.js"],
     origin: null,
     repositoryUrl: "https://github.com/brunolucildo/neural-network",
+  },
+  // Estudo com repositório público próprio (SPEC-006 v0.7.0, seção 7.9): um mini GPT
+  // escrito sem biblioteca de aprendizado de máquina.
+  {
+    key: "miniGptFromScratch",
+    slug: "mini-gpt-from-scratch",
+    type: "study",
+    state: "concluded",
+    model: "TinyGPT",
+    technologies: ["TypeScript", "Node.js"],
+    origin: null,
+    repositoryUrl: "https://github.com/brunolucildo/mini-gpt-from-scratch",
   },
   {
     key: "rondo",

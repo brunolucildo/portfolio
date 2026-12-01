@@ -126,9 +126,17 @@ A SPEC adiciona o Rondo (antigo Analytics Personas) como quarto projeto de Proje
 
 # SPEC-015 — Reelix: novas telas e demonstração em GIF
 
-**Status:** Done (2026-12-01); implementada, verificada e com os textos aprovados pelo Bruno (commit e PR aguardam autorização). Especificação em [`015-reelix-screens-demo.md`](./015-reelix-screens-demo.md).
+**Status:** Done (2026-12-01); implementada, verificada e com os textos aprovados pelo Bruno. Especificação em [`015-reelix-screens-demo.md`](./015-reelix-screens-demo.md).
 
 A SPEC refaz as nove telas do Reelix com o app atualizado (nenhuma capturada durante um carregamento) e acrescenta um GIF de demonstração à página de detalhe, parado até o clique, com quadro estático e texto alternativo. Também corrige o trecho de "Current state" que o repositório do Reelix já contradiz. Os requisitos, os critérios de aceitação, o roteiro do GIF, os textos para aprovação e as perguntas abertas estão no arquivo dedicado.
+
+---
+
+# SPEC-016 — AI Lab: terminal simulado, artefatos reais e diagramas
+
+**Status:** Done (2026-12-01); implementada, verificada e com os textos aprovados pelo Bruno. Especificação em [`016-ai-lab-illustrations.md`](./016-ai-lab-illustrations.md).
+
+A SPEC ilustra os experimentos do AI Lab com um terminal que **reproduz** (não executa) saídas com fonte registrada (gravadas, documentadas no README ou reconstruídas de resultados salvos), os quatro filtros aprendidos da CNN e duas tabelas de contagens já aprovadas. Percentuais viram contagens, nada roda no navegador e a reprodução respeita movimento reduzido. Os experimentos sem material verificável (`analyst-personas`, `approach-and-model-choice` e `prompt-test-framework`) recebem um diagrama estático do método, em HTML e SVG de servidor e com a lista de passos como equivalente textual (decisão do Bruno). Os requisitos, os textos para aprovação, os critérios de aceitação e as perguntas abertas estão no arquivo dedicado.
 
 ---
 

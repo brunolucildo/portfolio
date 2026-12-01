@@ -453,11 +453,25 @@ test.describe("sem mistura de idiomas", () => {
       }) => {
         await page.goto(pair[locale]);
         // Endereços de e-mail e URLs (".com") não são palavras de um idioma.
-        // biome-ignore lint/performance/useDomNodeTextContent: precisa do texto renderizado, com espaço entre os elementos (busca por palavras)
-        const text = (await page.locator("body").innerText()).replace(
-          /\S*\.com\S*/g,
-          " ",
-        );
+        // A saída de programa citada nos terminais do AI Lab (SPEC-016, ILU-RF-12) fica no
+        // idioma do programa e a legenda diz qual é: só o interior de
+        // `[data-terminal-output]` fica fora da conferência.
+        const text = (
+          await page.evaluate(() => {
+            const copy = document.body.cloneNode(true) as HTMLElement;
+            for (const output of copy.querySelectorAll(
+              "[data-terminal-output]",
+            )) {
+              output.remove();
+            }
+            copy.style.cssText = "position:absolute;left:-99999px;top:0;";
+            document.body.append(copy);
+            // biome-ignore lint/performance/useDomNodeTextContent: precisa do texto renderizado, com espaço entre os elementos (busca por palavras)
+            const rendered = copy.innerText;
+            copy.remove();
+            return rendered;
+          })
+        ).replace(/\S*\.com\S*/g, " ");
         const found = text.match(new RegExp(foreignWords[locale], "g")) ?? [];
 
         expect(found, pair[locale]).toEqual([]);

@@ -1,5 +1,9 @@
 # SPEC-006 — AI Lab
 
+> **Atualização de 2026-12-01 (v0.7.0):** a lista passa de nove para dez itens com o experimento `mini-gpt-from-scratch` (seção 7.9), inserido depois do `cnn-from-scratch` e antes do Rondo: o identificador `EXP / 009` é dele e o Rondo vira `EXP / 010`. Nos filtros, "Research" passa a ter sete itens ("Showing 7 of 10"). **Os textos da seção 7.9 foram escritos a partir do repositório e aprovados pelo Bruno em 2026-12-01.**
+
+> **Atualização de 2026-12-01 (SPEC-016):** as páginas de detalhe ganham figuras: terminal que reproduz saídas com fonte, tabelas de contagens, os filtros aprendidos da CNN e diagramas do método. A saída de programa citada fica no idioma do programa; nenhum `%` aparece (o acerto vira contagem). Os textos e as regras de honestidade desta SPEC não mudam. Vale a SPEC-016.
+
 > **Atualização de 2026-11-27 (v0.6.0):** o card do Rondo passa de tipo "Estudo" para **"Projeto concluído"** (estado continua "Concluído"), por decisão do Bruno. É o único item com esse tipo, aparece sob o filtro "Projects" da SPEC-012 e continua fora do Research Log. AIL-RF-06 vale com essa exceção; o link do card e o texto não mudam.
 
 > **Atualização de 2026-11-12 (SPEC-014):** o card "Analytics Personas" foi renomeado para **Rondo** e passa a ter um único link, para a página do projeto em Projects. Nome, estado ("Em planejamento"; desde 2026-11-18, "Concluído", ver SPEC-014 v0.3.0), tipo e frase continuam os mesmos. Vale a SPEC-014.
@@ -11,8 +15,8 @@
 | Nome | AI Lab |
 | Identificador | SPEC-006 |
 | Slug | `006-ai-lab` |
-| Versão | 0.6.0 |
-| Status | Done em 2026-11-08 (v0.5.0: três experimentos da pós entregues, com os textos da seção 7.7 aprovados pelo Bruno; ver seção 16). v0.6.0 (2026-11-27): experimento `cnn-from-scratch` implementado, com os textos da seção 7.8 aprovados pelo Bruno em 2026-11-27 (Q15); ver seção 17 |
+| Versão | 0.7.0 |
+| Status | Done em 2026-11-08 (v0.7.0, 2026-12-01: experimento `mini-gpt-from-scratch` implementado, com os textos da seção 7.9 aprovados pelo Bruno; ver seção 18). Histórico: Done em 2026-11-08 (v0.5.0: três experimentos da pós entregues, com os textos da seção 7.7 aprovados pelo Bruno; ver seção 16). v0.6.0 (2026-11-27): experimento `cnn-from-scratch` implementado, com os textos da seção 7.8 aprovados pelo Bruno em 2026-11-27 (Q15); ver seção 17 |
 | Data | 2026-11-08 |
 | Origem | SPEC-006 de `.specs/FEATURES.md` (v0.1, Draft) |
 
@@ -79,6 +83,7 @@ O AI Lab é a seção do portfólio dedicada a experimentos, estudos e provas de
 | AIL-RF-19 | Must | Experimento sem repositório público (os três da seção 7.7) não mostra "Parte de" nem "Repositório", não lista tecnologias que não existam em Technologies e não cita o nome do curso nem da instituição (v0.5.0). |
 | AIL-RF-20 | Must | A lista passa a ter nove cards: os sete experimentos com detalhe, o `cnn-from-scratch` (seção 7.8) e o card do Rondo, nessa ordem. O `cnn-from-scratch` tem página em `/ai-lab/cnn-from-scratch` com os mesmos seis campos de AIL-RF-04 e, por ter repositório público próprio, mostra o link "Repositório" (sem "Parte de"), configurado em `aiLab.ts` (`repositoryUrl`). Experimento com `origin` continua usando o repositório do projeto de origem (v0.6.0). |
 | AIL-RF-21 | Must | O `cnn-from-scratch` publica só contagens "X de Y" e as perdas da época como números do log (nunca percentuais), diz que as fotos de teste vêm da mesma fonte das de treino e que 44 de 46 descreve aquele conjunto, e não afirma generalização nem desempenho geral (v0.6.0). |
+| AIL-RF-22 | Must | A lista passa a ter dez cards: os nove experimentos com detalhe (com o `mini-gpt-from-scratch`, seção 7.9, logo depois do `cnn-from-scratch`) e o card do Rondo, nessa ordem. O `mini-gpt-from-scratch` tem página em `/ai-lab/mini-gpt-from-scratch` com os seis campos de AIL-RF-04 e o link "Repositório" (sem "Parte de"). Só publica perdas do log e contagens (nunca percentuais), diz que validação e teste são cópias do treino e que a perda de validação e a de teste não medem generalização (v0.7.0). |
 
 ## 5. Requisitos não funcionais
 
@@ -338,6 +343,26 @@ Ordem na lista: depois do `lora-fine-tuning` e antes do card do Rondo; o identif
 
 **Descrição de SEO:** o resumo acima, com 143 caracteres em inglês e 157 em português (limite de 160), e título curto de 26 e 23 caracteres (título completo de 51 e 48, limite de 60).
 
+### 7.9. Experimento do mini GPT escrito do zero (v0.7.0, textos aprovados em 2026-12-01)
+
+Em 2026-12-01 o Bruno pediu um novo experimento a partir do repositório público `brunolucildo/mini-gpt-from-scratch` (commit `3571a06`, `main`, conferido como público em 2026-12-01; a cópia local é a pasta `mini-chatgpt`). Fontes lidas: `README.md`, `logs/train-output.txt`, `cli/mini-gpt/`, `src/tiny-gpt.ts`, `src/train-gpt.ts`, `src/mini-gpt.ts`, `src/sentence-windows.ts` e `dataset/mini-gpt/`. O Bruno não deu o texto; ele foi escrito só com o que essas fontes dizem (como na seção 7.8) e está em `aiLab.experiments.miniGptFromScratch`, nos dois idiomas.
+
+| Slug | Nome (`en`) | Nome (`pt-BR`) | Tipo | Estado | Modelo | Tecnologias | Projeto de origem |
+|---|---|---|---|---|---|---|---|
+| `mini-gpt-from-scratch` | A tiny GPT written from scratch | Um mini GPT escrito do zero | Study | Concluded | TinyGPT | TypeScript, Node.js | nenhum; repositório próprio |
+
+**Fatos conferidos** (2026-12-01): vocabulário de 29 caracteres, contexto de 96, 64 dimensões, um bloco transformer (atenção causal de uma cabeça, camada feed-forward e duas conexões residuais) e 43.101 parâmetros (log); 23 frases em inglês sobre quatro assuntos, repetidas 20 vezes (460 exemplos por época), um passo do Adam por exemplo, sem mini-lotes (código); parada quando a perda média da época fica abaixo de 0,06 **a partir da época 8** (`train-gpt.ts`); perdas por época de 1,1441 (época 1) a 0,0368 (época 7), com 0,2033 e 0,3889 nas épocas 8 e 9, e 0,0351 na época 12 (log); perda de validação e de teste de 0,0341, **iguais porque `validation/documents.txt` e `test/documents.txt` são cópias byte a byte de `train/documents.txt`** (conferido com `cmp` e pelos 1.247 ids do log); as saídas com temperatura 0 do README (três prefixos do corpus completados com exatamente as frases de treino e `pizza is` gerando ruído); cerca de 4 min 20 s de treino (README).
+
+**Regras de honestidade deste bloco**
+
+- Nenhum percentual: o log só traz perdas, e o texto traz perdas do log e contagens (AIL-RF-07, AIL-RF-21).
+- O texto declara o que o README já declara: validação e teste copiados do treino, memorização, corpus minúsculo, oscilação da perda atribuída pelo repositório ao Adam com taxa fixa e um exemplo por passo, ausência de testes automatizados e uma execução com uma semente.
+- Não afirma generalização nem que o modelo "entende"; a saída `pizza is` é citada como evidência do contrário.
+- A seção "O que aprendi" é síntese a partir das limitações do README e depende do aval do Bruno (como em 7.8, Q15).
+- O RAG que o repositório indexa no fim do treino (`doc-store.json`) fica fora do texto: o `cli/mini-gpt/generate.ts` não o usa e cita um `chat.ts` que não existe no repositório.
+
+**Terminal** (SPEC-016): o log de treino inteiro e literal (`logs/train-output.txt`, tipo "gravada", sem conversões), em Resultados, com o comando `npx tsx cli/mini-gpt/train.ts` do README.
+
 ## 8. Critérios de aceitação
 
 | ID | Critério (Given / When / Then) |
@@ -560,3 +585,30 @@ Verificação:
 - Playwright, Chromium: `ai-lab`, `ai-lab-neural`, `seo`, `i18n`, `assets`, `technologies` e `a11y`: na primeira rodada 3 falharam por contagens fixas de páginas (36, 38 e 32), corrigidas; depois das correções, a suíte completa do Chromium passou (1075 testes, axe sem violações nas páginas novas). A conferência visual da lista (1440 px) e do detalhe em inglês foi feita no navegador.
 
 Não verificado: Firefox e WebKit (os specs `layout` e `i18n` também rodam neles; só o Chromium foi executado); `biome check` fora de `src` e `e2e`; conferência visual em pt-BR e em celular; mutação nos demais testes novos (só o da grade foi testado com defeito reintroduzido). Não houve commit, push nem deploy.
+
+## 18. Implementação e verificação da v0.7.0
+
+Implementada em 2026-12-01 na branch `feat/ai-lab-evidencias`, a pedido do Bruno. **Os textos da seção 7.9 foram escritos por mim a partir do repositório e aprovados pelo Bruno em 2026-12-01**, inclusive a seção "O que aprendi", que é síntese das limitações do README.
+
+**Código e conteúdo**
+
+- `src/config/aiLab.ts`: chave `miniGptFromScratch` (slug `mini-gpt-from-scratch`, estudo, concluído, modelo `TinyGPT`, TypeScript e Node.js, `repositoryUrl` próprio) depois do `cnnFromScratch` e antes do Rondo; a numeração `EXP` sai da posição, então o novo é `EXP / 009` e o Rondo, `EXP / 010`.
+- `src/content/{en,pt-BR}/common.json`: `aiLab.experiments.miniGptFromScratch` (resumos de 152 e 150 caracteres, títulos de 39 e 35, dentro dos limites de SEO) e `aiLab.evidence.captions.miniGpt`.
+- `src/config/aiLabEvidence.ts` e `aiLabEvidenceLines.ts`: o terminal do log de treino, inteiro e literal, gerado do `logs/train-output.txt` (commit `3571a06`).
+- `src/components/ai-lab/ExperimentsSection.tsx`: a grade de 12 colunas tinha largura para nove itens; com dez, os três seguintes ocupam 4 colunas, os quatro últimos ocupam 6 e, no tablet, o último ocupa a largura toda (senão ficaria sozinho em uma linha).
+- Testes: `e2e/ai-lab.spec.ts` (dez cards, nove detalhes, dados do experimento nos dois idiomas), `e2e/ai-lab-neural.spec.ts` (`EXP / 010`, "Showing 7 of 10"), `e2e/ai-lab-evidence.spec.ts` (o terminal do mini GPT, literal) e as contagens de páginas (de 38 para 40) em `seo.spec.ts` e `a11y.spec.ts`.
+- Documentação: esta SPEC, `README.md`, `.docs/SEO.md` e `.docs/QA.md` (contagem de páginas).
+
+**Conferência das fontes (2026-12-01)**, sem alterar o repositório `mini-gpt-from-scratch`: validação e teste são cópias byte a byte do treino (`cmp`); 23 frases repetidas 20 vezes dão 460 exemplos; a regra de parada só vale a partir da época 8; as três saídas com temperatura 0 do README são exatamente frases do treino.
+
+| Critério | Resultado | Evidência |
+|---|---|---|
+| AIL-RF-22 | Atendido | Dez cards nos dois idiomas, o novo antes do Rondo; detalhe com seis `h2`, link "Repositório" sem "Parte de", perdas do log e contagens, sem `%`, e a limitação sobre validação e teste copiados. |
+
+Verificação:
+
+- `tsc --noEmit` sem erros; `biome check` limpo em todo o projeto.
+- Playwright (três navegadores), execução completa: 1517 aprovados, 5 ignorados e 3 falhas, todas contagens fixas de páginas (38 para 40 e 34 para 36), corrigidas. Depois da correção, `seo`, `a11y`, `ai-lab`, `ai-lab-neural` e `ai-lab-evidence` no Chromium: 574 aprovados, 0 falhas. A suíte completa não foi repetida depois dessa correção.
+- Conferência visual (1440 px): lista com dez itens e o terminal do experimento.
+
+Não verificado: Firefox e WebKit depois da correção das contagens (a suíte completa foi repetida no estado mesclado com a `main`, ver abaixo); a conferência visual em celular.

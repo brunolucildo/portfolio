@@ -20,7 +20,8 @@ type Slug =
   | "approach-and-model-choice"
   | "prompt-test-framework"
   | "lora-fine-tuning"
-  | "cnn-from-scratch";
+  | "cnn-from-scratch"
+  | "mini-gpt-from-scratch";
 
 type Origin = "football" | "fintalab";
 
@@ -68,6 +69,13 @@ const shared = {
     technologies: ["TypeScript", "Node.js"],
     origin: null,
     repositoryUrl: "https://github.com/brunolucildo/neural-network",
+  },
+  // Estudo com repositório público próprio (SPEC-006 v0.7.0, seção 7.9).
+  "mini-gpt-from-scratch": {
+    model: "TinyGPT",
+    technologies: ["TypeScript", "Node.js"],
+    origin: null,
+    repositoryUrl: "https://github.com/brunolucildo/mini-gpt-from-scratch",
   },
 } satisfies Record<
   Slug,
@@ -314,6 +322,25 @@ const pages: AiLabPage[] = [
           "not the best one on validation",
         ],
       },
+      "mini-gpt-from-scratch": {
+        name: "A tiny GPT written from scratch",
+        metaTitle: "A tiny GPT from scratch",
+        summary:
+          "Writing a small GPT by hand, with no machine learning library, to predict the next character of a few sentences, and finding out that it memorizes them.",
+        type: "Study",
+        state: "Concluded",
+        objectiveStart: "Understand how a transformer language model learns",
+        limitationsStart:
+          "The validation and test files are copies of the training file",
+        resultsContain: [
+          "from 1.1441 in the first epoch to 0.0368 in the seventh",
+          "0.2033 and 0.3889",
+          "0.0351 in the twelfth",
+          "both 0.0341",
+          "exactly the training sentences",
+          "pizza is twsh s topritstio a se ong futoke tokens hiddece.",
+        ],
+      },
     },
     planning: {
       name: "Rondo",
@@ -498,6 +525,26 @@ const pages: AiLabPage[] = [
           "e não o melhor na validação",
         ],
       },
+      "mini-gpt-from-scratch": {
+        name: "Um mini GPT escrito do zero",
+        metaTitle: "Um mini GPT do zero",
+        summary:
+          "Escrever à mão um pequeno GPT, sem biblioteca de aprendizado de máquina, para prever o próximo caractere de algumas frases, e ver que ele as memoriza.",
+        type: "Estudo",
+        state: "Concluído",
+        objectiveStart:
+          "Entender como um modelo de linguagem do tipo transformer aprende",
+        limitationsStart:
+          "Os arquivos de validação e de teste são cópias do arquivo de treino",
+        resultsContain: [
+          "de 1,1441 na primeira época para 0,0368 na sétima",
+          "0,2033 e 0,3889",
+          "0,0351 na décima segunda",
+          "as duas, 0,0341",
+          "exatamente as frases do treino",
+          "pizza is twsh s topritstio a se ong futoke tokens hiddece.",
+        ],
+      },
     },
     planning: {
       name: "Rondo",
@@ -533,7 +580,7 @@ for (const lab of pages) {
   const allPaths = [lab.path, ...slugs.map((slug) => lab.detailPath(slug))];
 
   test.describe(`AI Lab (${lab.locale})`, () => {
-    test("a lista tem um h1 com o rótulo e a headline, a abertura e nove experimentos na ordem prevista", async ({
+    test("a lista tem um h1 com o rótulo e a headline, a abertura e dez experimentos na ordem prevista", async ({
       page,
     }) => {
       await page.goto(lab.path);
@@ -549,7 +596,7 @@ for (const lab of pages) {
         lab.planning.name,
       ];
       const cards = page.locator("#ai-lab-list > li");
-      await expect(cards).toHaveCount(9);
+      await expect(cards).toHaveCount(10);
       await expect(cards.getByRole("heading", { level: 3 })).toHaveText(names);
     });
 
@@ -1096,7 +1143,7 @@ for (const lab of pages) {
   });
 }
 
-test("a fonte de dados lista os nove experimentos com os slugs e estados previstos", () => {
+test("a fonte de dados lista os dez experimentos com os slugs e estados previstos", () => {
   expect(
     aiLabExperiments.map(({ slug, type, state }) => ({ slug, type, state })),
   ).toEqual([
@@ -1112,6 +1159,7 @@ test("a fonte de dados lista os nove experimentos com os slugs e estados previst
     { slug: "prompt-test-framework", type: "study", state: "concluded" },
     { slug: "lora-fine-tuning", type: "study", state: "concluded" },
     { slug: "cnn-from-scratch", type: "study", state: "concluded" },
+    { slug: "mini-gpt-from-scratch", type: "study", state: "concluded" },
     { slug: null, type: "completed", state: "concluded" },
   ]);
   // Só o Rondo é "Projeto concluído" (AIL-RF-06, v0.6.0).

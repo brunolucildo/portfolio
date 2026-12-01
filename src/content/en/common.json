@@ -512,9 +512,109 @@
         "limitations": "The data set is small, and the night photos are mostly urban scenes (skylines), so the network may have learned “dark city” instead of “night” and could fail indoors or on bright nights. The test photos come from the same source as the training photos, so 44 of 46 is probably optimistic for pictures from other places. Training uses one image per step, with no mini-batches and no GPU, so it is slow: about three and a half minutes for 50 epochs. The overfitting check is a simple rule that compares the last few epochs, and it only warns; it does not stop the training. It was one split of the data and one set of seeds, with no repetitions.",
         "learned": "Accuracy hid what the loss showed: validation accuracy sat at 43 of 44 for almost the whole run while the validation loss was already getting worse, so the two are worth reading together. Writing each layer and its gradient by hand made backpropagation concrete in a way that calling a library does not. And a good test number says little when the test photos come from the same source as the training photos; stopping near epoch 7 would have been a simple improvement."
       },
+      "miniGptFromScratch": {
+        "name": "A tiny GPT written from scratch",
+        "metaTitle": "A tiny GPT from scratch",
+        "summary": "Writing a small GPT by hand, with no machine learning library, to predict the next character of a few sentences, and finding out that it memorizes them.",
+        "objective": "Understand how a transformer language model learns by building every piece myself, from tokens and embeddings to causal attention and the optimizer, on a corpus small enough to follow.",
+        "problem": "A language model library hides what makes text generation work: how a sequence becomes vectors, how attention lets each position look only at the earlier ones and how a next-token loss turns into weight updates. Building each piece by hand makes those steps visible, and a tiny corpus makes it possible to check what the model learned by reading what it writes.",
+        "approach": "A language model in TypeScript with no machine learning library: tensors, a character tokenizer, token and position embeddings, single-head causal self-attention, a feed-forward layer, residual connections, cross-entropy, backpropagation and the Adam optimizer were written by hand. The model is one transformer block with 64 dimensions, a context of 96 characters, a vocabulary of 29 characters and 43,101 parameters. It was trained to predict the next character on 23 short English sentences about four subjects (a remote-work policy, a bridge reopening, attention and a neuron), each fact written in two or three ways. The sentences are repeated 20 times, giving 460 examples per epoch, and the weights are updated after every example, with no mini-batches. Training stops when the mean loss of an epoch falls below 0.06, but only from epoch 8 on. Initial weights and shuffling use a fixed seed, so training again produces the same files.",
+        "results": "The loss fell from 1.1441 in the first epoch to 0.0368 in the seventh, rose to 0.2033 and 0.3889 in the eighth and ninth, and fell again to 0.0351 in the twelfth, when the stop rule ended the training. The validation loss and the test loss were both 0.0341. With the temperature at 0, the model completed three prefixes from the corpus (\"attention lets\", \"acme allows\" and \"the river bridge\") with exactly the training sentences. A prefix outside the corpus, \"pizza is\", produced \"pizza is twsh s topritstio a se ong futoke tokens hiddece.\" The training took about 4 minutes and 20 seconds, according to the repository's README.",
+        "limitations": "The validation and test files are copies of the training file (the log shows 1,247 ids in each of the three), so the validation loss and the test loss only measure the training data again and say nothing about generalization. The model memorizes its sentences: it completes prefixes that appear in the corpus and produces noise outside it. The corpus is tiny (23 sentences, 29 distinct characters), the tokenizer works on characters and the single block has 43 thousand parameters, so this is a teaching project, not a chat model. The loss oscillates (it rose from 0.0368 to 0.3889 between the seventh and ninth epochs), which the repository attributes to Adam with a fixed rate and one example per step, with no mini-batches. The repository has no automated tests: it was checked by type checking and by repeating the training. It was one run with one seed.",
+        "learned": "A loss close to zero says what the model memorized, not what it understands: with validation and test copied from training, the numbers cannot tell the two apart, and the output for \"pizza is\" shows the difference. Writing causal attention and its gradient by hand made it clear why a token can only see the earlier ones. Next time I would write validation and test sentences that are not in the training file, and say so in the log."
+      },
       "rondo": {
         "name": "Rondo",
         "summary": "A platform to talk to experts: AI agents specialized in the functions of a football club that answer from the sources a person connects, with citations and a declared gap when nothing covers the question. Development is concluded; it runs locally and is not deployed."
+      }
+    },
+    "evidence": {
+      "kind": {
+        "recorded": "Recorded output",
+        "documented": "Example documented in the repository",
+        "reconstructed": "Reconstructed from saved results"
+      },
+      "notice": "Replayed here. Nothing runs in your browser.",
+      "source": "Source",
+      "skip": "Skip",
+      "replay": "Replay",
+      "omissions": {
+        "ragAnswer": "… (answer and excerpts omitted)",
+        "cnnEpochs2to6": "… (epochs 2 to 6 omitted)",
+        "cnnEpochs9to49": "… (epochs 9 to 49 omitted; the warning appears 27 times in all)",
+        "consistencyRows": "… (20 rows with a score spread of 0 omitted)"
+      },
+      "captions": {
+        "rag": "Example of the grounding report, as documented in the repository's README. The program prints in Portuguese; the answer and the excerpts are omitted.",
+        "cnn": "Training log of the saved model, trimmed to a few epochs. Accuracy is shown as counts: the original log prints percentages. The program prints in English.",
+        "judgeTerminal": "Output of the verifier calibration, rebuilt from the saved results file: the program's own table format filled with the stored values. Percentage columns are shown as counts. The file name shown is the saved one; the program prints a name with date and time. The program prints in Portuguese.",
+        "consistencyTerminal": "Output of the consistency experiment (second run), rebuilt from the saved results file. Only the rows with a score spread above zero are shown, at their original positions; the rest are omitted. Percentages are shown as counts. The program prints in Portuguese.",
+        "filters": "The four first-layer filters of the saved model, drawn from its weights. Colors are scaled within each filter.",
+        "judgeTable": "The semantic verifier on 30 statements labelled by the author, three repetitions pooled.",
+        "loraTable": "Counts on the same 75 reviews used for training, with the adapter off and on. They show what the adapter learned, not how it would do on new reviews.",
+        "miniGpt": "Training log of the saved model, as recorded in the repository, with nothing trimmed. The program prints in English."
+      },
+      "filters": {
+        "alt": "Four 3 by 3 grids of colored squares, one for each filter of the first layer of the network.",
+        "label": "Filter {number}"
+      },
+      "tables": {
+        "countOf": "{count} of {total}",
+        "judge": {
+          "statements": "Statements",
+          "rejected": "Rejected",
+          "accepted": "Accepted",
+          "unsupported": "Unsupported statements ({total})",
+          "supported": "Supported statements ({total})"
+        },
+        "lora": {
+          "measure": "Measure",
+          "off": "Adapter off",
+          "on": "Adapter on",
+          "correct": "Correct labels",
+          "invalid": "Invalid answers",
+          "negative": "Negative reviews found",
+          "positive": "Positive reviews found",
+          "neutral": "Neutral reviews found",
+          "neutralAsPositive": "Neutral reviews labelled positive"
+        }
+      }
+    },
+    "diagrams": {
+      "analystPersonas": {
+        "caption": "How a message reaches the model and comes back.",
+        "steps": {
+          "message": "Message in the terminal",
+          "inputCheck": "Input check",
+          "persona": "Persona instructions: sports analysis, transfer proposal or tactical analysis",
+          "history": "History in SQLite, limited or summarized",
+          "model": "OpenAI API, answer streamed",
+          "outputCheck": "Output check"
+        }
+      },
+      "approachAndModelChoice": {
+        "caption": "The hybrid design that came out of the comparison.",
+        "steps": {
+          "approaches": "Four approaches compared across ten criteria: rules, machine learning, a language model and a hybrid",
+          "models": "Three language models compared: GPT-4o, Claude Sonnet and Llama 3 70B",
+          "rules": "Rules: calculations and objective criteria",
+          "machineLearning": "Machine learning: classification",
+          "languageModel": "Language model: interpreting and writing analyses",
+          "validation": "Output validation",
+          "humanReview": "Human review for critical cases"
+        }
+      },
+      "promptTestFramework": {
+        "caption": "The test cycle for a prompt.",
+        "steps": {
+          "test": "Test: ten cases, each run three times, scored on eight criteria",
+          "failures": "Find failures",
+          "causes": "Analyze causes",
+          "fix": "Fix the prompt with explicit, checkable rules",
+          "retest": "Retest the same cases",
+          "validate": "Validate",
+          "repeat": "Repeat whenever the prompt, the model or the indicators change."
+        }
       }
     }
   },
