@@ -1,6 +1,6 @@
 # SPEC-006 — AI Lab
 
-> **Atualização de 2026-12-01 (v0.7.0):** a lista passa de nove para dez itens com o experimento `mini-gpt-from-scratch` (seção 7.9), inserido depois do `cnn-from-scratch` e antes do Rondo: o identificador `EXP / 009` é dele e o Rondo vira `EXP / 010`. Nos filtros, "Research" passa a ter sete itens ("Showing 7 of 10"). **Os textos da seção 7.9 foram escritos a partir do repositório e aguardam a revisão do Bruno.**
+> **Atualização de 2026-12-01 (v0.7.0):** a lista passa de nove para dez itens com o experimento `mini-gpt-from-scratch` (seção 7.9), inserido depois do `cnn-from-scratch` e antes do Rondo: o identificador `EXP / 009` é dele e o Rondo vira `EXP / 010`. Nos filtros, "Research" passa a ter sete itens ("Showing 7 of 10"). **Os textos da seção 7.9 foram escritos a partir do repositório e aprovados pelo Bruno em 2026-12-01.**
 
 > **Atualização de 2026-12-01 (SPEC-016):** as páginas de detalhe ganham figuras: terminal que reproduz saídas com fonte, tabelas de contagens, os filtros aprendidos da CNN e diagramas do método. A saída de programa citada fica no idioma do programa; nenhum `%` aparece (o acerto vira contagem). Os textos e as regras de honestidade desta SPEC não mudam. Vale a SPEC-016.
 
@@ -16,7 +16,7 @@
 | Identificador | SPEC-006 |
 | Slug | `006-ai-lab` |
 | Versão | 0.7.0 |
-| Status | Done em 2026-11-08 (v0.7.0, 2026-12-01: experimento `mini-gpt-from-scratch` implementado; os textos da seção 7.9 aguardam a revisão do Bruno; ver seção 18). Histórico: Done em 2026-11-08 (v0.5.0: três experimentos da pós entregues, com os textos da seção 7.7 aprovados pelo Bruno; ver seção 16). v0.6.0 (2026-11-27): experimento `cnn-from-scratch` implementado, com os textos da seção 7.8 aprovados pelo Bruno em 2026-11-27 (Q15); ver seção 17 |
+| Status | Done em 2026-11-08 (v0.7.0, 2026-12-01: experimento `mini-gpt-from-scratch` implementado, com os textos da seção 7.9 aprovados pelo Bruno; ver seção 18). Histórico: Done em 2026-11-08 (v0.5.0: três experimentos da pós entregues, com os textos da seção 7.7 aprovados pelo Bruno; ver seção 16). v0.6.0 (2026-11-27): experimento `cnn-from-scratch` implementado, com os textos da seção 7.8 aprovados pelo Bruno em 2026-11-27 (Q15); ver seção 17 |
 | Data | 2026-11-08 |
 | Origem | SPEC-006 de `.specs/FEATURES.md` (v0.1, Draft) |
 
@@ -343,7 +343,7 @@ Ordem na lista: depois do `lora-fine-tuning` e antes do card do Rondo; o identif
 
 **Descrição de SEO:** o resumo acima, com 143 caracteres em inglês e 157 em português (limite de 160), e título curto de 26 e 23 caracteres (título completo de 51 e 48, limite de 60).
 
-### 7.9. Experimento do mini GPT escrito do zero (v0.7.0, textos aguardam a revisão do Bruno)
+### 7.9. Experimento do mini GPT escrito do zero (v0.7.0, textos aprovados em 2026-12-01)
 
 Em 2026-12-01 o Bruno pediu um novo experimento a partir do repositório público `brunolucildo/mini-gpt-from-scratch` (commit `3571a06`, `main`, conferido como público em 2026-12-01; a cópia local é a pasta `mini-chatgpt`). Fontes lidas: `README.md`, `logs/train-output.txt`, `cli/mini-gpt/`, `src/tiny-gpt.ts`, `src/train-gpt.ts`, `src/mini-gpt.ts`, `src/sentence-windows.ts` e `dataset/mini-gpt/`. O Bruno não deu o texto; ele foi escrito só com o que essas fontes dizem (como na seção 7.8) e está em `aiLab.experiments.miniGptFromScratch`, nos dois idiomas.
 
@@ -588,7 +588,7 @@ Não verificado: Firefox e WebKit (os specs `layout` e `i18n` também rodam nele
 
 ## 18. Implementação e verificação da v0.7.0
 
-Implementada em 2026-12-01 na branch `feat/ai-lab-evidencias`, a pedido do Bruno. **Os textos da seção 7.9 foram escritos por mim a partir do repositório e aguardam a revisão do Bruno**, em especial a seção "O que aprendi", que é síntese das limitações do README.
+Implementada em 2026-12-01 na branch `feat/ai-lab-evidencias`, a pedido do Bruno. **Os textos da seção 7.9 foram escritos por mim a partir do repositório e aprovados pelo Bruno em 2026-12-01**, inclusive a seção "O que aprendi", que é síntese das limitações do README.
 
 **Código e conteúdo**
 
@@ -611,4 +611,4 @@ Verificação:
 - Playwright (três navegadores), execução completa: 1517 aprovados, 5 ignorados e 3 falhas, todas contagens fixas de páginas (38 para 40 e 34 para 36), corrigidas. Depois da correção, `seo`, `a11y`, `ai-lab`, `ai-lab-neural` e `ai-lab-evidence` no Chromium: 574 aprovados, 0 falhas. A suíte completa não foi repetida depois dessa correção.
 - Conferência visual (1440 px): lista com dez itens e o terminal do experimento.
 
-Não verificado: Firefox e WebKit depois da correção das contagens; a conferência visual em celular e a revisão dos textos pelo Bruno.
+Não verificado: Firefox e WebKit depois da correção das contagens (a suíte completa foi repetida no estado mesclado com a `main`, ver abaixo); a conferência visual em celular.

@@ -7,6 +7,7 @@ import type { DetailProject } from "@/config/projects";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 import { columns, measure } from "./layout";
+import { ProjectDemo } from "./ProjectDemo";
 import { ProjectFigure } from "./ProjectFigure";
 import { ProjectTechnologies } from "./ProjectTechnologies";
 
@@ -41,7 +42,8 @@ type Decision = { title: string; text: string };
 
 /** Página de detalhe de um projeto (PROJ-RF-06): cabeçalho e sete seções. */
 export async function ProjectDetail({ project }: ProjectDetailProps) {
-  const { key, repositoryUrl, technologies, detailImages, caption } = project;
+  const { key, repositoryUrl, technologies, detailImages, caption, demo } =
+    project;
   const t = await getTranslations("projects");
   const tNav = await getTranslations("navigation");
   const base = `detail.${key}` as const;
@@ -84,6 +86,7 @@ export async function ProjectDetail({ project }: ProjectDetailProps) {
           </p>
           <ProjectTechnologies technologies={technologies} />
           <div className="mt-4">{repositoryLink()}</div>
+          <ProjectDemo demo={demo} className="mt-10" />
           <ProjectFigure
             images={detailImages}
             caption={caption}

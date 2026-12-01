@@ -13,7 +13,14 @@ const root = process.cwd();
 const imagesDir = path.join(root, "public", "images");
 const kb = 1024;
 
-const maxBytes = { hero: 600 * kb, screen: 300 * kb, svg: 15 * kb };
+const maxBytes = {
+  hero: 600 * kb,
+  screen: 300 * kb,
+  svg: 15 * kb,
+  // GIF de demonstração e seu quadro estático (SPEC-015, RLX-RNF-02).
+  gif: 2048 * kb,
+  poster: 150 * kb,
+};
 
 const ogAlt: Record<Locale, string> = {
   en: "Bruno Lucildo, Senior Backend Developer | Technical Lead. Engineering beyond code.",
@@ -26,7 +33,7 @@ function imageFiles(dir = imagesDir): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) return imageFiles(full);
-    return /\.(png|jpe?g|svg)$/i.test(entry.name)
+    return /\.(png|jpe?g|svg|gif)$/i.test(entry.name)
       ? [
           `/${path.relative(path.join(root, "public"), full).replaceAll("\\", "/")}`,
         ]
@@ -50,7 +57,12 @@ function referencedImages(): string[] {
         : [],
     ),
   );
-  return [...new Set([siteConfig.heroPhoto.src, ...screens, ...icons])];
+  const demos = projects.flatMap((project) =>
+    project.demo ? [project.demo.poster, project.demo.gif] : [],
+  );
+  return [
+    ...new Set([siteConfig.heroPhoto.src, ...screens, ...demos, ...icons]),
+  ];
 }
 
 const publicPath = (file: string) => path.join(root, "public", file);
@@ -60,12 +72,96 @@ function pngSize(bytes: Buffer): { width: number; height: number } {
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
 
+/** Dimensões de um JPEG, lidas do primeiro marcador de quadro (SOF). */
+function jpegSize(bytes: Buffer): { width: number; height: number } {
+  for (let pos = 2; pos < bytes.length - 9; ) {
+    if (bytes[pos] !== 0xff) {
+      pos++;
+      continue;
+    }
+    const marker = bytes[pos + 1] ?? 0;
+    if (marker >= 0xc0 && marker <= 0xc2) {
+      return {
+        width: bytes.readUInt16BE(pos + 7),
+        height: bytes.readUInt16BE(pos + 5),
+      };
+    }
+    pos += 2 + bytes.readUInt16BE(pos + 2);
+  }
+  throw new Error("JPEG sem marcador de quadro");
+}
+
+type GifInfo = {
+  width: number;
+  height: number;
+  /** Atraso de cada quadro, em milissegundos. */
+  delays: number[];
+  /** Nomes das extensões de aplicação (a de laço é `NETSCAPE2.0`). */
+  applications: string[];
+  comments: number;
+  plainText: number;
+};
+
+/** Percorre os blocos de um GIF e devolve o que importa para os testes. */
+function readGif(bytes: Buffer): GifInfo {
+  if (!/^GIF8[79]a$/.test(bytes.toString("latin1", 0, 6))) {
+    throw new Error("não é um GIF");
+  }
+  const info: GifInfo = {
+    width: bytes.readUInt16LE(6),
+    height: bytes.readUInt16LE(8),
+    delays: [],
+    applications: [],
+    comments: 0,
+    plainText: 0,
+  };
+  let pos = 13;
+  const globalTable = bytes[10] ?? 0;
+  if (globalTable & 0x80) pos += 3 * 2 ** ((globalTable & 7) + 1);
+  const skipBlocks = () => {
+    while ((bytes[pos] ?? 0) !== 0) pos += (bytes[pos] ?? 0) + 1;
+    pos++;
+  };
+
+  while (pos < bytes.length) {
+    const block = bytes[pos++];
+    if (block === 0x3b) break;
+    if (block === 0x21) {
+      const label = bytes[pos++];
+      if (label === 0xf9) {
+        info.delays.push(bytes.readUInt16LE(pos + 2) * 10);
+        pos += (bytes[pos] ?? 0) + 2;
+      } else {
+        if (label === 0xfe) info.comments++;
+        if (label === 0x01) info.plainText++;
+        if (label === 0xff) {
+          const size = bytes[pos] ?? 0;
+          info.applications.push(
+            bytes.toString("latin1", pos + 1, pos + 1 + size),
+          );
+        }
+        pos += (bytes[pos] ?? 0) + 1;
+        skipBlocks();
+      }
+    } else if (block === 0x2c) {
+      pos += 8;
+      const packed = bytes[pos++] ?? 0;
+      if (packed & 0x80) pos += 3 * 2 ** ((packed & 7) + 1);
+      pos++;
+      skipBlocks();
+    } else {
+      throw new Error(`bloco de GIF inesperado: ${block}`);
+    }
+  }
+  return info;
+}
+
 test.describe("arquivos de imagem", () => {
   test("toda imagem é usada pelo código e toda referência aponta para um arquivo", () => {
     const files = imageFiles().sort();
     const referenced = referencedImages().sort();
 
-    expect(files.length).toBe(39);
+    expect(files.length).toBe(42);
     expect(
       files.filter((file) => !referenced.includes(file)),
       "arquivos sem uso",
@@ -81,8 +177,14 @@ test.describe("arquivos de imagem", () => {
       maxBytes.hero,
     );
 
-    const screens = imageFiles().filter((file) => file.includes("/projects/"));
-    expect(screens.length).toBe(21);
+    // O GIF de demonstração e o quadro estático têm limites próprios (testes abaixo).
+    const screens = imageFiles().filter(
+      (file) =>
+        file.includes("/projects/") &&
+        !file.endsWith(".gif") &&
+        !file.includes("-demo-poster"),
+    );
+    expect(screens.length).toBe(22);
     for (const file of screens) {
       expect(statSync(publicPath(file)).size, file).toBeLessThan(
         maxBytes.screen,
@@ -122,6 +224,13 @@ test.describe("arquivos de imagem", () => {
           if (marker === 0xfe) found.push("COM");
           pos += 2 + bytes.readUInt16BE(pos + 2);
         }
+      } else if (file.endsWith(".gif")) {
+        const gif = readGif(bytes);
+        if (gif.comments > 0) found.push("comentário");
+        if (gif.plainText > 0) found.push("texto simples");
+        found.push(
+          ...gif.applications.filter((name) => name !== "NETSCAPE2.0"),
+        );
       } else {
         const text = bytes.toString("utf8");
         for (const marker of ["<metadata", "xpacket", "sodipodi", "inkscape"]) {
@@ -131,6 +240,56 @@ test.describe("arquivos de imagem", () => {
 
       expect(found, file).toEqual([]);
     }
+  });
+
+  test("width e height de projects.ts são os dos arquivos de imagem", () => {
+    for (const project of projects) {
+      for (const image of [...project.listImages, ...project.detailImages]) {
+        const files =
+          typeof image.src === "string"
+            ? [image.src]
+            : Object.values(image.src as Record<string, string>);
+        for (const file of files) {
+          const bytes = readFileSync(publicPath(file));
+          const size = file.endsWith(".png") ? pngSize(bytes) : jpegSize(bytes);
+          expect(size, file).toEqual({
+            width: image.width,
+            height: image.height,
+          });
+        }
+      }
+    }
+  });
+
+  test("o GIF do Reelix e o quadro estático respeitam os limites da SPEC-015", () => {
+    const demo = projects.find((project) => project.demo)?.demo;
+    expect(demo).toBeTruthy();
+    if (!demo) return;
+
+    const gifBytes = readFileSync(publicPath(demo.gif));
+    const gif = readGif(gifBytes);
+    expect(gifBytes.length).toBeLessThanOrEqual(maxBytes.gif);
+    expect(gif.width).toBeLessThanOrEqual(360);
+    expect({ width: gif.width, height: gif.height }).toEqual({
+      width: demo.width,
+      height: demo.height,
+    });
+
+    // Até 12 segundos, laço contínuo e pelo menos 1 segundo parado no último quadro.
+    const total = gif.delays.reduce((sum, delay) => sum + delay, 0);
+    expect(total).toBeLessThanOrEqual(12_000);
+    expect(gif.applications).toContain("NETSCAPE2.0");
+    expect(gif.delays.at(-1) ?? 0).toBeGreaterThanOrEqual(1000);
+    // Nenhum quadro passa de 15 por segundo, e a rolagem (movimento contínuo) roda a cerca de 11.
+    expect(Math.min(...gif.delays)).toBeGreaterThanOrEqual(66);
+    expect(gif.delays.filter((delay) => delay <= 100).length).toBeGreaterThan(
+      8,
+    );
+
+    // O quadro estático é do mesmo tamanho do GIF e leve.
+    const poster = readFileSync(publicPath(demo.poster));
+    expect(poster.length).toBeLessThanOrEqual(maxBytes.poster);
+    expect(jpegSize(poster)).toEqual({ width: gif.width, height: gif.height });
   });
 
   test("as cores da marca em brand.ts são as de tokens.css", () => {
@@ -191,7 +350,7 @@ const imagePages: Record<Locale, { path: string; images: number }[]> = {
     { path: "/en", images: 1 },
     { path: "/en/about", images: 0 },
     { path: "/en/projects", images: 9 },
-    { path: "/en/projects/reelix", images: 9 },
+    { path: "/en/projects/reelix", images: 11 },
     { path: "/en/projects/rondo", images: 6 },
     { path: "/en/projects/football-stat-analytics", images: 0 },
     { path: "/en/technologies", images: 0 },
@@ -200,7 +359,7 @@ const imagePages: Record<Locale, { path: string; images: number }[]> = {
     { path: "/pt-BR", images: 1 },
     { path: "/pt-BR/sobre", images: 0 },
     { path: "/pt-BR/projetos", images: 9 },
-    { path: "/pt-BR/projetos/reelix", images: 9 },
+    { path: "/pt-BR/projetos/reelix", images: 11 },
     { path: "/pt-BR/projetos/rondo", images: 6 },
   ],
 };

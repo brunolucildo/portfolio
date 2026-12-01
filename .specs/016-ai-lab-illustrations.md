@@ -8,7 +8,7 @@
 | Identificador | SPEC-016 |
 | Slug | `016-ai-lab-illustrations` |
 | Versão | 0.6.0 |
-| Status | In Review (2026-12-01): implementada e verificada (seção 15); a revisão visual do Bruno e o commit aguardam. Todas as perguntas abertas foram respondidas e os textos estão aprovados. |
+| Status | Done (2026-12-01): implementada e verificada (seção 15), com a revisão visual e os textos aprovados pelo Bruno. |
 | Data | 2026-12-01 |
 | Origem | Pedido do Bruno em 2026-12-01 ("ilustrar as experiências do AI Lab de alguma forma, aceito sugestões") e escolha das alternativas **B (artefatos reais)** e **E (terminal)** na mesma data, com o terminal "de forma simulada, sem rodar o código real". |
 
@@ -484,8 +484,8 @@ Por experimento: `rag-grounding` (terminal documentado), `output-validation` (te
 
 ### 15.5. Pendências
 
-- Revisão visual do Bruno (filtros da CNN, terminais e diagramas).
-- Push e PR (aguardam autorização).
+- ~~Revisão visual do Bruno (filtros da CNN, terminais e diagramas)~~: aprovada em 2026-12-01.
+- Push e PR: feitos em 2026-12-01 (PR #29).
 
 ## Anexo A. Diagramas do método (experimentos sem material real)
 

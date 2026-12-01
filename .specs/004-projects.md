@@ -1,5 +1,7 @@
 # SPEC-004 — Projects
 
+> **Atualização de 2026-12-01 (SPEC-015):** as telas do Reelix foram refeitas com o app atual, em dados simulados (a legenda deixa de dizer que as imagens vêm do TMDB e mantém o crédito), e o detalhe do Reelix passa a ter dez telas (a de acompanhamento entrou, depois da watchlist) e uma demonstração em GIF acima da fileira de telas, parada até o clique. PROJ-RF-15 e PROJ-RF-16 valem com essa mudança; o "Current state" do Reelix foi corrigido (o app mobile tem testes automatizados). Vale a SPEC-015.
+
 > **Atualização de 2026-11-12 (SPEC-014):** o Rondo passa a ser o quarto projeto da lista, em terceiro lugar, com página de detalhe em `/projects/rondo`. Onde esta SPEC diz "três projetos" ou lista só Football, Reelix e FintaLab, vale a SPEC-014. O detalhe do Rondo tem cinco decisões técnicas (as demais têm quatro).
 
 ## 1. Identificação
