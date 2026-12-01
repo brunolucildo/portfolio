@@ -33,6 +33,7 @@ type ProjectsPage = {
   projects: ProjectExpectation[];
   captions: { reelix: string; rondo: string; fintalab: string };
   reelixAlts: string[];
+  reelixDemo: typeof reelixDemoEn;
   rondoAlts: string[];
   sectionTitles: string[];
   detailTitles: { football: string; reelix: string; rondo: string };
@@ -67,31 +68,52 @@ const fintalabImages = (locale: string) =>
     (screen) => `/images/projects/fintalab-${screen}.${locale}.png`,
   );
 
-/** Textos alternativos das nove telas do Reelix, na ordem do detalhe. */
+/** Textos alternativos das dez telas do Reelix, na ordem do detalhe. */
 const reelixAltsEn: string[] = [
-  'Reelix home screen on a phone: the Series tab with "Continue watching" and "Start watching" rows of series posters and the start of the release calendar. The app interface is in Portuguese.',
-  'Reelix home screen on a phone, Movies tab: a "Quero assistir" row with one movie poster, a row of featured movies and the start of the favorites row. The app interface is in Portuguese.',
-  'Reelix catalog search on a phone: the Movies and Series tabs, a search field with "Interestelar" and two results with poster and year. The app interface is in Portuguese.',
-  "Reelix title screen for the series Breaking Bad on a phone: a backdrop image, the release date, action buttons, the synopsis and the seasons and episodes tabs with watched progress. The app interface is in Portuguese.",
-  "Reelix reviews and comments section on a phone: a half-star rating control with a private or public choice, and a comment box with a spoiler checkbox and a visibility choice. The app interface is in Portuguese.",
-  "Reelix watchlist screen on a phone: tabs for favorites, watchlist and my lists, a catalog search field, a sort option and two titles with poster, type, year and genre. The app interface is in Portuguese.",
-  "Reelix profile screen on a phone: avatar choices (initials and illustrated characters) and a row of achievement badges with a link to progress and statistics. The app interface is in Portuguese.",
-  "Reelix achievements and statistics screen on a phone: totals of episodes, series, movies and records, estimated viewing time and the current month's activity. The app interface is in Portuguese.",
-  'Reelix sign-in screen on a phone: the reelix logo, the headline "Suas histórias começam aqui." and e-mail and password fields. The app interface is in Portuguese.',
+  'Reelix home screen on a phone: the Series tab with a "Continuar assistindo" row of three series posters with watched-episode progress, a "Comece por aqui" row and the start of the upcoming episodes list. The app interface is in Portuguese.',
+  'Reelix home screen on a phone, Movies tab: a "Quero assistir" row with two movie posters, an "Em alta" row with three movies and the start of the "Seus filmes favoritos" row. The app interface is in Portuguese.',
+  'Reelix catalog search on a phone: the Movies and Series tabs, a search field with the letter "r" and three series results with poster, year and genres. The app interface is in Portuguese.',
+  'Reelix title screen for the series Ruptura on a phone: a backdrop image, the poster, the original title, a "Marcar episódios" button with action buttons for watchlist, favorites and lists, the synopsis and the seasons tabs with watched progress. The app interface is in Portuguese.',
+  "Reelix notes and comments section on a phone: a half-star rating of 4.5 out of 5 with a private or public choice and an update button, and a comment box with a spoiler checkbox, a visibility choice and the start of the comments list. The app interface is in Portuguese.",
+  'Reelix "Minha Lista" screen on a phone, on the "Quero assistir" tab: tabs for tracking, watchlist and favorites, a sort option and three titles with poster, type, year, genres and a remove action. The app interface is in Portuguese.',
+  'Reelix "Minha Lista" screen on a phone, on the "Acompanhando" tab: three series with poster, a progress bar of watched episodes, the count of episodes left and a button to register and see the history. The app interface is in Portuguese.',
+  'Reelix profile screen on a phone: avatar, name and bio, an "Editar perfil" button, links to achievements, my ratings and settings, the TMDB credit and the reelix logo with the app version. The app interface is in Portuguese.',
+  "Reelix achievements screen on a phone: a list of five achievements, three earned and two in progress with a progress bar, and the start of the monthly totals of movies and episodes. The app interface is in Portuguese.",
+  'Reelix sign-in screen on a phone: the reelix logo, the headline "Suas histórias começam aqui.", e-mail and password fields and an "Entrar" button with links to recover the password and create an account. The app interface is in Portuguese.',
 ];
 
-/** Textos alternativos das nove telas do Reelix, na ordem do detalhe. */
+/** Textos da demonstração em GIF do Reelix (SPEC-015). */
+const reelixDemoEn = {
+  alt: "Reelix on a phone, in four steps: the home screen with rows of series; a search typed letter by letter; the title screen scrolled down to its seasons and episodes; the lists screen with the watched progress of each series. The app interface is in Portuguese.",
+  caption:
+    "The app in use, with simulated data: browsing the home screen, searching for a title, opening it and checking watched progress in the lists. The app interface is in Portuguese.",
+  play: "Play demo",
+  pause: "Pause demo",
+  error: "The demo could not be loaded.",
+};
+
+/** Textos alternativos das dez telas do Reelix, na ordem do detalhe. */
 const reelixAltsPt: string[] = [
-  'Tela inicial do Reelix no celular: a aba Séries com as fileiras "Continuar Assistindo" e "Começar a Assistir", com pôsteres de séries, e o início do calendário de estreias.',
-  'Tela inicial do Reelix no celular, aba Filmes: a fileira "Quero assistir" com um pôster de filme, a fileira de filmes em destaque e o início dos favoritos.',
-  'Pesquisa no catálogo do Reelix no celular: as abas Filmes e Séries, o campo de busca com "Interestelar" e dois resultados com pôster e ano.',
-  "Tela de título do Reelix no celular, para a série Breaking Bad: uma imagem de fundo, a data de lançamento, botões de ação, a sinopse e as abas de temporadas e episódios com o progresso assistido.",
-  "Seção de avaliações e comentários do Reelix no celular: o controle de nota em meia estrela com a escolha entre privado e público, e a caixa de comentário com a opção de marcar como spoiler e a escolha de visibilidade.",
-  "Tela de watchlist do Reelix no celular: abas de favoritos, watchlist e minhas listas, campo de busca no catálogo, opção de ordenação e dois títulos com pôster, tipo, ano e gênero.",
-  "Tela de perfil do Reelix no celular: opções de avatar (iniciais e personagens ilustrados) e uma fileira de medalhas de conquistas com um link para progresso e estatísticas.",
-  "Tela de conquistas e estatísticas do Reelix no celular: totais de episódios, séries, filmes e registros, tempo estimado de exibição e a atividade do mês.",
-  'Tela de entrada do Reelix no celular: o logotipo do reelix, o título "Suas histórias começam aqui." e os campos de e-mail e senha.',
+  'Tela inicial do Reelix no celular: a aba Séries com a fileira "Continuar assistindo", com três séries e o progresso de episódios vistos, a fileira "Comece por aqui" e o início da lista de próximos episódios.',
+  'Tela inicial do Reelix no celular, aba Filmes: a fileira "Quero assistir" com dois pôsteres de filmes, a fileira "Em alta" com três filmes e o início da fileira "Seus filmes favoritos".',
+  'Pesquisa no catálogo do Reelix no celular: as abas Filmes e Séries, o campo de busca com a letra "r" e três séries nos resultados, com pôster, ano e gêneros.',
+  'Tela de título do Reelix no celular, para a série Ruptura: uma imagem de fundo, o pôster, o título original, o botão "Marcar episódios" com botões de ação para a lista de desejos, os favoritos e as listas, a sinopse e as abas de temporadas com o progresso assistido.',
+  "Seção de notas e comentários do Reelix no celular: a nota em meia estrela, 4,5 de 5, com a escolha entre privado e público e o botão de atualizar, e a caixa de comentário com a opção de marcar como spoiler, a escolha de visibilidade e o início da lista de comentários.",
+  'Tela "Minha Lista" do Reelix no celular, na aba "Quero assistir": abas de acompanhamento, quero assistir e favoritos, uma opção de ordenação e três títulos com pôster, tipo, ano, gêneros e a ação de remover.',
+  'Tela "Minha Lista" do Reelix no celular, na aba "Acompanhando": três séries com pôster, uma barra de progresso dos episódios assistidos, a contagem de episódios que faltam e um botão para registrar e ver o histórico.',
+  'Tela de perfil do Reelix no celular: avatar, nome e biografia, o botão "Editar perfil", links para conquistas, minhas avaliações e configurações, o crédito do TMDB e o logotipo do reelix com a versão do app.',
+  "Tela de conquistas do Reelix no celular: uma lista de cinco conquistas, três obtidas e duas em andamento com barra de progresso, e o início dos totais do mês de filmes e episódios.",
+  'Tela de entrada do Reelix no celular: o logotipo do reelix, o título "Suas histórias começam aqui.", os campos de e-mail e senha e o botão "Entrar", com links para recuperar a senha e criar uma conta.',
 ];
+
+const reelixDemoPt = {
+  alt: "Reelix em um celular, em quatro etapas: a tela inicial com fileiras de séries; uma busca digitada letra por letra; a tela do título rolada até as temporadas e os episódios; a tela de listas com o progresso assistido de cada série. A interface do app está em português.",
+  caption:
+    "O app em uso, com dados simulados: a tela inicial, a busca de um título, a abertura do título e o progresso assistido nas listas. A interface do app está em português.",
+  play: "Reproduzir demonstração",
+  pause: "Pausar demonstração",
+  error: "Não foi possível carregar a demonstração.",
+};
 
 /** Textos alternativos das seis telas do Rondo, na ordem do detalhe. */
 const rondoAltsEn: string[] = [
@@ -200,13 +222,14 @@ const pages: ProjectsPage[] = [
     ],
     captions: {
       reelix:
-        "Screens from the development build. The app interface is in Portuguese. Movie and series data and images from TMDB. This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.",
+        "Screens from the development build, captured with simulated data and generated posters. The app interface is in Portuguese. This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.",
       rondo:
         "Screens from the local development build, with scripted model answers and no real data. The app interface is in English, and the experts' suggested questions are in Portuguese.",
       fintalab:
         "Screens from the static concept prototype. All people, clubs and numbers are fictional.",
     },
     reelixAlts: reelixAltsEn,
+    reelixDemo: reelixDemoEn,
     rondoAlts: rondoAltsEn,
     sectionTitles: [
       "Overview",
@@ -302,13 +325,14 @@ const pages: ProjectsPage[] = [
     ],
     captions: {
       reelix:
-        "Telas da versão de desenvolvimento. A interface do app está em português. Dados e imagens de filmes e séries do TMDB. Este produto usa o TMDB e as APIs do TMDB, mas não é endossado, certificado nem aprovado de outra forma pelo TMDB.",
+        "Telas da versão de desenvolvimento, capturadas com dados simulados e pôsteres gerados. A interface do app está em português. Este produto usa o TMDB e as APIs do TMDB, mas não é endossado, certificado nem aprovado de outra forma pelo TMDB.",
       rondo:
         "Telas da versão de desenvolvimento local, com respostas do modelo roteirizadas e sem dados reais. A interface do app está em inglês, e as perguntas sugeridas dos especialistas estão em português.",
       fintalab:
         "Telas do protótipo conceitual estático. Todas as pessoas, clubes e números são fictícios.",
     },
     reelixAlts: reelixAltsPt,
+    reelixDemo: reelixDemoPt,
     rondoAlts: rondoAltsPt,
     sectionTitles: [
       "Visão geral",
@@ -462,9 +486,11 @@ for (const projects of pages) {
         "reelix-title.jpg",
         "reelix-reviews.png",
         "reelix-watchlist.jpg",
+        "reelix-tracking.png",
         "reelix-profile.png",
         "reelix-stats.png",
         "reelix-login.png",
+        "reelix-demo-poster.jpg",
         ...rondoImages.map((image) => path.basename(image)),
         ...["landing", "evaluation", "roster"].map(
           (screen) => `fintalab-${screen}.${projects.locale}.png`,
@@ -734,7 +760,7 @@ for (const projects of pages) {
           return;
         }
 
-        await expect(images).toHaveCount(9);
+        await expect(images).toHaveCount(11);
         const sources = await images.evaluateAll((els) =>
           els.map((el) => {
             const url = new URL(
@@ -745,12 +771,14 @@ for (const projects of pages) {
           }),
         );
         expect(sources).toEqual([
+          "/images/projects/reelix-demo-poster.jpg",
           "/images/projects/reelix-home.jpg",
           "/images/projects/reelix-movies.jpg",
           "/images/projects/reelix-search.jpg",
           "/images/projects/reelix-title.jpg",
           "/images/projects/reelix-reviews.png",
           "/images/projects/reelix-watchlist.jpg",
+          "/images/projects/reelix-tracking.png",
           "/images/projects/reelix-profile.png",
           "/images/projects/reelix-stats.png",
           "/images/projects/reelix-login.png",
@@ -759,14 +787,15 @@ for (const projects of pages) {
           await images.evaluateAll((els) =>
             els.map((el) => el.getAttribute("alt")),
           ),
-        ).toEqual(projects.reelixAlts);
+        ).toEqual([projects.reelixDemo.alt, ...projects.reelixAlts]);
         for (const image of await images.all()) {
           expect(await image.getAttribute("width")).not.toBeNull();
           expect(await image.getAttribute("height")).not.toBeNull();
         }
-        await expect(page.locator("main figcaption")).toHaveText(
+        await expect(page.locator("main figcaption")).toHaveText([
+          projects.reelixDemo.caption,
           projects.captions.reelix,
-        );
+        ]);
       });
 
       test("define metadados indexáveis, com a rota equivalente no outro idioma", async ({
@@ -924,7 +953,7 @@ for (const width of [1440, 390]) {
   });
 }
 
-// As nove telas do Reelix ficam em uma única fileira rolável, em qualquer largura,
+// As dez telas do Reelix ficam em uma única fileira rolável, em qualquer largura,
 // e a fileira recebe foco para ser operada pelo teclado.
 for (const width of [1440, 390]) {
   test(`as telas do Reelix ficam em uma fileira rolável e focável com ${width} px`, async ({
@@ -943,7 +972,7 @@ for (const width of [1440, 390]) {
           Math.round(el.getBoundingClientRect().top + window.scrollY),
         ),
       );
-    expect(tops).toHaveLength(9);
+    expect(tops).toHaveLength(10);
     expect(new Set(tops).size).toBe(1);
 
     const scrolls = await gallery.evaluate(
@@ -1035,6 +1064,157 @@ test("o Football inclui o número de testes, único número de qualidade", async
 
   expect(text).toContain("109 automated tests");
   expect(text.match(/\d+\s?%/g)).toBeNull();
+});
+
+// Demonstração em GIF do Reelix (SPEC-015): parada até o clique, com quadro estático.
+const demoLocales = [
+  { path: "/en/projects/reelix", demo: reelixDemoEn },
+  { path: "/pt-BR/projetos/reelix", demo: reelixDemoPt },
+];
+
+for (const { path: detail, demo } of demoLocales) {
+  test(`a demonstração do Reelix fica parada até o clique e só então baixa o GIF: ${detail}`, async ({
+    page,
+  }) => {
+    const gifRequests: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("reelix-demo.gif")) {
+        gifRequests.push(request.url());
+      }
+    });
+    await page.goto(detail, { waitUntil: "networkidle" });
+
+    const figure = page.locator('[data-project-demo="reelix"]');
+    const player = figure.locator("[data-demo-state]");
+    await expect(player).toHaveAttribute("data-demo-state", "idle");
+    expect(gifRequests).toEqual([]);
+    await expect(figure.locator("img")).toHaveAttribute(
+      "src",
+      /reelix-demo-poster\.jpg/,
+    );
+
+    const play = figure.getByRole("button", { name: demo.play });
+    await expect(play).toBeVisible();
+    expect((await play.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+    const before = await figure.locator("img").boundingBox();
+
+    await play.click();
+    await expect(player).toHaveAttribute("data-demo-state", "playing");
+    expect(gifRequests.length).toBeGreaterThan(0);
+    await expect(figure.locator("img")).toHaveAttribute(
+      "src",
+      /reelix-demo\.gif/,
+    );
+    const after = await figure.locator("img").boundingBox();
+    expect(Math.round(after?.width ?? 0)).toBe(Math.round(before?.width ?? -1));
+    expect(Math.round(after?.height ?? 0)).toBe(
+      Math.round(before?.height ?? -1),
+    );
+
+    await figure.getByRole("button", { name: demo.pause }).click();
+    await expect(player).toHaveAttribute("data-demo-state", "idle");
+    await expect(figure.locator("img")).toHaveAttribute(
+      "src",
+      /reelix-demo-poster\.jpg/,
+    );
+
+    // Reproduzir de novo usa uma URL própria, para o GIF recomeçar do primeiro quadro.
+    await figure.getByRole("button", { name: demo.play }).click();
+    await expect(player).toHaveAttribute("data-demo-state", "playing");
+    await expect(figure.locator("img")).toHaveAttribute("src", /play=2/);
+  });
+}
+
+test("com movimento reduzido, o GIF do Reelix também só toca no clique", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const gifRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("reelix-demo.gif")) {
+      gifRequests.push(request.url());
+    }
+  });
+  await page.goto("/en/projects/reelix", { waitUntil: "networkidle" });
+
+  const figure = page.locator('[data-project-demo="reelix"]');
+  await expect(figure.locator("[data-demo-state]")).toHaveAttribute(
+    "data-demo-state",
+    "idle",
+  );
+  expect(gifRequests).toEqual([]);
+});
+
+test("sem JavaScript, a demonstração do Reelix mostra o quadro estático e a legenda, sem botão", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/en/projects/reelix");
+
+  const figure = page.locator('[data-project-demo="reelix"]');
+  await expect(figure.locator("img")).toHaveAttribute(
+    "src",
+    /reelix-demo-poster\.jpg/,
+  );
+  await expect(figure.locator("figcaption")).toHaveText(reelixDemoEn.caption);
+  await expect(figure.getByRole("button")).toHaveCount(0);
+  await context.close();
+});
+
+test("se o GIF do Reelix falhar, o quadro estático fica e o erro é anunciado", async ({
+  page,
+}) => {
+  await page.route("**/reelix-demo.gif*", (route) => route.abort());
+  await page.goto("/en/projects/reelix", { waitUntil: "networkidle" });
+
+  const figure = page.locator('[data-project-demo="reelix"]');
+  await figure.getByRole("button", { name: reelixDemoEn.play }).click();
+  await expect(figure.locator("[data-demo-state]")).toHaveAttribute(
+    "data-demo-state",
+    "error",
+  );
+  await expect(figure.getByRole("status")).toHaveText(reelixDemoEn.error);
+  await expect(figure.locator("img")).toHaveAttribute(
+    "src",
+    /reelix-demo-poster\.jpg/,
+  );
+  await expect(
+    figure.getByRole("button", { name: reelixDemoEn.play }),
+  ).toBeVisible();
+});
+
+test("só a página do Reelix tem a demonstração em GIF", async ({ page }) => {
+  for (const target of [
+    "/en",
+    "/en/projects",
+    "/en/projects/rondo",
+    "/en/projects/football-stat-analytics",
+    "/pt-BR/projetos",
+  ]) {
+    await page.goto(target);
+    await expect(page.locator("[data-project-demo]"), target).toHaveCount(0);
+  }
+});
+
+test("o estado do Reelix não diz mais que o app mobile não tem testes automatizados", async ({
+  page,
+}) => {
+  await page.goto("/en/projects/reelix");
+  const text = await mainText(page);
+  expect(text).not.toContain("no automated tests");
+  expect(text).toContain("the mobile app has automated tests");
+  expect(text).toContain("no end-to-end tests on a device");
+  expect(text).toContain("Remote push notifications are disabled");
+  expect(text).toContain("the Android widget is not implemented");
+  expect(text.match(/\d+\s?%/g)).toBeNull();
+  expect(text).not.toMatch(/\d+ (automated )?tests/);
+
+  await page.goto("/pt-BR/projetos/reelix");
+  const textPt = await mainText(page);
+  expect(textPt).not.toContain("ainda não tem testes automatizados");
+  expect(textPt).toContain("o app mobile tem testes automatizados");
+  expect(textPt).toContain("sem testes end-to-end em aparelho");
 });
 
 for (const target of [

@@ -1,5 +1,7 @@
 # SPEC-011 — Photography and Visual Assets
 
+> **Atualização de 2026-12-01 (SPEC-015):** "novas capturas dos projetos" e "animações e vídeos" deixam de estar fora do escopo para o Reelix: as telas foram recapturadas e há um GIF de demonstração. VIS-RF-06 passa a distinguir o GIF (até 2 MB) e o quadro estático (até 150 KB) das telas (até 300 KB); VIS-RF-07 cobre também GIF (sem comentários nem extensões de aplicação além da de laço). O inventário passa de 21 para 23 arquivos de tela, mais o GIF. Vale a SPEC-015.
+
 ## 1. Identificação
 
 | Campo | Valor |

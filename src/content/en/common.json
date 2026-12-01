@@ -180,20 +180,21 @@
       }
     },
     "captions": {
-      "reelix": "Screens from the development build. The app interface is in Portuguese. Movie and series data and images from TMDB. This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.",
+      "reelix": "Screens from the development build, captured with simulated data and generated posters. The app interface is in Portuguese. This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.",
       "rondo": "Screens from the local development build, with scripted model answers and no real data. The app interface is in English, and the experts' suggested questions are in Portuguese.",
       "fintalab": "Screens from the static concept prototype. All people, clubs and numbers are fictional."
     },
     "images": {
-      "reelixHome": "Reelix home screen on a phone: the Series tab with \"Continue watching\" and \"Start watching\" rows of series posters and the start of the release calendar. The app interface is in Portuguese.",
-      "reelixMovies": "Reelix home screen on a phone, Movies tab: a \"Quero assistir\" row with one movie poster, a row of featured movies and the start of the favorites row. The app interface is in Portuguese.",
-      "reelixSearch": "Reelix catalog search on a phone: the Movies and Series tabs, a search field with \"Interestelar\" and two results with poster and year. The app interface is in Portuguese.",
-      "reelixTitle": "Reelix title screen for the series Breaking Bad on a phone: a backdrop image, the release date, action buttons, the synopsis and the seasons and episodes tabs with watched progress. The app interface is in Portuguese.",
-      "reelixReviews": "Reelix reviews and comments section on a phone: a half-star rating control with a private or public choice, and a comment box with a spoiler checkbox and a visibility choice. The app interface is in Portuguese.",
-      "reelixWatchlist": "Reelix watchlist screen on a phone: tabs for favorites, watchlist and my lists, a catalog search field, a sort option and two titles with poster, type, year and genre. The app interface is in Portuguese.",
-      "reelixProfile": "Reelix profile screen on a phone: avatar choices (initials and illustrated characters) and a row of achievement badges with a link to progress and statistics. The app interface is in Portuguese.",
-      "reelixStats": "Reelix achievements and statistics screen on a phone: totals of episodes, series, movies and records, estimated viewing time and the current month's activity. The app interface is in Portuguese.",
-      "reelixLogin": "Reelix sign-in screen on a phone: the reelix logo, the headline \"Suas histórias começam aqui.\" and e-mail and password fields. The app interface is in Portuguese.",
+      "reelixHome": "Reelix home screen on a phone: the Series tab with a \"Continuar assistindo\" row of three series posters with watched-episode progress, a \"Comece por aqui\" row and the start of the upcoming episodes list. The app interface is in Portuguese.",
+      "reelixMovies": "Reelix home screen on a phone, Movies tab: a \"Quero assistir\" row with two movie posters, an \"Em alta\" row with three movies and the start of the \"Seus filmes favoritos\" row. The app interface is in Portuguese.",
+      "reelixSearch": "Reelix catalog search on a phone: the Movies and Series tabs, a search field with the letter \"r\" and three series results with poster, year and genres. The app interface is in Portuguese.",
+      "reelixTitle": "Reelix title screen for the series Ruptura on a phone: a backdrop image, the poster, the original title, a \"Marcar episódios\" button with action buttons for watchlist, favorites and lists, the synopsis and the seasons tabs with watched progress. The app interface is in Portuguese.",
+      "reelixReviews": "Reelix notes and comments section on a phone: a half-star rating of 4.5 out of 5 with a private or public choice and an update button, and a comment box with a spoiler checkbox, a visibility choice and the start of the comments list. The app interface is in Portuguese.",
+      "reelixWatchlist": "Reelix \"Minha Lista\" screen on a phone, on the \"Quero assistir\" tab: tabs for tracking, watchlist and favorites, a sort option and three titles with poster, type, year, genres and a remove action. The app interface is in Portuguese.",
+      "reelixTracking": "Reelix \"Minha Lista\" screen on a phone, on the \"Acompanhando\" tab: three series with poster, a progress bar of watched episodes, the count of episodes left and a button to register and see the history. The app interface is in Portuguese.",
+      "reelixProfile": "Reelix profile screen on a phone: avatar, name and bio, an \"Editar perfil\" button, links to achievements, my ratings and settings, the TMDB credit and the reelix logo with the app version. The app interface is in Portuguese.",
+      "reelixStats": "Reelix achievements screen on a phone: a list of five achievements, three earned and two in progress with a progress bar, and the start of the monthly totals of movies and episodes. The app interface is in Portuguese.",
+      "reelixLogin": "Reelix sign-in screen on a phone: the reelix logo, the headline \"Suas histórias começam aqui.\", e-mail and password fields and an \"Entrar\" button with links to recover the password and create an account. The app interface is in Portuguese.",
       "rondoExpert": "Rondo home with the Head Coach expert selected: a pixel-art portrait, the role, a short description and suggested questions, above the bar with the Your connections, Add connection and Add link buttons, the expert selector and the message field. The app interface is in English.",
       "rondoExpertHealth": "Rondo home with the Sports Physician expert selected: a pixel-art portrait, the role \"Athlete health\" and suggested questions, with a notice under the message field that the content is informational support and does not replace a licensed professional.",
       "rondoAnswer": "Rondo chat with the Head Coach: a message from the user, an answer from the expert and a Sources box listing the file weekly-plan.txt. The answer text is scripted.",
@@ -270,7 +271,7 @@
             "text": "An automatic spoiler classifier exists on the server but is disabled by default while cost and data policy are decided; manual spoiler flagging works without it."
           }
         ],
-        "state": "In development. The code covers accounts, onboarding, discovery, tracking, lists, ratings and comments, friends, notifications and achievements, but the repository itself states that this describes the implementation and does not confirm a production deployment. Remote push notifications are disabled, the Android widget is not implemented and the mobile app has no automated tests yet."
+        "state": "In development. The code covers accounts, onboarding, discovery, tracking, lists, ratings and comments, friends, notifications and achievements, but the repository itself states that this describes the implementation and does not confirm a production deployment. Remote push notifications are disabled, the Android widget is not implemented and the mobile app has automated tests, with end-to-end flows run on the web build, but no end-to-end tests on a device."
       },
       "rondo": {
         "metadata": {
@@ -308,6 +309,17 @@
           }
         ],
         "state": "Concluded: development of the project is finished. It runs end to end on a local machine, with account creation and e-mail confirmation, sign-in and password recovery, chat with seven experts and persistent history, connections of five kinds of source, answers with citations, and observability of the agents. It is not deployed. The quality of the answers has not been evaluated with the real models: the automated tests use scripted models, and the Gemini integration was never called with a real key. Request limits and locks live in the memory of a single API instance, so more than one instance would need shared storage. The interface is in English, and the screens shown here come from the local development build, with scripted model answers and no real data."
+      }
+    },
+    "demo": {
+      "labels": {
+        "play": "Play demo",
+        "pause": "Pause demo",
+        "error": "The demo could not be loaded."
+      },
+      "reelix": {
+        "caption": "The app in use, with simulated data: browsing the home screen, searching for a title, opening it and checking watched progress in the lists. The app interface is in Portuguese.",
+        "alt": "Reelix on a phone, in four steps: the home screen with rows of series; a search typed letter by letter; the title screen scrolled down to its seasons and episodes; the lists screen with the watched progress of each series. The app interface is in Portuguese."
       }
     }
   },

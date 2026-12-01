@@ -180,20 +180,21 @@
       }
     },
     "captions": {
-      "reelix": "Telas da versão de desenvolvimento. A interface do app está em português. Dados e imagens de filmes e séries do TMDB. Este produto usa o TMDB e as APIs do TMDB, mas não é endossado, certificado nem aprovado de outra forma pelo TMDB.",
+      "reelix": "Telas da versão de desenvolvimento, capturadas com dados simulados e pôsteres gerados. A interface do app está em português. Este produto usa o TMDB e as APIs do TMDB, mas não é endossado, certificado nem aprovado de outra forma pelo TMDB.",
       "rondo": "Telas da versão de desenvolvimento local, com respostas do modelo roteirizadas e sem dados reais. A interface do app está em inglês, e as perguntas sugeridas dos especialistas estão em português.",
       "fintalab": "Telas do protótipo conceitual estático. Todas as pessoas, clubes e números são fictícios."
     },
     "images": {
-      "reelixHome": "Tela inicial do Reelix no celular: a aba Séries com as fileiras \"Continuar Assistindo\" e \"Começar a Assistir\", com pôsteres de séries, e o início do calendário de estreias.",
-      "reelixMovies": "Tela inicial do Reelix no celular, aba Filmes: a fileira \"Quero assistir\" com um pôster de filme, a fileira de filmes em destaque e o início dos favoritos.",
-      "reelixSearch": "Pesquisa no catálogo do Reelix no celular: as abas Filmes e Séries, o campo de busca com \"Interestelar\" e dois resultados com pôster e ano.",
-      "reelixTitle": "Tela de título do Reelix no celular, para a série Breaking Bad: uma imagem de fundo, a data de lançamento, botões de ação, a sinopse e as abas de temporadas e episódios com o progresso assistido.",
-      "reelixReviews": "Seção de avaliações e comentários do Reelix no celular: o controle de nota em meia estrela com a escolha entre privado e público, e a caixa de comentário com a opção de marcar como spoiler e a escolha de visibilidade.",
-      "reelixWatchlist": "Tela de watchlist do Reelix no celular: abas de favoritos, watchlist e minhas listas, campo de busca no catálogo, opção de ordenação e dois títulos com pôster, tipo, ano e gênero.",
-      "reelixProfile": "Tela de perfil do Reelix no celular: opções de avatar (iniciais e personagens ilustrados) e uma fileira de medalhas de conquistas com um link para progresso e estatísticas.",
-      "reelixStats": "Tela de conquistas e estatísticas do Reelix no celular: totais de episódios, séries, filmes e registros, tempo estimado de exibição e a atividade do mês.",
-      "reelixLogin": "Tela de entrada do Reelix no celular: o logotipo do reelix, o título \"Suas histórias começam aqui.\" e os campos de e-mail e senha.",
+      "reelixHome": "Tela inicial do Reelix no celular: a aba Séries com a fileira \"Continuar assistindo\", com três séries e o progresso de episódios vistos, a fileira \"Comece por aqui\" e o início da lista de próximos episódios.",
+      "reelixMovies": "Tela inicial do Reelix no celular, aba Filmes: a fileira \"Quero assistir\" com dois pôsteres de filmes, a fileira \"Em alta\" com três filmes e o início da fileira \"Seus filmes favoritos\".",
+      "reelixSearch": "Pesquisa no catálogo do Reelix no celular: as abas Filmes e Séries, o campo de busca com a letra \"r\" e três séries nos resultados, com pôster, ano e gêneros.",
+      "reelixTitle": "Tela de título do Reelix no celular, para a série Ruptura: uma imagem de fundo, o pôster, o título original, o botão \"Marcar episódios\" com botões de ação para a lista de desejos, os favoritos e as listas, a sinopse e as abas de temporadas com o progresso assistido.",
+      "reelixReviews": "Seção de notas e comentários do Reelix no celular: a nota em meia estrela, 4,5 de 5, com a escolha entre privado e público e o botão de atualizar, e a caixa de comentário com a opção de marcar como spoiler, a escolha de visibilidade e o início da lista de comentários.",
+      "reelixWatchlist": "Tela \"Minha Lista\" do Reelix no celular, na aba \"Quero assistir\": abas de acompanhamento, quero assistir e favoritos, uma opção de ordenação e três títulos com pôster, tipo, ano, gêneros e a ação de remover.",
+      "reelixTracking": "Tela \"Minha Lista\" do Reelix no celular, na aba \"Acompanhando\": três séries com pôster, uma barra de progresso dos episódios assistidos, a contagem de episódios que faltam e um botão para registrar e ver o histórico.",
+      "reelixProfile": "Tela de perfil do Reelix no celular: avatar, nome e biografia, o botão \"Editar perfil\", links para conquistas, minhas avaliações e configurações, o crédito do TMDB e o logotipo do reelix com a versão do app.",
+      "reelixStats": "Tela de conquistas do Reelix no celular: uma lista de cinco conquistas, três obtidas e duas em andamento com barra de progresso, e o início dos totais do mês de filmes e episódios.",
+      "reelixLogin": "Tela de entrada do Reelix no celular: o logotipo do reelix, o título \"Suas histórias começam aqui.\", os campos de e-mail e senha e o botão \"Entrar\", com links para recuperar a senha e criar uma conta.",
       "rondoExpert": "Tela inicial do Rondo com o especialista Head Coach selecionado: um retrato em pixel art, a função, uma descrição curta e perguntas sugeridas, acima da barra com os botões Your connections, Add connection e Add link, o seletor de especialista e o campo de mensagem. A interface do app está em inglês.",
       "rondoExpertHealth": "Tela inicial do Rondo com o especialista Sports Physician selecionado: um retrato em pixel art, a função \"Athlete health\" e perguntas sugeridas, com um aviso abaixo do campo de mensagem de que o conteúdo é apoio informativo e não substitui um profissional habilitado.",
       "rondoAnswer": "Chat do Rondo com o Head Coach: uma mensagem da pessoa, uma resposta do especialista e uma caixa Sources com o arquivo weekly-plan.txt. O texto da resposta é roteirizado.",
@@ -270,7 +271,7 @@
             "text": "Existe no servidor um classificador automático de spoilers, desativado por padrão enquanto custo e política de dados são definidos; a sinalização manual de spoilers funciona sem ele."
           }
         ],
-        "state": "Em desenvolvimento. O código cobre contas, onboarding, descoberta, acompanhamento, listas, avaliações e comentários, amigos, notificações e conquistas, mas o próprio repositório afirma que isso descreve a implementação e não confirma uma implantação em produção. As notificações push remotas estão desativadas, o widget Android não foi implementado e o app mobile ainda não tem testes automatizados."
+        "state": "Em desenvolvimento. O código cobre contas, onboarding, descoberta, acompanhamento, listas, avaliações e comentários, amigos, notificações e conquistas, mas o próprio repositório afirma que isso descreve a implementação e não confirma uma implantação em produção. As notificações push remotas estão desativadas, o widget Android não foi implementado e o app mobile tem testes automatizados, com fluxos end-to-end sobre a versão web, mas sem testes end-to-end em aparelho."
       },
       "rondo": {
         "metadata": {
@@ -308,6 +309,17 @@
           }
         ],
         "state": "Concluído: o desenvolvimento do projeto terminou. Ele roda de ponta a ponta em uma máquina local, com criação de conta e confirmação por e-mail, entrada e recuperação de senha, chat com sete especialistas e histórico persistente, conexões de cinco tipos de fonte, respostas com citações e observabilidade dos agentes. Não está implantado. A qualidade das respostas não foi avaliada com os modelos reais: os testes automatizados usam modelos roteirizados, e a integração com o Gemini nunca foi chamada com uma chave real. Os limites de requisição e as travas ficam na memória de uma única instância da API, então mais de uma instância exigiria armazenamento compartilhado. A interface está em inglês, e as telas exibidas aqui vêm da versão de desenvolvimento local, com respostas do modelo roteirizadas e sem dados reais."
+      }
+    },
+    "demo": {
+      "labels": {
+        "play": "Reproduzir demonstração",
+        "pause": "Pausar demonstração",
+        "error": "Não foi possível carregar a demonstração."
+      },
+      "reelix": {
+        "caption": "O app em uso, com dados simulados: a tela inicial, a busca de um título, a abertura do título e o progresso assistido nas listas. A interface do app está em português.",
+        "alt": "Reelix em um celular, em quatro etapas: a tela inicial com fileiras de séries; uma busca digitada letra por letra; a tela do título rolada até as temporadas e os episódios; a tela de listas com o progresso assistido de cada série. A interface do app está em português."
       }
     }
   },

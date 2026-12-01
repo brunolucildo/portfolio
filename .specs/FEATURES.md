@@ -124,6 +124,14 @@ A SPEC adiciona o Rondo (antigo Analytics Personas) como quarto projeto de Proje
 
 ---
 
+# SPEC-015 — Reelix: novas telas e demonstração em GIF
+
+**Status:** Done (2026-12-01); implementada, verificada e com os textos aprovados pelo Bruno (commit e PR aguardam autorização). Especificação em [`015-reelix-screens-demo.md`](./015-reelix-screens-demo.md).
+
+A SPEC refaz as nove telas do Reelix com o app atualizado (nenhuma capturada durante um carregamento) e acrescenta um GIF de demonstração à página de detalhe, parado até o clique, com quadro estático e texto alternativo. Também corrige o trecho de "Current state" que o repositório do Reelix já contradiz. Os requisitos, os critérios de aceitação, o roteiro do GIF, os textos para aprovação e as perguntas abertas estão no arquivo dedicado.
+
+---
+
 ## 2. Dependências entre funcionalidades
 
 | Funcionalidade | Dependências principais |
