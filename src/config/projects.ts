@@ -20,6 +20,7 @@ export type ProjectImage = {
     | "reelixTitle"
     | "reelixReviews"
     | "reelixWatchlist"
+    | "reelixTracking"
     | "reelixProfile"
     | "reelixStats"
     | "reelixLogin"
@@ -33,6 +34,16 @@ export type ProjectImage = {
     | "fintalabEvaluation"
     | "fintalabRoster";
   src: ProjectImageSource;
+  width: number;
+  height: number;
+};
+
+/** Demonstração animada: o quadro estático (primeiro quadro do GIF) e o GIF, do mesmo tamanho. */
+export type ProjectDemoConfig = {
+  /** Chave dos textos em `projects.demo.<key>`. */
+  key: "reelix";
+  poster: string;
+  gif: string;
   width: number;
   height: number;
 };
@@ -51,12 +62,14 @@ export type ProjectConfig = {
   detailImages: readonly ProjectImage[];
   /** Chave da legenda das imagens em `projects.captions`. */
   caption: "reelix" | "rondo" | "fintalab" | null;
+  /** GIF de demonstração do app na página de detalhe (SPEC-015); `null` nos demais. */
+  demo: ProjectDemoConfig | null;
 };
 
 const reelixHome: ProjectImage = {
   alt: "reelixHome",
   src: "/images/projects/reelix-home.jpg",
-  width: 830,
+  width: 860,
   height: 1800,
 };
 
@@ -95,17 +108,24 @@ const reelixWatchlist: ProjectImage = {
   height: 1800,
 };
 
+const reelixTracking: ProjectImage = {
+  alt: "reelixTracking",
+  src: "/images/projects/reelix-tracking.png",
+  width: 860,
+  height: 1800,
+};
+
 const reelixProfile: ProjectImage = {
   alt: "reelixProfile",
   src: "/images/projects/reelix-profile.png",
   width: 860,
-  height: 1340,
+  height: 1800,
 };
 
 const reelixStats: ProjectImage = {
   alt: "reelixStats",
   src: "/images/projects/reelix-stats.png",
-  width: 830,
+  width: 860,
   height: 1800,
 };
 
@@ -203,6 +223,7 @@ export const projects: readonly ProjectConfig[] = [
     listImages: [],
     detailImages: [],
     caption: null,
+    demo: null,
   },
   {
     key: "reelix",
@@ -226,11 +247,19 @@ export const projects: readonly ProjectConfig[] = [
       reelixTitle,
       reelixReviews,
       reelixWatchlist,
+      reelixTracking,
       reelixProfile,
       reelixStats,
       reelixLogin,
     ],
     caption: "reelix",
+    demo: {
+      key: "reelix",
+      poster: "/images/projects/reelix-demo-poster.jpg",
+      gif: "/images/projects/reelix-demo.gif",
+      width: 360,
+      height: 753,
+    },
   },
   {
     key: "rondo",
@@ -249,6 +278,7 @@ export const projects: readonly ProjectConfig[] = [
       rondoHistoryDark,
     ],
     caption: "rondo",
+    demo: null,
   },
   {
     key: "fintalab",
@@ -258,6 +288,7 @@ export const projects: readonly ProjectConfig[] = [
     listImages: fintalabImages,
     detailImages: [],
     caption: "fintalab",
+    demo: null,
   },
 ];
 
