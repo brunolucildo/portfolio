@@ -1,5 +1,7 @@
 # SPEC-006 — AI Lab
 
+> **Atualização de 2026-12-01 (SPEC-016):** as páginas de detalhe ganham figuras: terminal que reproduz saídas com fonte, tabelas de contagens, os filtros aprendidos da CNN e diagramas do método. A saída de programa citada fica no idioma do programa; nenhum `%` aparece (o acerto vira contagem). Os textos e as regras de honestidade desta SPEC não mudam. Vale a SPEC-016.
+
 > **Atualização de 2026-11-27 (v0.6.0):** o card do Rondo passa de tipo "Estudo" para **"Projeto concluído"** (estado continua "Concluído"), por decisão do Bruno. É o único item com esse tipo, aparece sob o filtro "Projects" da SPEC-012 e continua fora do Research Log. AIL-RF-06 vale com essa exceção; o link do card e o texto não mudam.
 
 > **Atualização de 2026-11-12 (SPEC-014):** o card "Analytics Personas" foi renomeado para **Rondo** e passa a ter um único link, para a página do projeto em Projects. Nome, estado ("Em planejamento"; desde 2026-11-18, "Concluído", ver SPEC-014 v0.3.0), tipo e frase continuam os mesmos. Vale a SPEC-014.

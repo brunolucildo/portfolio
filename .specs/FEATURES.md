@@ -124,6 +124,14 @@ A SPEC adiciona o Rondo (antigo Analytics Personas) como quarto projeto de Proje
 
 ---
 
+# SPEC-016 — AI Lab: terminal simulado, artefatos reais e diagramas
+
+**Status:** In Review (2026-12-01); implementada e verificada, aguardando a revisão visual e o commit. Especificação em [`016-ai-lab-illustrations.md`](./016-ai-lab-illustrations.md).
+
+A SPEC ilustra os experimentos do AI Lab com um terminal que **reproduz** (não executa) saídas com fonte registrada (gravadas, documentadas no README ou reconstruídas de resultados salvos), os quatro filtros aprendidos da CNN e duas tabelas de contagens já aprovadas. Percentuais viram contagens, nada roda no navegador e a reprodução respeita movimento reduzido. Os experimentos sem material verificável (`analyst-personas`, `approach-and-model-choice` e `prompt-test-framework`) recebem um diagrama estático do método, em HTML e SVG de servidor e com a lista de passos como equivalente textual (decisão do Bruno). Os requisitos, os textos para aprovação, os critérios de aceitação e as perguntas abertas estão no arquivo dedicado.
+
+---
+
 ## 2. Dependências entre funcionalidades
 
 | Funcionalidade | Dependências principais |

@@ -14,6 +14,7 @@ import { projects } from "@/config/projects";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
 import { ExperimentMeta } from "./ExperimentMeta";
+import { EvidenceFigures } from "./evidence/EvidenceFigures";
 
 /** Campos do detalhe, na ordem da SPEC-006 (AIL-RF-04). */
 const sections = [
@@ -154,6 +155,9 @@ export async function ExperimentDetail({ experiment }: ExperimentDetailProps) {
             <p className="text-body-lg text-foreground">
               {t(`experiments.${key}.${section}`)}
             </p>
+            {section === "approach" || section === "results" ? (
+              <EvidenceFigures experiment={key} placement={section} />
+            ) : null}
           </DetailBlock>
         ))}
 

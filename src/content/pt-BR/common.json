@@ -504,6 +504,94 @@
         "name": "Rondo",
         "summary": "Uma plataforma para conversar com especialistas: agentes de IA especializados nas funções de um clube de futebol, que respondem a partir das fontes que a pessoa conecta, com citações e a lacuna declarada quando nada cobre a pergunta. O desenvolvimento está concluído; roda localmente e não está implantado."
       }
+    },
+    "evidence": {
+      "kind": {
+        "recorded": "Saída gravada",
+        "documented": "Exemplo documentado no repositório",
+        "reconstructed": "Reconstruído a partir de resultados salvos"
+      },
+      "notice": "Reproduzido aqui. Nada é executado no seu navegador.",
+      "source": "Fonte",
+      "skip": "Pular",
+      "replay": "Repetir",
+      "omissions": {
+        "ragAnswer": "… (resposta e trechos omitidos)",
+        "cnnEpochs2to6": "… (épocas 2 a 6 omitidas)",
+        "cnnEpochs9to49": "… (épocas 9 a 49 omitidas; o aviso aparece 27 vezes no total)",
+        "consistencyRows": "… (20 linhas com dispersão de notas 0 omitidas)"
+      },
+      "captions": {
+        "rag": "Exemplo do relatório de fundamentação, como documentado no README do repositório. O programa imprime em português; a resposta e os trechos foram omitidos.",
+        "cnn": "Registro do treino do modelo salvo, reduzido a algumas épocas. O acerto aparece como contagem: o registro original imprime percentuais. O programa imprime em inglês.",
+        "judgeTerminal": "Saída da calibração do verificador, reconstruída a partir do arquivo de resultados salvo: o formato de tabela do próprio programa preenchido com os valores guardados. As colunas de percentual aparecem como contagem. O nome de arquivo mostrado é o do arquivo salvo; o programa imprime um nome com data e hora. O programa imprime em português.",
+        "consistencyTerminal": "Saída do experimento de consistência (segunda execução), reconstruída a partir do arquivo de resultados salvo. Só aparecem as linhas com dispersão de notas maior que zero, nas posições originais; as demais foram omitidas. Os percentuais aparecem como contagem. O programa imprime em português.",
+        "filters": "Os quatro filtros da primeira camada do modelo salvo, desenhados a partir dos pesos. As cores são escaladas dentro de cada filtro.",
+        "judgeTable": "O verificador semântico em 30 afirmações rotuladas pelo autor, três repetições somadas.",
+        "loraTable": "Contagens nas mesmas 75 avaliações usadas no treino, com o adaptador desligado e ligado. Elas mostram o que o adaptador aprendeu, não como ele se sairia com avaliações novas."
+      },
+      "filters": {
+        "alt": "Quatro grades de 3 por 3 quadrados coloridos, uma para cada filtro da primeira camada da rede.",
+        "label": "Filtro {number}"
+      },
+      "tables": {
+        "countOf": "{count} de {total}",
+        "judge": {
+          "statements": "Afirmações",
+          "rejected": "Rejeitadas",
+          "accepted": "Aceitas",
+          "unsupported": "Afirmações sem suporte ({total})",
+          "supported": "Afirmações com suporte ({total})"
+        },
+        "lora": {
+          "measure": "Medida",
+          "off": "Adaptador desligado",
+          "on": "Adaptador ligado",
+          "correct": "Rótulos corretos",
+          "invalid": "Respostas inválidas",
+          "negative": "Avaliações negativas encontradas",
+          "positive": "Avaliações positivas encontradas",
+          "neutral": "Avaliações neutras encontradas",
+          "neutralAsPositive": "Avaliações neutras rotuladas como positivas"
+        }
+      }
+    },
+    "diagrams": {
+      "analystPersonas": {
+        "caption": "Como uma mensagem chega ao modelo e volta.",
+        "steps": {
+          "message": "Mensagem no terminal",
+          "inputCheck": "Checagem da entrada",
+          "persona": "Instruções da persona: análise esportiva, proposta de transferência ou análise tática",
+          "history": "Histórico no SQLite, limitado ou resumido",
+          "model": "API da OpenAI, resposta transmitida",
+          "outputCheck": "Checagem da saída"
+        }
+      },
+      "approachAndModelChoice": {
+        "caption": "O desenho híbrido que saiu da comparação.",
+        "steps": {
+          "approaches": "Quatro abordagens comparadas em dez critérios: regras, aprendizado de máquina, um modelo de linguagem e uma abordagem híbrida",
+          "models": "Três modelos de linguagem comparados: GPT-4o, Claude Sonnet e Llama 3 70B",
+          "rules": "Regras: cálculos e critérios objetivos",
+          "machineLearning": "Aprendizado de máquina: classificação",
+          "languageModel": "Modelo de linguagem: interpretar e escrever análises",
+          "validation": "Validação das saídas",
+          "humanReview": "Revisão humana nos casos críticos"
+        }
+      },
+      "promptTestFramework": {
+        "caption": "O ciclo de teste de um prompt.",
+        "steps": {
+          "test": "Testar: dez casos, cada um rodado três vezes, com nota em oito critérios",
+          "failures": "Identificar falhas",
+          "causes": "Analisar causas",
+          "fix": "Corrigir o prompt com regras explícitas e verificáveis",
+          "retest": "Retestar os mesmos casos",
+          "validate": "Validar",
+          "repeat": "Repetir sempre que o prompt, o modelo ou os indicadores mudarem."
+        }
+      }
     }
   },
   "contact": {

@@ -12,6 +12,8 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display:
     var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  /* Saída de programa e código nas evidências do AI Lab (SPEC-016); sem fonte carregada. */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @theme static {

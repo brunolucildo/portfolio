@@ -504,6 +504,94 @@
         "name": "Rondo",
         "summary": "A platform to talk to experts: AI agents specialized in the functions of a football club that answer from the sources a person connects, with citations and a declared gap when nothing covers the question. Development is concluded; it runs locally and is not deployed."
       }
+    },
+    "evidence": {
+      "kind": {
+        "recorded": "Recorded output",
+        "documented": "Example documented in the repository",
+        "reconstructed": "Reconstructed from saved results"
+      },
+      "notice": "Replayed here. Nothing runs in your browser.",
+      "source": "Source",
+      "skip": "Skip",
+      "replay": "Replay",
+      "omissions": {
+        "ragAnswer": "… (answer and excerpts omitted)",
+        "cnnEpochs2to6": "… (epochs 2 to 6 omitted)",
+        "cnnEpochs9to49": "… (epochs 9 to 49 omitted; the warning appears 27 times in all)",
+        "consistencyRows": "… (20 rows with a score spread of 0 omitted)"
+      },
+      "captions": {
+        "rag": "Example of the grounding report, as documented in the repository's README. The program prints in Portuguese; the answer and the excerpts are omitted.",
+        "cnn": "Training log of the saved model, trimmed to a few epochs. Accuracy is shown as counts: the original log prints percentages. The program prints in English.",
+        "judgeTerminal": "Output of the verifier calibration, rebuilt from the saved results file: the program's own table format filled with the stored values. Percentage columns are shown as counts. The file name shown is the saved one; the program prints a name with date and time. The program prints in Portuguese.",
+        "consistencyTerminal": "Output of the consistency experiment (second run), rebuilt from the saved results file. Only the rows with a score spread above zero are shown, at their original positions; the rest are omitted. Percentages are shown as counts. The program prints in Portuguese.",
+        "filters": "The four first-layer filters of the saved model, drawn from its weights. Colors are scaled within each filter.",
+        "judgeTable": "The semantic verifier on 30 statements labelled by the author, three repetitions pooled.",
+        "loraTable": "Counts on the same 75 reviews used for training, with the adapter off and on. They show what the adapter learned, not how it would do on new reviews."
+      },
+      "filters": {
+        "alt": "Four 3 by 3 grids of colored squares, one for each filter of the first layer of the network.",
+        "label": "Filter {number}"
+      },
+      "tables": {
+        "countOf": "{count} of {total}",
+        "judge": {
+          "statements": "Statements",
+          "rejected": "Rejected",
+          "accepted": "Accepted",
+          "unsupported": "Unsupported statements ({total})",
+          "supported": "Supported statements ({total})"
+        },
+        "lora": {
+          "measure": "Measure",
+          "off": "Adapter off",
+          "on": "Adapter on",
+          "correct": "Correct labels",
+          "invalid": "Invalid answers",
+          "negative": "Negative reviews found",
+          "positive": "Positive reviews found",
+          "neutral": "Neutral reviews found",
+          "neutralAsPositive": "Neutral reviews labelled positive"
+        }
+      }
+    },
+    "diagrams": {
+      "analystPersonas": {
+        "caption": "How a message reaches the model and comes back.",
+        "steps": {
+          "message": "Message in the terminal",
+          "inputCheck": "Input check",
+          "persona": "Persona instructions: sports analysis, transfer proposal or tactical analysis",
+          "history": "History in SQLite, limited or summarized",
+          "model": "OpenAI API, answer streamed",
+          "outputCheck": "Output check"
+        }
+      },
+      "approachAndModelChoice": {
+        "caption": "The hybrid design that came out of the comparison.",
+        "steps": {
+          "approaches": "Four approaches compared across ten criteria: rules, machine learning, a language model and a hybrid",
+          "models": "Three language models compared: GPT-4o, Claude Sonnet and Llama 3 70B",
+          "rules": "Rules: calculations and objective criteria",
+          "machineLearning": "Machine learning: classification",
+          "languageModel": "Language model: interpreting and writing analyses",
+          "validation": "Output validation",
+          "humanReview": "Human review for critical cases"
+        }
+      },
+      "promptTestFramework": {
+        "caption": "The test cycle for a prompt.",
+        "steps": {
+          "test": "Test: ten cases, each run three times, scored on eight criteria",
+          "failures": "Find failures",
+          "causes": "Analyze causes",
+          "fix": "Fix the prompt with explicit, checkable rules",
+          "retest": "Retest the same cases",
+          "validate": "Validate",
+          "repeat": "Repeat whenever the prompt, the model or the indicators change."
+        }
+      }
     }
   },
   "contact": {

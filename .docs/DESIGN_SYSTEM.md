@@ -61,6 +61,7 @@ Regras:
 
 - Space Grotesk: títulos, chamadas e elementos de destaque.
 - Inter: textos, descrições, navegação e informações auxiliares.
+- Monoespaçada do sistema (`--font-mono`, `font-mono`): só para saída de programa nas evidências do AI Lab (SPEC-016); não carrega arquivo de fonte.
 
 **Escala tipográfica inicial**
 
