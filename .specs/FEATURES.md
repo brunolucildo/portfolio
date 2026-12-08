@@ -140,6 +140,14 @@ A SPEC ilustra os experimentos do AI Lab com um terminal que **reproduz** (não 
 
 ---
 
+# SPEC-017 — AI Lab: DoodleMind e Invencible AI em destaque
+
+**Status:** Done (2026-12-08); implementada, verificada e com os textos aprovados pelo Bruno. Especificação em [`017-ai-lab-doodlemind-invencible.md`](./017-ai-lab-doodlemind-invencible.md).
+
+A SPEC põe os experimentos `doodle-mind` e `invencible-ai` como os dois destaques do AI Lab, com a captura do app na lista e, no detalhe, demonstrações interativas: a lousa que roda a ShapeNet com os pesos reais no navegador, o explorador de desenho incompleto, o replay das 24 partidas gravadas do Invencible, curvas, matriz de confusão e placar. Registra as exceções às regras do AI Lab (imagem raster, gráficos de dados reais e inferência no navegador, só para estes dois), mantém a regra de não usar percentuais e não afirma que a IA seja invencível.
+
+---
+
 ## 2. Dependências entre funcionalidades
 
 | Funcionalidade | Dependências principais |

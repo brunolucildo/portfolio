@@ -167,3 +167,93 @@ export const miniGptTrainingLines: readonly TerminalLine[] = [
     text: "Indexed 23 knowledge chunks → ./models\\doc-store.json",
   },
 ];
+
+/**
+ * `evidence/training-log.txt` do doodle-mind (commit `1d54154`), aparado: as linhas dos
+ * conjuntos de dados, a lista de camadas, a tabela de épocas e a tabela por completude
+ * ficam de fora, e os percentuais viram contagens (acerto) e números de 0 a 1 (confiança
+ * média), porque o log imprime percentuais (SPEC-017, LAB-RF-13).
+ */
+export const doodleMindTrainingLines: readonly TerminalLine[] = [
+  { role: "command", text: "bun run train" },
+  {
+    role: "output",
+    text: "DoodleMind — treino da ShapeNet (bun 1.4.4, win32)",
+  },
+  {
+    role: "output",
+    text: 'Hiperparâmetros: {"epochs":18,"batchSize":32,"lr":0.002,"weightDecay":0.0001,"initSeed":7,"shuffleSeed":11}',
+  },
+  { role: "output", text: "Semente dos dados: 20261208" },
+  { role: "omission", key: "doodleData" },
+  { role: "output", text: "Arquitetura (51,683 parâmetros):" },
+  { role: "omission", key: "doodleArchitecture" },
+  { role: "output", text: "Hash dos pesos iniciais: c6659b9b" },
+  { role: "omission", key: "doodleEpochs" },
+  {
+    role: "output",
+    text: "Treino concluído em 177.7 s. Melhor época (menor loss de validação): 11 (val loss 0.2524).",
+  },
+  { role: "output", text: "Hash dos pesos finais: 368f234f" },
+  { role: "output", text: "" },
+  {
+    role: "output",
+    text: "val       acc=1618/1800  loss=0.2524  ECE=0.0104  confiança média=0.908",
+  },
+  {
+    role: "output",
+    text: "test      acc=1623/1800  loss=0.2484  ECE=0.0050  confiança média=0.901",
+  },
+  {
+    role: "output",
+    text: "testHard  acc=838/1200  loss=0.7819  ECE=0.0826  confiança média=0.781",
+  },
+  { role: "omission", key: "doodleCompletion" },
+];
+
+/**
+ * `evidence/run-output.txt` do invencible-ai (commit `44fb162`), inteiro e literal, sem
+ * nenhuma conversão: a saída só traz contagens (V, E, D) e o acerto como número de 0 a 1.
+ * O comando é o de `ENTREGA.md`.
+ */
+export const invencibleRunLines: readonly TerminalLine[] = [
+  { role: "command", text: "bun run scripts/evidence.ts 240" },
+  {
+    role: "output",
+    text: '{"generations":102,"steps":154290,"best":"P6","acc":0.4895833333333333,"rating":604,"bot":"busca 1"}',
+  },
+  {
+    role: "output",
+    text: "rede pura (feixe 2 lances) x bot 0 (aleatório): V8 E2 D0",
+  },
+  {
+    role: "output",
+    text: "rede pura (feixe 2 lances) x bot 1 (guloso): V4 E3 D3",
+  },
+  {
+    role: "output",
+    text: "rede pura (feixe 2 lances) x bot 2 (busca 1): V0 E0 D10",
+  },
+  {
+    role: "output",
+    text: "rede pura (feixe 2 lances) x bot 3 (busca 2): V0 E0 D10",
+  },
+  {
+    role: "output",
+    text: "rede pura (feixe 2 lances) x bot 4 (busca 3): V0 E0 D10",
+  },
+  {
+    role: "output",
+    text: "rede pura (feixe 2 lances) x bot 5 (busca 4): V0 E0 D10",
+  },
+  {
+    role: "output",
+    text: "rede + busca prof. 4 x bot 0 (aleatório): V10 E0 D0",
+  },
+  { role: "output", text: "rede + busca prof. 4 x bot 1 (guloso): V10 E0 D0" },
+  { role: "output", text: "rede + busca prof. 4 x bot 2 (busca 1): V9 E1 D0" },
+  { role: "output", text: "rede + busca prof. 4 x bot 3 (busca 2): V10 E0 D0" },
+  { role: "output", text: "rede + busca prof. 4 x bot 4 (busca 3): V7 E2 D1" },
+  { role: "output", text: "rede + busca prof. 4 x bot 5 (busca 4): V4 E1 D5" },
+  { role: "output", text: "exit 0" },
+];

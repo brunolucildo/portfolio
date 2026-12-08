@@ -13,6 +13,8 @@ import {
 } from "./support/content-rules";
 
 type Slug =
+  | "doodle-mind"
+  | "invencible-ai"
   | "rag-grounding"
   | "output-validation"
   | "score-consistency"
@@ -27,6 +29,19 @@ type Origin = "football" | "fintalab";
 
 /** Dados que não mudam com o idioma (SPEC-006, seção 7.1). */
 const shared = {
+  // Os dois destaques, no topo da lista (SPEC-017).
+  "doodle-mind": {
+    model: "ShapeNet",
+    technologies: ["TypeScript"],
+    origin: null,
+    repositoryUrl: "https://github.com/brunolucildo/doodle-mind",
+  },
+  "invencible-ai": {
+    model: "ChessNet",
+    technologies: ["TypeScript"],
+    origin: null,
+    repositoryUrl: "https://github.com/brunolucildo/invencible-ai",
+  },
   "rag-grounding": {
     model: "gpt-4o-mini, OpenAI embeddings",
     technologies: ["TypeScript", "Node.js", "OpenAI API", "SQLite", "RAG"],
@@ -89,6 +104,9 @@ const shared = {
 
 const slugs = Object.keys(shared) as Slug[];
 
+/** Os dois experimentos com demonstração no topo da página (SPEC-017). */
+const interactiveSlugs: Slug[] = ["doodle-mind", "invencible-ai"];
+
 const repositories: Record<Origin, string> = {
   football: "https://github.com/brunolucildo/football-stat-analytics-cli",
   fintalab: "https://github.com/brunolucildo/fintalab",
@@ -133,6 +151,7 @@ type AiLabPage = {
     experimentNavigation: string;
     previousExperiment: string;
     nextExperiment: string;
+    tryIt: string;
   };
   alternates: Record<string, string>;
   otherLanguage: { name: string; path: string };
@@ -178,6 +197,7 @@ const pages: AiLabPage[] = [
       experimentNavigation: "Experiment navigation",
       previousExperiment: "Previous experiment",
       nextExperiment: "Next experiment",
+      tryIt: "Try it",
     },
     alternates: {
       en: "/en/ai-lab",
@@ -194,6 +214,42 @@ const pages: AiLabPage[] = [
       fintalab: { name: "FintaLab", path: "/en/projects" },
     },
     experiments: {
+      "doodle-mind": {
+        name: "DoodleMind: guessing shapes in unfinished drawings",
+        metaTitle: "DoodleMind: unfinished drawings",
+        summary:
+          "A small convolutional network, written from scratch, guesses circles, squares and triangles as you draw. Draw on the board: real weights run in your browser.",
+        type: "Proof of concept",
+        state: "Concluded",
+        objectiveStart: "Build, with no machine learning library",
+        limitationsStart:
+          "Every number comes from drawings made by the generator",
+        resultsContain: [
+          "1,618 of 1,800 validation drawings",
+          "1,623 of 1,800 on the test split",
+          "838 of 1,200",
+          "208 of 310",
+          "630 of 639",
+          "177.7 seconds",
+        ],
+      },
+      "invencible-ai": {
+        name: "Invencible AI: a chess network that trains in the browser",
+        metaTitle: "Invencible AI: chess in the browser",
+        summary:
+          "Six small networks learn chess from a search teacher and evolve in the browser. Replay real recorded games and see what the training did and did not achieve.",
+        type: "Proof of concept",
+        state: "Concluded",
+        objectiveStart: "Make neural networks learn chess in the browser",
+        limitationsStart: "The name is the project's, not a claim",
+        resultsContain: [
+          "102 generations",
+          "154,290 training steps",
+          "72 of 192",
+          "lost all 10 games against each of the four search bots",
+          "won 4, drew 1 and lost 5 against search 4",
+        ],
+      },
       "rag-grounding": {
         name: "Grounded answers over reports (RAG)",
         metaTitle: "Grounded answers over reports (RAG)",
@@ -380,6 +436,7 @@ const pages: AiLabPage[] = [
       experimentNavigation: "Navegação entre experimentos",
       previousExperiment: "Experimento anterior",
       nextExperiment: "Próximo experimento",
+      tryIt: "Experimente",
     },
     alternates: {
       en: "/en/ai-lab",
@@ -396,6 +453,42 @@ const pages: AiLabPage[] = [
       fintalab: { name: "FintaLab", path: "/pt-BR/projetos" },
     },
     experiments: {
+      "doodle-mind": {
+        name: "DoodleMind: adivinhando formas em desenhos incompletos",
+        metaTitle: "DoodleMind: desenhos incompletos",
+        summary:
+          "Uma pequena rede convolucional, escrita do zero, adivinha círculos, quadrados e triângulos enquanto você desenha. Desenhe aqui: pesos reais rodam no navegador.",
+        type: "Prova de conceito",
+        state: "Concluído",
+        objectiveStart: "Construir, sem biblioteca de aprendizado de máquina",
+        limitationsStart:
+          "Todos os números vêm de desenhos feitos pelo gerador",
+        resultsContain: [
+          "1.618 de 1.800 desenhos na validação",
+          "1.623 de 1.800 no teste",
+          "838 de 1.200",
+          "208 de 310",
+          "630 de 639",
+          "177,7 segundos",
+        ],
+      },
+      "invencible-ai": {
+        name: "Invencible AI: uma rede de xadrez que treina no navegador",
+        metaTitle: "Invencible AI: xadrez no navegador",
+        summary:
+          "Seis redes pequenas aprendem xadrez com um professor de busca e evoluem no navegador. Reveja partidas reais e veja o que o treino conseguiu e não conseguiu.",
+        type: "Prova de conceito",
+        state: "Concluído",
+        objectiveStart: "Fazer redes neurais aprenderem xadrez no navegador",
+        limitationsStart: "O nome é do projeto, não uma promessa",
+        resultsContain: [
+          "102 gerações",
+          "154.290 passos de treino",
+          "72 de 192",
+          "perdeu as 10 partidas contra cada um dos quatro bots de busca",
+          "venceu 4, empatou 1 e perdeu 5 contra a busca 4",
+        ],
+      },
       "rag-grounding": {
         name: "Respostas fundamentadas em relatórios (RAG)",
         metaTitle: "Respostas fundamentadas (RAG)",
@@ -580,7 +673,7 @@ for (const lab of pages) {
   const allPaths = [lab.path, ...slugs.map((slug) => lab.detailPath(slug))];
 
   test.describe(`AI Lab (${lab.locale})`, () => {
-    test("a lista tem um h1 com o rótulo e a headline, a abertura e dez experimentos na ordem prevista", async ({
+    test("a lista tem um h1 com o rótulo e a headline, a abertura e doze experimentos na ordem prevista", async ({
       page,
     }) => {
       await page.goto(lab.path);
@@ -596,7 +689,7 @@ for (const lab of pages) {
         lab.planning.name,
       ];
       const cards = page.locator("#ai-lab-list > li");
-      await expect(cards).toHaveCount(10);
+      await expect(cards).toHaveCount(12);
       await expect(cards.getByRole("heading", { level: 3 })).toHaveText(names);
     });
 
@@ -631,7 +724,7 @@ for (const lab of pages) {
       page,
     }) => {
       await page.goto(lab.path);
-      // O card do Rondo é o último da lista, depois dos sete com detalhe.
+      // O card do Rondo é o último da lista, depois dos onze com detalhe.
       const card = page.locator("#ai-lab-list > li").nth(slugs.length);
 
       await expect(card).toContainText(lab.planning.type);
@@ -706,7 +799,7 @@ for (const lab of pages) {
       await page.goto(lab.path);
 
       const hrefs: string[] = [];
-      for (let i = 0; i < 70; i++) {
+      for (let i = 0; i < 90; i++) {
         await page.keyboard.press("Tab");
         const href = await page.evaluate(
           () => document.activeElement?.getAttribute("href") ?? "",
@@ -821,7 +914,18 @@ for (const lab of pages) {
       for (const network of await networks.all()) {
         await expect(network).toHaveAttribute("aria-hidden", "true");
       }
-      expect(await page.getByRole("main").getByRole("img").count()).toBe(0);
+      // As únicas imagens da lista são as capturas dos dois destaques, com texto
+      // alternativo (SPEC-017, LAB-RF-02); as redes e as marcas seguem decorativas.
+      const images = page.locator("main img");
+      await expect(images).toHaveCount(interactiveSlugs.length);
+      for (const image of await images.all()) {
+        expect(
+          ((await image.getAttribute("alt")) ?? "").length,
+        ).toBeGreaterThan(20);
+        await expect(image.locator("xpath=ancestor::li[1]")).toContainText(
+          lab.labels.model,
+        );
+      }
       expect(
         await page.locator("main svg:not([aria-hidden='true'])").count(),
         "svg sem aria-hidden",
@@ -889,7 +993,9 @@ for (const lab of pages) {
         test("tem as seis seções na ordem prevista", async ({ page }) => {
           await page.goto(detailPath);
 
+          // Os dois destaques abrem com a demonstração, sob o título "Try it".
           await expect(page.getByRole("heading", { level: 2 })).toHaveText([
+            ...(interactiveSlugs.includes(slug) ? [lab.labels.tryIt] : []),
             lab.labels.objective,
             lab.labels.problem,
             lab.labels.approach,
@@ -1143,10 +1249,12 @@ for (const lab of pages) {
   });
 }
 
-test("a fonte de dados lista os dez experimentos com os slugs e estados previstos", () => {
+test("a fonte de dados lista os doze experimentos com os slugs e estados previstos", () => {
   expect(
     aiLabExperiments.map(({ slug, type, state }) => ({ slug, type, state })),
   ).toEqual([
+    { slug: "doodle-mind", type: "proofOfConcept", state: "concluded" },
+    { slug: "invencible-ai", type: "proofOfConcept", state: "concluded" },
     { slug: "rag-grounding", type: "proofOfConcept", state: "inDevelopment" },
     {
       slug: "output-validation",

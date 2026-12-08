@@ -15,7 +15,7 @@
 | Nome | AI Lab |
 | Identificador | SPEC-006 |
 | Slug | `006-ai-lab` |
-| Versão | 0.7.0 |
+| Versão | 0.8.0 |
 | Status | Done em 2026-11-08 (v0.7.0, 2026-12-01: experimento `mini-gpt-from-scratch` implementado, com os textos da seção 7.9 aprovados pelo Bruno; ver seção 18). Histórico: Done em 2026-11-08 (v0.5.0: três experimentos da pós entregues, com os textos da seção 7.7 aprovados pelo Bruno; ver seção 16). v0.6.0 (2026-11-27): experimento `cnn-from-scratch` implementado, com os textos da seção 7.8 aprovados pelo Bruno em 2026-11-27 (Q15); ver seção 17 |
 | Data | 2026-11-08 |
 | Origem | SPEC-006 de `.specs/FEATURES.md` (v0.1, Draft) |
@@ -84,6 +84,7 @@ O AI Lab é a seção do portfólio dedicada a experimentos, estudos e provas de
 | AIL-RF-20 | Must | A lista passa a ter nove cards: os sete experimentos com detalhe, o `cnn-from-scratch` (seção 7.8) e o card do Rondo, nessa ordem. O `cnn-from-scratch` tem página em `/ai-lab/cnn-from-scratch` com os mesmos seis campos de AIL-RF-04 e, por ter repositório público próprio, mostra o link "Repositório" (sem "Parte de"), configurado em `aiLab.ts` (`repositoryUrl`). Experimento com `origin` continua usando o repositório do projeto de origem (v0.6.0). |
 | AIL-RF-21 | Must | O `cnn-from-scratch` publica só contagens "X de Y" e as perdas da época como números do log (nunca percentuais), diz que as fotos de teste vêm da mesma fonte das de treino e que 44 de 46 descreve aquele conjunto, e não afirma generalização nem desempenho geral (v0.6.0). |
 | AIL-RF-22 | Must | A lista passa a ter dez cards: os nove experimentos com detalhe (com o `mini-gpt-from-scratch`, seção 7.9, logo depois do `cnn-from-scratch`) e o card do Rondo, nessa ordem. O `mini-gpt-from-scratch` tem página em `/ai-lab/mini-gpt-from-scratch` com os seis campos de AIL-RF-04 e o link "Repositório" (sem "Parte de"). Só publica perdas do log e contagens (nunca percentuais), diz que validação e teste são cópias do treino e que a perda de validação e a de teste não medem generalização (v0.7.0). |
+| AIL-RF-23 | Must (v0.8.0, SPEC-017) | A lista passa a ter doze cards: `doodle-mind` e `invencible-ai` entram nas duas primeiras posições, como os únicos destaques (o `rag-grounding` volta a ser card normal) e com imagem, e os demais seguem na ordem anterior. As exceções de AIL-RNF-03 (imagem raster, uma busca do arquivo de pesos do DoodleMind), de AIL-RF-12 (gráficos de dados reais) e de SPEC-016 ILU-RF-05 (inferência da rede no navegador) valem **só** para estes dois, conforme a SPEC-017. |
 
 ## 5. Requisitos não funcionais
 
@@ -612,3 +613,7 @@ Verificação:
 - Conferência visual (1440 px): lista com dez itens e o terminal do experimento.
 
 Não verificado: Firefox e WebKit depois da correção das contagens (a suíte completa foi repetida no estado mesclado com a `main`, ver abaixo); a conferência visual em celular.
+
+## 19. Atualização da v0.8.0 (SPEC-017)
+
+A SPEC-017 (`.specs/017-ai-lab-doodlemind-invencible.md`) acrescentou os experimentos `doodle-mind` e `invencible-ai` como destaques da lista, com demonstrações interativas, capturas dos apps, gráficos de dados reais e as exceções aprovadas pelo Bruno em 2026-12-08, listadas em AIL-RF-23. A lista tem doze cards, a numeração `EXP` avança duas posições nos experimentos anteriores e o sitemap passa de 40 para 44 páginas. A implementação, a verificação e as divergências estão na seção 14 da SPEC-017.

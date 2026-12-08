@@ -175,7 +175,7 @@ O sitemap deverá conter apenas URLs canônicas e indexáveis.
 
 Páginas inexistentes, previews e ambientes não públicos não deverão ser indexados.
 
-Implementação (SPEC-013): o sitemap lista as 40 páginas públicas (20 por idioma; eram 34 até a SPEC-014, que acrescentou o detalhe do Rondo, 36 até a SPEC-006 v0.6.0, que acrescentou o experimento `cnn-from-scratch`, e 38 até a v0.7.0, que acrescentou o `mini-gpt-from-scratch`) com as alternativas `hreflang` (`en`, `pt-BR` e `x-default`), sem `lastmod`, montado das mesmas fontes das rotas. O `robots.txt` libera tudo e aponta o sitemap, sem bloquear `/documents/` (o PDF do currículo sai com `X-Robots-Tag: noindex`, e bloquear o caminho impediria o robô de ler esse cabeçalho).
+Implementação (SPEC-013): o sitemap lista as 44 páginas públicas (22 por idioma; eram 34 até a SPEC-014, que acrescentou o detalhe do Rondo, 36 até a SPEC-006 v0.6.0, que acrescentou o experimento `cnn-from-scratch`, e 38 até a v0.7.0, que acrescentou o `mini-gpt-from-scratch`; 40 até a SPEC-017, que acrescentou `doodle-mind` e `invencible-ai`) com as alternativas `hreflang` (`en`, `pt-BR` e `x-default`), sem `lastmod`, montado das mesmas fontes das rotas. O `robots.txt` libera tudo e aponta o sitemap, sem bloquear `/documents/` (o PDF do currículo sai com `X-Robots-Tag: noindex`, e bloquear o caminho impediria o robô de ler esse cabeçalho).
 
 **Guarda de indexação.** O padrão é bloquear: sem `SITE_INDEXING=allow`, o `robots.txt` diz `Disallow: /` e toda resposta sai com `X-Robots-Tag: noindex, nofollow`. A variável só vale com `NEXT_PUBLIC_SITE_URL` em `https` fora de `localhost`; do contrário o build falha. O passo a passo de publicação está no README.
 

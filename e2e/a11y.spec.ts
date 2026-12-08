@@ -45,8 +45,8 @@ async function scrollThrough(page: Page) {
   await page.waitForTimeout(500);
 }
 
-test("o conjunto de páginas auditadas é o das 40 páginas públicas e das 2 404", () => {
-  expect(pages).toHaveLength(42);
+test("o conjunto de páginas auditadas é o das 44 páginas públicas e das 2 404", () => {
+  expect(pages).toHaveLength(46);
 });
 
 for (const viewport of viewports) {

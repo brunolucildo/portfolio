@@ -10,23 +10,26 @@ import { ExperimentFilters } from "./ExperimentFilters";
 import { ExperimentTile } from "./ExperimentTile";
 
 /**
- * Largura de cada item na grade de 12 colunas (a partir de 1024 px), na ordem
- * da lista: o destaque ocupa 7 colunas e 2 linhas, ao lado de dois itens de 5;
- * os três seguintes ocupam 4, e os quatro últimos, 6, em duas linhas de dois (com dez itens, uma linha de três e duas de dois fecham as 12 colunas). Precisa ter um valor por experimento:
- * um item sem largura cairia em 1 coluna (há um teste para isso).
- * Entre 768 e 1023 px a grade tem 2 colunas, e o destaque e o último item (que ficaria sozinho) ocupam a largura toda.
+ * Largura de cada item na grade de 12 colunas (a partir de 1024 px), na ordem da lista:
+ * os dois destaques (DoodleMind e Invencible AI, SPEC-017) ocupam 6 colunas cada, lado a
+ * lado, com a captura do app; seguem seis itens de 4 colunas (duas linhas de três) e
+ * quatro de 6 (duas linhas de dois), fechando as 12 colunas. Precisa ter um valor por
+ * experimento: um item sem largura cairia em 1 coluna (há um teste para isso).
+ * Entre 768 e 1023 px a grade tem 2 colunas e os destaques ocupam a largura toda.
  */
 const spans = [
-  "md:col-span-2 lg:col-span-7 lg:row-span-2",
-  "lg:col-span-5",
-  "lg:col-span-5",
-  "lg:col-span-4",
-  "lg:col-span-4",
-  "lg:col-span-4",
-  "lg:col-span-6",
-  "lg:col-span-6",
-  "lg:col-span-6",
   "md:col-span-2 lg:col-span-6",
+  "md:col-span-2 lg:col-span-6",
+  "lg:col-span-4",
+  "lg:col-span-4",
+  "lg:col-span-4",
+  "lg:col-span-4",
+  "lg:col-span-4",
+  "lg:col-span-4",
+  "lg:col-span-6",
+  "lg:col-span-6",
+  "lg:col-span-6",
+  "lg:col-span-6",
 ] as const;
 
 const FILTER_ORDER: ExperimentFilter[] = [

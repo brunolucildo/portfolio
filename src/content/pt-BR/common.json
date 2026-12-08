@@ -411,7 +411,8 @@
       "experimentNavigation": "Navegação entre experimentos",
       "previousExperiment": "Experimento anterior",
       "nextExperiment": "Próximo experimento",
-      "experiments": "Experimentos"
+      "experiments": "Experimentos",
+      "tryIt": "Experimente"
     },
     "types": {
       "study": "Estudo",
@@ -424,6 +425,28 @@
       "planning": "Em planejamento"
     },
     "experiments": {
+      "doodleMind": {
+        "name": "DoodleMind: adivinhando formas em desenhos incompletos",
+        "metaTitle": "DoodleMind: desenhos incompletos",
+        "summary": "Uma pequena rede convolucional, escrita do zero, adivinha círculos, quadrados e triângulos enquanto você desenha. Desenhe aqui: pesos reais rodam no navegador.",
+        "objective": "Construir, sem biblioteca de aprendizado de máquina, uma rede que reconhece um círculo, um quadrado ou um triângulo com o desenho ainda incompleto, e medir quanto do contorno ela precisa para acertar.",
+        "problem": "Reconhecer uma forma depois de pronta é o caso fácil. Um aplicativo de desenho que adivinha enquanto você desenha precisa responder a partir de um arco, de dois lados ou de poucos traços, e dizer o quanto confia, para ficar quieto quando ainda não sabe. Também não existe um conjunto pronto de formas pela metade: os dados precisam ser gerados e a avaliação precisa mostrar como o acerto depende de quanto já foi desenhado.",
+        "approach": "O DoodleMind é um aplicativo web que acompanha a câmera, rastreia as mãos com o MediaPipe e deixa o usuário desenhar numa lousa branca com a pinça de polegar e indicador; mouse e toque também funcionam. A cada mudança da lousa (cerca de 70 ms), todos os traços são redesenhados como uma imagem de 28 por 28 e enviados à ShapeNet, uma rede convolucional de 51.683 parâmetros escrita em TypeScript sobre Float32Array: convolução de 1 para 8 canais, convolução de 8 para 16, uma camada densa de 64 unidades com dropout de 0,3 e uma camada densa de 3 saídas, com convolução, pooling, softmax, entropia cruzada, retropropagação e Adam escritos à mão. Os dados são sintéticos: um gerador simula uma mão desenhando elipses, retângulos tortos e triângulos, com rotação, tremor, cantos arredondados, contorno que passa do ponto ou não fecha e traços quebrados por uma pinça solta, e corta os desenhos em qualquer ponto entre 0,1 e 1,0 do contorno, para a rede aprender a responder cedo. As divisões vêm de sementes fixas: 13.500 amostras de treino, 1.800 de validação, 1.800 de teste e 1.200 de um teste difícil, com mais tremor e proporções extremas. O treino durou 18 épocas, com lotes de 32, AdamW, taxa de aprendizado de 0,002 com aquecimento e decaimento cosseno, e foi mantida a época de menor perda de validação. Esta página executa um port em TypeScript do pré-processamento e da rede do repositório sobre os pesos salvos: conferi contra o código do próprio repositório em 400 formas geradas e ele produziu as mesmas imagens de 28 por 28, probabilidades dentro de 3e-8 e a mesma resposta nas 400. A webcam e o rastreamento das mãos não fazem parte desta página: a lousa aqui aceita mouse, toque e caneta.",
+        "results": "A melhor época foi a 11ª de 18, com perda de validação de 0,2524, depois de 177,7 segundos de treino. A rede acertou 1.618 de 1.800 desenhos na validação, 1.623 de 1.800 no teste e 838 de 1.200 no teste difícil. No teste, o acerto cresceu com a parte do contorno já desenhada: 208 de 310 desenhos com até 0,3 do contorno, 242 de 286 de 0,3 a 0,5, 265 de 280 de 0,5 a 0,7, 278 de 285 de 0,7 a 0,9 e 630 de 639 de 0,9 a 1,0. Cada classe teve 600 desenhos de teste, e o erro mais frequente foi um triângulo lido como quadrado (47 de 600). A confiança estava bem calibrada no teste (erro de calibração esperado de 0,0050) e pior no difícil (0,0826), onde a confiança média foi 0,781 e a rede acertou 838 de 1.200. Nesta página você pode desenhar e ver o palpite mudar traço a traço, cortar seis desenhos reais gerados em qualquer ponto do contorno e alternar entre as três divisões.",
+        "limitations": "Todos os números vêm de desenhos feitos pelo gerador do repositório, não de pessoas: a rede não foi medida em desenhos reais, e o teste vem do mesmo gerador do treino (com sementes diferentes), então diz o quanto a rede aprendeu esse gerador. São só três classes e não existe a classe \"nenhuma dessas\": qualquer rabisco recebe uma das três, e a única salvaguarda é a interface dizer que ainda não sabe quando a maior probabilidade fica abaixo de 0,6. A divisão difícil é bem pior (838 de 1.200). Foi um treino com um conjunto de sementes, e a melhor época foi escolhida na validação. A webcam e o rastreamento das mãos não foram medidos aqui: os testes do repositório cobrem a lógica do gesto, não a câmera. As capturas de tela mostram a interface do próprio aplicativo, que é em português e usa percentuais; os números do texto e dos gráficos desta página são contagens.",
+        "learned": "Treinar com desenhos cortados em todos os pontos do contorno é o que torna possível responder cedo, e a tabela de acerto por completude é a forma honesta de dizer isso: a mesma rede acerta 208 de 310 desenhos mal começados e 630 de 639 quase prontos. Olhar a calibração foi tão útil quanto olhar o acerto: na divisão difícil a confiança (0,781) ficou acima da parcela de acertos, então o limiar de \"ainda não sei\" de 0,6 protege menos ali do que no teste. Da próxima vez, incluiria desenhos reais de pessoas na avaliação e uma classe para o que não é uma forma."
+      },
+      "invencibleAi": {
+        "name": "Invencible AI: uma rede de xadrez que treina no navegador",
+        "metaTitle": "Invencible AI: xadrez no navegador",
+        "summary": "Seis redes pequenas aprendem xadrez com um professor de busca e evoluem no navegador. Reveja partidas reais e veja o que o treino conseguiu e não conseguiu.",
+        "objective": "Fazer redes neurais aprenderem xadrez no navegador, sem dependências, acompanhar o progresso enquanto acontece e medir com honestidade o nível de jogo que elas atingem contra uma escada de bots de referência.",
+        "problem": "É fácil dizer que uma IA aprendeu xadrez e difícil mostrar o quanto. Uma rede que imita um professor pode parecer melhor no gráfico de treino do que joga, e um rating só significa algo contra uma referência fixa. O experimento precisava do jogo inteiro (roque, en passant, promoção, xeque-mate, afogamento, repetição, regra dos 50 lances e material insuficiente), de um laço de treino que roda numa aba e de uma medida de nível de jogo que não dependesse da opinião da própria rede.",
+        "approach": "O xadrez com todas as regras, uma busca alfa-beta clássica e a rede neural são escritos em TypeScript, sem dependências, com Bun e as APIs do navegador. Seis redes de 374.657 pesos cada partem de sementes diferentes, e a retropropagação é escrita à mão e só toca os lances legais e as entradas ativas. Um professor de busca rotula posições com o seu lance e a sua nota, e cada rede aprende os dois: a cabeça de política tem 4.096 saídas, uma por casa de origem e destino, e a cabeça de valor dá uma nota. Depois de alguns passos de treino, cada geração é um torneio: os jogadores jogam entre si e contra um bot de referência usando só a rede, com uma busca em feixe de 2 lances em que a política escolhe candidatos e o valor os ordena, e o Elo de cada um é atualizado a cada partida. O melhor jogador é eleito pela precisão em posições que não viu, e a cada 3 gerações o pior vira uma cópia mutada do melhor. O bot de referência sobe uma escada (aleatório, guloso, depois busca de profundidade 1 a 4) quando a população o vence com folga. As evidências desta página vêm do script sem interface do repositório, uma rodada de 240 segundos com a semente 20240607, e o replay usa as duas primeiras partidas de cada combinação dessa rodada, refeitas aqui com o motor do próprio repositório: as 24 são legais do início ao xeque-mate (1.509 meios-lances ao todo). O repositório não tem uma rede salva, então aqui não se joga contra ela: a página mostra o que a rodada gravou.",
+        "results": "Na rodada de 240 segundos foram 102 gerações, 154.290 passos de treino, 2.754 partidas e 58.626 posições rotuladas pelo professor. O melhor jogador concordou com o lance do professor em 72 de 192 posições inéditas na primeira geração, 94 na última e 108 no melhor momento, na 96ª. O Elo dele foi de 527 a 604, com pico de 793 na 28ª geração, enquanto o bot de referência subia na escada (Elo 400, depois 800, depois 1.000 a partir da 27ª geração). A perda caiu de 2,3719 para 1,0843. Depois, a melhor rede jogou 10 partidas, com as cores alternadas, contra cada um de seis bots de referência. Sozinha, venceu 8 e empatou 2 contra o bot aleatório, venceu 4, empatou 3 e perdeu 3 contra o guloso e perdeu as 10 partidas contra cada um dos quatro bots de busca. Com uma busca de profundidade 4 somada, venceu 10 de 10 contra o aleatório, o guloso e a busca 2, venceu 9 e empatou 1 contra a busca 1, venceu 7, empatou 2 e perdeu 1 contra a busca 3, e venceu 4, empatou 1 e perdeu 5 contra a busca 4. Aqui você pode rever qualquer uma das 24 partidas gravadas, lance a lance.",
+        "limitations": "O nome é do projeto, não uma promessa: o xadrez não está resolvido, nada garante que uma IA nunca perca, e a rede sozinha perdeu para todos os bots de busca. O nível de jogo que aparece nos resultados vem da busca, e esta página não tem uma comparação da busca sozinha com a busca somada à rede. O acerto é quantas vezes a rede escolhe o lance do professor, então mede imitação, não o nível de jogo no xadrez, e 192 posições é um conjunto pequeno, rotulado pelo mesmo professor. O Elo é medido contra um bot de referência que muda de nível durante a rodada, então início e fim não são comparáveis. Foi uma rodada de 240 segundos com uma semente e 10 partidas por combinação, o que é pouco para separar resultados próximos. As 24 partidas que podem ser revistas são as duas primeiras de cada combinação, todas terminaram em xeque-mate, e empates não estão entre elas. As capturas de tela vêm de outra rodada, mais curta, do aplicativo (geração 20), e a interface do aplicativo é em português e mostra percentuais. O repositório não tem uma rede exportada, então não é possível jogar contra ela nesta página.",
+        "learned": "Uma rede que imita um professor de busca pode melhorar em todos os gráficos e ainda perder todas as partidas para um bot de busca: o ganho de 72 para 94 de 192 é real e pequeno, e as partidas dizem o que o gráfico não diz. Fixar a medida antes, com uma escada de bots e partidas com cores alternadas, foi o que permitiu dizer que o nível de jogo vem da busca. Da próxima vez, mediria a busca sozinha contra os mesmos bots, para separar a contribuição da rede, e manteria uma rede treinada no repositório para a página permitir jogar contra ela."
+      },
       "ragGrounding": {
         "name": "Respostas fundamentadas em relatórios (RAG)",
         "metaTitle": "Respostas fundamentadas (RAG)",
@@ -542,7 +565,11 @@
         "ragAnswer": "… (resposta e trechos omitidos)",
         "cnnEpochs2to6": "… (épocas 2 a 6 omitidas)",
         "cnnEpochs9to49": "… (épocas 9 a 49 omitidas; o aviso aparece 27 vezes no total)",
-        "consistencyRows": "… (20 linhas com dispersão de notas 0 omitidas)"
+        "consistencyRows": "… (20 linhas com dispersão de notas 0 omitidas)",
+        "doodleData": "… (tamanhos e impressões digitais dos dados omitidos)",
+        "doodleArchitecture": "… (tabela de camadas omitida)",
+        "doodleEpochs": "… (linhas das épocas omitidas)",
+        "doodleCompletion": "… (acerto por quanto do desenho já foi feito omitido)"
       },
       "captions": {
         "rag": "Exemplo do relatório de fundamentação, como documentado no README do repositório. O programa imprime em português; a resposta e os trechos foram omitidos.",
@@ -552,7 +579,13 @@
         "filters": "Os quatro filtros da primeira camada do modelo salvo, desenhados a partir dos pesos. As cores são escaladas dentro de cada filtro.",
         "judgeTable": "O verificador semântico em 30 afirmações rotuladas pelo autor, três repetições somadas.",
         "loraTable": "Contagens nas mesmas 75 avaliações usadas no treino, com o adaptador desligado e ligado. Elas mostram o que o adaptador aprendeu, não como ele se sairia com avaliações novas.",
-        "miniGpt": "Registro do treino do modelo salvo, como gravado no repositório, sem cortes. O programa imprime em inglês."
+        "miniGpt": "Registro do treino do modelo salvo, como gravado no repositório, sem cortes. O programa imprime em inglês.",
+        "doodleMind": "Log de treino do modelo salvo, reduzido às linhas principais. O acerto aparece como contagem e a confiança como número de 0 a 1: o log original imprime percentuais. O programa imprime em português.",
+        "invencible": "Saída do script de evidências do repositório para a rodada de 240 segundos, sem nada cortado ou convertido. O programa imprime em português.",
+        "doodleMindApp": "Capturas de tela do aplicativo rodando na minha máquina, desenhando com o mouse e com a webcam desligada. A primeira mostra um triângulo pronto, a segunda um arco ainda aberto. A interface é em português e usa percentuais.",
+        "doodleMindModel": "O painel de treino do aplicativo. Os números dele são os dos gráficos e das tabelas desta página, que mostram contagens em vez de percentuais. A interface é em português.",
+        "invencibleApp": "Captura de tela do aplicativo durante um treino na minha máquina, na geração 20. A interface é em português e usa percentuais.",
+        "invencibleEvolution": "À esquerda: a rede do melhor jogador como o aplicativo a desenha. À direita: os gráficos de evolução do aplicativo nas primeiras 20 gerações dessa rodada, que não é a de 240 segundos usada nos números desta página; as curvas das 102 gerações estão acima. A interface é em português e usa percentuais."
       },
       "filters": {
         "alt": "Quatro grades de 3 por 3 quadrados coloridos, uma para cada filtro da primeira camada da rede.",
@@ -578,6 +611,9 @@
           "neutral": "Avaliações neutras encontradas",
           "neutralAsPositive": "Avaliações neutras rotuladas como positivas"
         }
+      },
+      "gallery": {
+        "open": "Abrir em tamanho original"
       }
     },
     "diagrams": {
@@ -615,6 +651,245 @@
           "validate": "Validar",
           "repeat": "Repetir sempre que o prompt, o modelo ou os indicadores mudarem."
         }
+      },
+      "doodleMind": {
+        "caption": "Da câmera ao palpite, repetido a cada mudança da lousa.",
+        "steps": {
+          "webcam": "Quadro da webcam",
+          "tracking": "O rastreamento das mãos (MediaPipe) encontra o polegar e o indicador",
+          "pinch": "O gesto de pinça, suavizado, começa e termina cada traço",
+          "board": "Traços na lousa branca",
+          "preprocess": "Traços redesenhados como imagem de 28 por 28, como no treino",
+          "network": "ShapeNet: duas convoluções e duas camadas densas",
+          "guess": "Palpite quando a maior probabilidade é de pelo menos 0,6; senão, ainda não sabe",
+          "again": "Repete a cada 70 ms enquanto a lousa muda"
+        }
+      },
+      "invencibleAi": {
+        "caption": "Uma geração de treino, repetida até ser interrompida.",
+        "steps": {
+          "teacher": "Professor: uma busca alfa-beta rotula posições com um lance e uma nota",
+          "learn": "Cada uma das 6 redes aprende o lance (política) e a nota (valor) do professor",
+          "tournament": "Torneio: todas jogam entre si e contra um bot de referência, usando só a rede",
+          "rating": "Elo atualizado a cada partida",
+          "select": "A precisão em posições inéditas elege a melhor; a cada 3 gerações a pior vira uma cópia mutada dela",
+          "ladder": "O bot de referência sobe de nível quando a população o vence com folga",
+          "forever": "Repete para sempre, até ser interrompido"
+        }
+      }
+    },
+    "images": {
+      "doodleMindApp": "O aplicativo DoodleMind com um triângulo desenhado na lousa branca; o painel de melhor palpite indica triângulo com confiança alta.",
+      "doodleMindPartial": "O aplicativo DoodleMind com um arco aberto na lousa; o painel de melhor palpite indica círculo com confiança alta.",
+      "doodleMindModel": "O painel de modelo e treino do DoodleMind: cartões de métricas, curvas de treino, matriz de confusão, acerto por quanto do desenho já foi feito, e a arquitetura e os hiperparâmetros.",
+      "invencibleBoard": "O aplicativo Invencible AI com um tabuleiro de xadrez na posição inicial e o painel de treino na geração 20.",
+      "invencibleNetwork": "O grafo do aplicativo para a rede do melhor jogador: peças, duas camadas ocultas e os lances preferidos com uma saída de valor.",
+      "invencibleEvolution": "Dois gráficos do aplicativo, com a precisão da política e o rating Elo do melhor jogador, da média e do bot de referência ao longo de 20 gerações."
+    },
+    "labs": {
+      "needsJs": "Esta demonstração precisa de JavaScript para funcionar.",
+      "shapeLab": {
+        "title": "Desenhe e deixe a rede adivinhar",
+        "intro": "Desenhe um círculo, um quadrado ou um triângulo na lousa com o mouse, o dedo ou uma caneta. Os pesos treinados da ShapeNet rodam no seu navegador e o palpite muda enquanto você desenha, mesmo antes de a forma fechar. Nada do que você desenha sai da página.",
+        "caption": "O mesmo pré-processamento e a mesma rede do repositório, sobre os pesos salvos. O palpite diz que ainda não sabe quando a maior probabilidade fica abaixo de 0,6, como o aplicativo.",
+        "boardLabel": "Lousa de desenho. Desenhe um círculo, um quadrado ou um triângulo com o ponteiro.",
+        "hint": "Desenhe um círculo, um quadrado ou um triângulo.",
+        "undo": "Desfazer traço",
+        "clear": "Limpar",
+        "loading": "Carregando os pesos do modelo…",
+        "error": "Não foi possível carregar os pesos.",
+        "retry": "Tentar de novo",
+        "needInk": "Desenhe um pouco mais: a rede precisa de um traço mais longo.",
+        "guess": "Melhor palpite",
+        "unsure": "Ainda não sei",
+        "confidence": "{level}, {value}",
+        "high": "Confiança alta",
+        "mid": "Confiança média",
+        "low": "Confiança baixa",
+        "probabilities": "Probabilidade de cada forma (0 a 1)",
+        "timeline": "Probabilidades enquanto você desenha",
+        "sees": "O que a rede vê (28 por 28)",
+        "seesNote": "A lousa é recortada no desenho e redesenhada como uma imagem de 28 por 28, que é tudo o que a rede recebe. Os oito mapas pequenos mostram a resposta dos 8 filtros da primeira camada a este desenho, na mesma escala.",
+        "maps": "Mapas da primeira camada",
+        "mapLabel": "Mapa {n}",
+        "footer": "Impressão digital dos pesos {hash}, {params} parâmetros, rodando neste navegador.",
+        "announce": "{shape}, confiança {value}",
+        "classes": {
+          "circle": "Círculo",
+          "square": "Quadrado",
+          "triangle": "Triângulo"
+        }
+      },
+      "shapeExplorer": {
+        "title": "Corte um desenho em qualquer ponto",
+        "intro": "Seis desenhos feitos pelo gerador do repositório, do tipo com que a rede foi treinada. Escolha um e mova o controle para esconder o fim do contorno: a rede responde de novo a cada ponto, e a faixa abaixo mostra o palpite em 19 pontos do contorno.",
+        "caption": "A linha clara é a parte que ainda falta desenhar. As formas são amostras reais do gerador, com as suas sementes, e não desenhos de pessoas.",
+        "samples": "Desenho de exemplo",
+        "sample": "{shape} {n}",
+        "seed": "Semente do gerador {seed}",
+        "fraction": "Contorno desenhado",
+        "fractionValue": "{value} do contorno",
+        "boardLabel": "Um desenho gerado, cortado no ponto escolhido do contorno.",
+        "probabilities": "Probabilidade de cada forma (0 a 1)",
+        "sees": "O que a rede vê",
+        "strip": "Palpite em cada ponto do contorno",
+        "stripNote": "Cada quadrado é o palpite para uma fração do contorno de 0,10 a 1,00, de 0,05 em 0,05. O quadrado com borda é o atual.",
+        "settled": "A partir de {value} do contorno, o palpite fica certo.",
+        "neverSettled": "O palpite não está certo no fim deste desenho.",
+        "stepLabel": "{value}: {shape}",
+        "loading": "Carregando os pesos do modelo…",
+        "error": "Não foi possível carregar os pesos.",
+        "retry": "Tentar de novo",
+        "classes": {
+          "circle": "Círculo",
+          "square": "Quadrado",
+          "triangle": "Triângulo"
+        }
+      },
+      "doodleCurves": {
+        "title": "Curvas de treino",
+        "intro": "A perda e o acerto das 18 épocas de treino, como o repositório gravou. Escolha uma métrica e percorra as épocas para ler os valores.",
+        "caption": "O acerto de treino é a média dos lotes com dropout ligado, como o log de treino informa; o acerto de validação é quantos dos 1.800 desenhos de validação foram certos. O marcador é a época mantida, a de menor perda de validação.",
+        "metrics": "Métrica",
+        "cursor": "Ler valores em",
+        "xAxis": "Época",
+        "table": "Valores de cada época",
+        "point": "Época {n}",
+        "countOf": "{count} de {total}",
+        "best": "Época mantida: {epoch}",
+        "loss": {
+          "label": "Perda",
+          "description": "Perda de entropia cruzada. Menor é melhor.",
+          "train": "Treino",
+          "validation": "Validação"
+        },
+        "accuracy": {
+          "label": "Acerto",
+          "description": "Parcela de respostas certas, de 0 a 1. Maior é melhor.",
+          "train": "Treino (0 a 1)",
+          "validation": "Validação (contagem)"
+        }
+      },
+      "doodleEvaluation": {
+        "title": "Avaliação em desenhos nunca vistos no treino",
+        "intro": "Escolha uma divisão para ver quantos desenhos a rede acertou, onde errou e como o acerto depende de quanto do contorno foi desenhado.",
+        "caption": "Contagens do arquivo de avaliação do repositório. As divisões vêm de sementes fixas do mesmo gerador.",
+        "splits": "Divisão",
+        "split": {
+          "val": "Validação",
+          "test": "Teste",
+          "testHard": "Teste difícil"
+        },
+        "splitNote": {
+          "val": "Usada para escolher a melhor época.",
+          "test": "Não foi usada em nenhuma decisão antes da nota final.",
+          "testHard": "Mais tremor, cantos mais arredondados e proporções extremas, para estressar a rede."
+        },
+        "summary": "{correct} de {total} certos, perda {loss}",
+        "matrixTitle": "Matriz de confusão",
+        "matrixCaption": "As linhas são a forma real, as colunas a resposta da rede. Cada célula conta desenhos; o tom segue a parcela da sua linha.",
+        "real": "Real",
+        "predicted": "Resposta",
+        "completionTitle": "Acerto por quanto do contorno foi desenhado",
+        "completionCaption": "Cada linha é uma faixa do contorno já desenhado, e a contagem é quantos desenhos dela foram certos.",
+        "range": "{lo} a {hi}",
+        "rangeFirst": "Até {hi}",
+        "countOf": "{count} de {total}",
+        "classes": {
+          "circle": "Círculo",
+          "square": "Quadrado",
+          "triangle": "Triângulo"
+        }
+      },
+      "gameReplay": {
+        "title": "Reveja partidas gravadas",
+        "intro": "As duas primeiras partidas de cada combinação da rodada de 240 segundos, refeitas lance a lance com o motor de xadrez do próprio repositório. A rede fica sempre embaixo do tabuleiro, de qualquer cor. Escolha uma partida, avance pelos lances ou aperte Reproduzir.",
+        "caption": "Cada peça aparece como uma letra num disco (K rei, Q dama, R torre, B bispo, N cavalo, P peão, pelas iniciais em inglês). As 24 partidas terminaram em xeque-mate; nada é jogado nem calculado nesta página.",
+        "game": "Partida",
+        "groupNetwork": "Rede sozinha",
+        "groupSearch": "Rede com busca de profundidade 4",
+        "option": "{opponent}, rede de {color}: {outcome}",
+        "summary": "{player} contra {opponent}. A rede joga de {color}. Resultado: {outcome}, em {moves} lances.",
+        "white": "brancas",
+        "black": "pretas",
+        "win": "a rede vence",
+        "draw": "empate",
+        "loss": "a rede perde",
+        "bots": [
+          "Bot aleatório",
+          "Bot guloso",
+          "Busca 1",
+          "Busca 2",
+          "Busca 3",
+          "Busca 4"
+        ],
+        "boardLabel": "Tabuleiro depois do meio-lance {ply} de {total}. Último lance: {move}.",
+        "first": "Ir ao início",
+        "previous": "Lance anterior",
+        "play": "Reproduzir",
+        "pause": "Pausar",
+        "next": "Próximo lance",
+        "last": "Ir ao fim",
+        "position": "Meio-lance",
+        "positionValue": "{ply} de {total}",
+        "moves": "Lances",
+        "start": "Posição inicial",
+        "announce": "Meio-lance {n}: {move}",
+        "captured": "Peças que cada lado capturou, pela posição do tabuleiro.",
+        "capturedBy": "Capturadas pelas {side}",
+        "nothing": "nenhuma ainda",
+        "keys": "As setas para a esquerda e para a direita percorrem os lances; Home e End vão ao início e ao fim.",
+        "reducedMotion": "A reprodução automática está desligada porque o seu sistema pede menos movimento. Use as setas ou o controle deslizante.",
+        "networkSide": "A rede joga de {side}.",
+        "checkmate": "Xeque-mate."
+      },
+      "invencibleCurves": {
+        "title": "As 102 gerações da rodada",
+        "intro": "Como o melhor jogador mudou durante a rodada de 240 segundos: o acerto em posições inéditas, o Elo contra o bot de referência e a perda de treino. Escolha uma métrica e percorra as gerações para ler os valores.",
+        "caption": "O acerto é quantas vezes o melhor jogador escolhe o lance do professor, em 192 posições que ele não viu. O Elo é medido contra um bot de referência cujo nível subiu durante a rodada, então início e fim não são comparáveis.",
+        "metrics": "Métrica",
+        "cursor": "Ler valores em",
+        "xAxis": "Geração",
+        "table": "Valores de cada geração",
+        "point": "Geração {n}",
+        "countOf": "{count} de {total}",
+        "peak": "Pico: Elo {rating} na geração {generation}",
+        "accuracy": {
+          "label": "Acerto",
+          "description": "Quantas vezes o melhor jogador escolhe o lance do professor, em 192 posições inéditas.",
+          "best": "Melhor jogador"
+        },
+        "rating": {
+          "label": "Elo",
+          "description": "Elo do melhor jogador e do jogador médio contra o bot de referência, cujo próprio Elo é a linha pontilhada.",
+          "best": "Melhor jogador",
+          "average": "Jogador médio",
+          "bot": "Bot de referência"
+        },
+        "loss": {
+          "label": "Perda",
+          "description": "Perda média de treino da geração. Menor é melhor.",
+          "value": "Perda"
+        }
+      },
+      "scoreboard": {
+        "caption": "A melhor rede contra seis bots de referência, 10 partidas cada, com as cores alternadas.",
+        "opponent": "Adversário",
+        "wins": "Vitórias",
+        "draws": "Empates",
+        "losses": "Derrotas",
+        "games": "Distribuição das 10 partidas",
+        "groupNetwork": "Rede sozinha (busca em feixe de 2 lances)",
+        "groupSearch": "Rede com busca de profundidade 4",
+        "bots": [
+          "Bot aleatório",
+          "Bot guloso",
+          "Busca 1",
+          "Busca 2",
+          "Busca 3",
+          "Busca 4"
+        ],
+        "legend": "Contagens de partidas, do resumo da rodada no repositório. No primeiro grupo só a rede escolhe os lances; no segundo soma-se uma busca de profundidade 4. As barras mostram vitórias, empates e derrotas das 10 partidas."
       }
     }
   },

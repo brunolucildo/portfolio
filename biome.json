@@ -13,7 +13,8 @@
       "!.claude",
       "!**/*.md",
       "!pnpm-lock.yaml",
-      "!public/images/technologies"
+      "!public/images/technologies",
+      "!public/models"
     ]
   },
   "css": {

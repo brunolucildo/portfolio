@@ -10,6 +10,7 @@ import {
   experimentNumber,
   experimentsWithDetail,
 } from "@/config/aiLab";
+import { evidenceFor } from "@/config/aiLabEvidence";
 import { projects } from "@/config/projects";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -145,6 +146,21 @@ export async function ExperimentDetail({ experiment }: ExperimentDetailProps) {
             </div>
           ) : null}
         </header>
+
+        {evidenceFor(key, "hero").length > 0 ? (
+          <section
+            id="try"
+            aria-labelledby="try-title"
+            className="border-t border-border py-12 md:py-16"
+          >
+            <h2 id="try-title" className="text-h3 text-foreground">
+              {t("labels.tryIt")}
+            </h2>
+            <div className="mt-6">
+              <EvidenceFigures experiment={key} placement="hero" />
+            </div>
+          </section>
+        ) : null}
 
         {sections.map((section) => (
           <DetailBlock

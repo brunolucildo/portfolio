@@ -2,6 +2,8 @@ import type { AiLabExperimentKey } from "./aiLab";
 import {
   cnnTrainingLines,
   consistencyLines,
+  doodleMindTrainingLines,
+  invencibleRunLines,
   judgeCalibrationLines,
   miniGptTrainingLines,
 } from "./aiLabEvidenceLines";
@@ -17,8 +19,12 @@ import {
  * é citação e fica no idioma do programa (ILU-RF-12).
  */
 
-/** Seção do detalhe em que a figura aparece, logo depois do parágrafo (ILU-RF-02). */
-export type EvidencePlacement = "approach" | "results";
+/**
+ * Seção do detalhe em que a figura aparece, logo depois do parágrafo (ILU-RF-02).
+ * `hero` é o bloco "Experimente" em largura total, entre o cabeçalho e as seções
+ * (SPEC-017, seção 6.2).
+ */
+export type EvidencePlacement = "hero" | "approach" | "results";
 
 /**
  * Origem das linhas (ILU-RF-03): `recorded` é trecho literal de um log do repositório;
@@ -31,7 +37,11 @@ export type OmissionKey =
   | "ragAnswer"
   | "cnnEpochs2to6"
   | "cnnEpochs9to49"
-  | "consistencyRows";
+  | "consistencyRows"
+  | "doodleData"
+  | "doodleArchitecture"
+  | "doodleEpochs"
+  | "doodleCompletion";
 
 export type TerminalLine =
   | { role: "command"; text: string }
@@ -43,7 +53,9 @@ export type TerminalCaptionKey =
   | "cnn"
   | "miniGpt"
   | "judgeTerminal"
-  | "consistencyTerminal";
+  | "consistencyTerminal"
+  | "doodleMind"
+  | "invencible";
 
 export type TerminalEvidence = {
   type: "terminal";
@@ -79,11 +91,65 @@ export type DiagramEvidence = {
   placement: EvidencePlacement;
 };
 
+export type GalleryImageAlt =
+  | "doodleMindApp"
+  | "doodleMindPartial"
+  | "doodleMindModel"
+  | "invencibleBoard"
+  | "invencibleNetwork"
+  | "invencibleEvolution";
+
+export type GalleryCaptionKey =
+  | "doodleMindApp"
+  | "doodleMindModel"
+  | "invencibleApp"
+  | "invencibleEvolution";
+
+export type GalleryImage = {
+  src: string;
+  width: number;
+  height: number;
+  /** Chave do texto alternativo em `aiLab.images`. */
+  alt: GalleryImageAlt;
+};
+
+/** Capturas reais do aplicativo, com legenda (SPEC-017, LAB-RF-12). */
+export type GalleryEvidence = {
+  type: "gallery";
+  id: string;
+  placement: EvidencePlacement;
+  images: readonly GalleryImage[];
+  caption: GalleryCaptionKey;
+};
+
+/**
+ * Demonstrações e gráficos dos dois destaques (SPEC-017): laboratório de desenho,
+ * explorador de desenho incompleto, curvas, matriz de confusão, replay de partidas e
+ * placar. Cada uma lê dados de `doodleMindData.ts` ou de `invencibleData.ts`.
+ */
+export type LabKey =
+  | "shapeLab"
+  | "shapeExplorer"
+  | "doodleCurves"
+  | "doodleEvaluation"
+  | "gameReplay"
+  | "invencibleCurves"
+  | "scoreboard";
+
+export type LabEvidence = {
+  type: "lab";
+  id: string;
+  placement: EvidencePlacement;
+  lab: LabKey;
+};
+
 export type Evidence =
   | TerminalEvidence
   | CountsTableEvidence
   | FiltersEvidence
-  | DiagramEvidence;
+  | DiagramEvidence
+  | GalleryEvidence
+  | LabEvidence;
 
 const footballRepository =
   "https://github.com/brunolucildo/football-stat-analytics-cli/blob/main";
@@ -91,6 +157,10 @@ const neuralNetworkRepository =
   "https://github.com/brunolucildo/neural-network/blob/main";
 const miniGptRepository =
   "https://github.com/brunolucildo/mini-gpt-from-scratch/blob/main";
+const doodleMindRepository =
+  "https://github.com/brunolucildo/doodle-mind/blob/main";
+const invencibleRepository =
+  "https://github.com/brunolucildo/invencible-ai/blob/main";
 
 /**
  * Relatório de fundamentação documentado no README do Football (conferido em
@@ -120,6 +190,132 @@ const ragGroundingLines: readonly TerminalLine[] = [
 export const aiLabEvidence: Partial<
   Record<AiLabExperimentKey, readonly Evidence[]>
 > = {
+  // DoodleMind (SPEC-017): laboratório de desenho no topo, pipeline e capturas na
+  // Abordagem, curvas, matriz de confusão e log gravado nos Resultados.
+  doodleMind: [
+    { type: "lab", id: "shape-lab", placement: "hero", lab: "shapeLab" },
+    { type: "diagram", id: "method", placement: "approach" },
+    {
+      type: "gallery",
+      id: "app-screens",
+      placement: "approach",
+      caption: "doodleMindApp",
+      images: [
+        {
+          src: "/images/ai-lab/doodle-mind-app.jpg",
+          width: 1440,
+          height: 900,
+          alt: "doodleMindApp",
+        },
+        {
+          src: "/images/ai-lab/doodle-mind-partial.jpg",
+          width: 1440,
+          height: 900,
+          alt: "doodleMindPartial",
+        },
+      ],
+    },
+    {
+      type: "lab",
+      id: "shape-explorer",
+      placement: "approach",
+      lab: "shapeExplorer",
+    },
+    { type: "lab", id: "curves", placement: "results", lab: "doodleCurves" },
+    {
+      type: "lab",
+      id: "evaluation",
+      placement: "results",
+      lab: "doodleEvaluation",
+    },
+    {
+      type: "gallery",
+      id: "model-panel",
+      placement: "results",
+      caption: "doodleMindModel",
+      images: [
+        {
+          src: "/images/ai-lab/doodle-mind-model.jpg",
+          width: 1272,
+          height: 997,
+          alt: "doodleMindModel",
+        },
+      ],
+    },
+    {
+      type: "terminal",
+      id: "training-log",
+      placement: "results",
+      kind: "recorded",
+      lang: "pt-BR",
+      source: {
+        label: "evidence/training-log.txt",
+        url: `${doodleMindRepository}/evidence/training-log.txt`,
+      },
+      caption: "doodleMind",
+      lines: doodleMindTrainingLines,
+    },
+  ],
+  // Invencible AI (SPEC-017): replay de partidas no topo; laço de treino e capturas na
+  // Abordagem; curvas, placar e a saída gravada da rodada nos Resultados.
+  invencibleAi: [
+    { type: "lab", id: "game-replay", placement: "hero", lab: "gameReplay" },
+    { type: "diagram", id: "method", placement: "approach" },
+    {
+      type: "gallery",
+      id: "app-screens",
+      placement: "approach",
+      caption: "invencibleApp",
+      images: [
+        {
+          src: "/images/ai-lab/invencible-board.jpg",
+          width: 1440,
+          height: 900,
+          alt: "invencibleBoard",
+        },
+      ],
+    },
+    {
+      type: "lab",
+      id: "curves",
+      placement: "results",
+      lab: "invencibleCurves",
+    },
+    { type: "lab", id: "scoreboard", placement: "results", lab: "scoreboard" },
+    {
+      type: "gallery",
+      id: "evolution-panel",
+      placement: "results",
+      caption: "invencibleEvolution",
+      images: [
+        {
+          src: "/images/ai-lab/invencible-network.jpg",
+          width: 447,
+          height: 413,
+          alt: "invencibleNetwork",
+        },
+        {
+          src: "/images/ai-lab/invencible-evolution.jpg",
+          width: 447,
+          height: 321,
+          alt: "invencibleEvolution",
+        },
+      ],
+    },
+    {
+      type: "terminal",
+      id: "run-output",
+      placement: "results",
+      kind: "recorded",
+      lang: "pt-BR",
+      source: {
+        label: "evidence/run-output.txt",
+        url: `${invencibleRepository}/evidence/run-output.txt`,
+      },
+      caption: "invencible",
+      lines: invencibleRunLines,
+    },
+  ],
   ragGrounding: [
     {
       type: "terminal",

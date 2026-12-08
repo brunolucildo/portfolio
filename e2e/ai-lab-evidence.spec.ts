@@ -397,6 +397,8 @@ test.describe("configuração das evidências do AI Lab", () => {
         "loraFineTuning",
         "cnnFromScratch",
         "miniGptFromScratch",
+        "doodleMind",
+        "invencibleAi",
       ].sort(),
     );
 
@@ -420,10 +422,12 @@ test.describe("configuração das evidências do AI Lab", () => {
     }
   });
 
-  test("os diagramas de config cobrem os três experimentos do Anexo A, na ordem da lista", () => {
+  test("os diagramas de config cobrem os três experimentos do Anexo A e os dois destaques", () => {
     expect(Object.keys(aiLabDiagrams).sort()).toEqual([
       "analystPersonas",
       "approachAndModelChoice",
+      "doodleMind",
+      "invencibleAi",
       "promptTestFramework",
     ]);
     for (const diagram of Object.values(aiLabDiagrams)) {

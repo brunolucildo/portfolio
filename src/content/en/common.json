@@ -411,7 +411,8 @@
       "experimentNavigation": "Experiment navigation",
       "previousExperiment": "Previous experiment",
       "nextExperiment": "Next experiment",
-      "experiments": "Experiments"
+      "experiments": "Experiments",
+      "tryIt": "Try it"
     },
     "types": {
       "study": "Study",
@@ -424,6 +425,28 @@
       "planning": "Planning"
     },
     "experiments": {
+      "doodleMind": {
+        "name": "DoodleMind: guessing shapes in unfinished drawings",
+        "metaTitle": "DoodleMind: unfinished drawings",
+        "summary": "A small convolutional network, written from scratch, guesses circles, squares and triangles as you draw. Draw on the board: real weights run in your browser.",
+        "objective": "Build, with no machine learning library, a network that recognizes a circle, a square or a triangle while the drawing is still incomplete, and measure how much of the outline it needs before it is right.",
+        "problem": "Recognizing a shape after it is finished is the easy case. A drawing app that guesses as you draw has to answer from an arc, two sides or a few strokes, and it has to say how sure it is, so that it can stay quiet when it does not know yet. There is also no ready dataset of half-drawn shapes, so the data has to be generated and the evaluation has to show how accuracy depends on how much has been drawn.",
+        "approach": "DoodleMind is a web app that follows the camera, tracks the hands with MediaPipe, and lets the user draw on a white board with a pinch of the thumb and index finger; the mouse and touch work too. Every time the board changes (about every 70 ms) all strokes are redrawn as a 28 by 28 image and sent to ShapeNet, a convolutional network of 51,683 parameters written in TypeScript on top of Float32Array: convolution 1 to 8 channels, convolution 8 to 16, a dense layer of 64 units with dropout 0.3 and a dense layer of 3 outputs, with the convolution, pooling, softmax, cross-entropy, backpropagation and Adam written by hand. The data is synthetic: a generator simulates a hand drawing ellipses, skewed rectangles and triangles, with rotation, tremor, rounded corners, an outline that overshoots or does not close and strokes broken by a loose pinch, and it cuts the drawings anywhere between 0.1 and 1.0 of the outline so the network learns to answer early. The splits come from fixed seeds and have 13,500 samples for training, 1,800 for validation, 1,800 for test and 1,200 for a harder test with more tremor and extreme proportions. Training ran 18 epochs of batch 32 with AdamW, a learning rate of 0.002 with warm-up and cosine decay, and the epoch with the lowest validation loss was kept. This page runs a TypeScript port of the repository's preprocessing and network on the saved weights: I checked it against the repository's own code on 400 generated shapes and it produced the same 28 by 28 images, probabilities within 3e-8 and the same answer in all 400. The webcam and the hand tracking are not part of this page: the board here takes mouse, touch and pen.",
+        "results": "The best epoch was the 11th of 18, with a validation loss of 0.2524, after 177.7 seconds of training. The network got 1,618 of 1,800 validation drawings right, 1,623 of 1,800 on the test split and 838 of 1,200 on the harder test. On the test split, accuracy grew with how much of the outline was drawn: 208 of 310 drawings with up to 0.3 of the outline, 242 of 286 from 0.3 to 0.5, 265 of 280 from 0.5 to 0.7, 278 of 285 from 0.7 to 0.9 and 630 of 639 from 0.9 to 1.0. Each class had 600 test drawings, and the most frequent mistake was a triangle read as a square (47 of 600). Confidence was well calibrated on the test split (expected calibration error 0.0050) and worse on the harder one (0.0826), where the mean confidence was 0.781 and the network got 838 of 1,200 right. On this page you can draw and see the guess change stroke by stroke, cut six real generated drawings at any point of their outline, and switch between the three splits.",
+        "limitations": "Every number comes from drawings made by the generator in the repository, not from people: the network was not measured on real drawings, and the test split comes from the same generator as the training data (with different seeds), so it says how well the network learned that generator. There are only three classes and no \"none of these\" class: any scribble gets one of the three, and the only safeguard is that the interface says it is not sure yet when the highest probability is below 0.6. The harder split is clearly worse (838 of 1,200). It was one training run with one set of seeds, and the best epoch was picked on the validation split. The webcam and hand tracking were not measured here at all: the repository's tests cover the gesture logic, not the camera. The screenshots show the app's own interface, which is in Portuguese and uses percentages; the numbers in the text and charts on this page are counts.",
+        "learned": "Training on drawings cut at every point of the outline is what makes early answers possible, and the accuracy by completeness table is the honest way to say it: the same network is right on 208 of 310 drawings that are barely started and on 630 of 639 that are nearly done. Checking calibration was as useful as accuracy: on the harder split the confidence (0.781) stayed higher than the share of right answers, so the \"not sure yet\" threshold of 0.6 protects less there than on the test split. Next time I would add real drawings from people to the evaluation, and a class for what is not a shape."
+      },
+      "invencibleAi": {
+        "name": "Invencible AI: a chess network that trains in the browser",
+        "metaTitle": "Invencible AI: chess in the browser",
+        "summary": "Six small networks learn chess from a search teacher and evolve in the browser. Replay real recorded games and see what the training did and did not achieve.",
+        "objective": "Make neural networks learn chess in the browser with no dependencies, see their progress as it happens, and measure honestly how strong they get against a ladder of reference bots.",
+        "problem": "It is easy to say that an AI learned chess and hard to show how well. A network that imitates a teacher can look better on a training chart than it plays, and a rating is only meaningful against something fixed. The experiment needed the whole game (castling, en passant, promotion, checkmate, stalemate, repetition, the 50-move rule and insufficient material), a training loop that runs in a tab, and a measurement of strength that does not depend on the network's own opinion.",
+        "approach": "Chess with all its rules, a classical alpha-beta search and the neural network are written in TypeScript with no dependencies, on Bun and the browser APIs. Six networks of 374,657 weights each start from different seeds, and the backpropagation is written by hand and touches only the legal moves and the active inputs. A search teacher labels positions with its move and its score, and each network learns both: the policy head has 4,096 outputs, one per origin and destination square, and the value head gives a score. After a number of training steps, every generation is a tournament: the players play each other and a reference bot using only the network, with a beam search of 2 moves in which the policy picks candidates and the value ranks them, and the Elo of each is updated after every game. The best player is chosen by its accuracy on positions it has not seen, and every 3 generations the worst is replaced by a mutated copy of the best. The reference bot climbs a ladder (random, greedy, then search to depth 1 up to 4) when the population beats it comfortably. The evidence on this page comes from the repository's headless script, a 240-second run with seed 20240607, and the replay uses the first two games of each pairing from that run, replayed here with the repository's own engine: all 24 are legal from start to checkmate (1,509 plies in all). The repository has no saved network, so nothing is played against you here: the page shows what the run recorded.",
+        "results": "In the 240-second run there were 102 generations, 154,290 training steps, 2,754 games and 58,626 positions labelled by the teacher. The best player agreed with the teacher's move on 72 of 192 unseen positions in the first generation, 94 in the last and 108 at its best, in the 96th. Its Elo went from 527 to 604, with a peak of 793 in the 28th generation, while the reference bot moved up its ladder (Elo 400, then 800, then 1,000 from the 27th generation). The loss fell from 2.3719 to 1.0843. Then the best network played 10 games, with colors alternating, against each of six reference bots. Used alone, it won 8 and drew 2 against the random bot, won 4, drew 3 and lost 3 against the greedy bot, and lost all 10 games against each of the four search bots. With a depth-4 search added, it won 10 of 10 against the random bot, the greedy bot and search 2, 9 and drew 1 against search 1, won 7, drew 2 and lost 1 against search 3, and won 4, drew 1 and lost 5 against search 4. You can replay any of the 24 recorded games here, move by move.",
+        "limitations": "The name is the project's, not a claim: chess is not solved, nothing guarantees an AI never loses, and the network alone lost to every search bot. The strength that shows in the results comes from the search, and this page has no comparison of the search alone with the search plus the network. Accuracy is how often the network picks the teacher's move, so it measures imitation, not chess strength, and 192 positions is a small set labelled by the same teacher. The Elo is measured against a reference bot that changes level during the run, so it cannot be compared between the start and the end. It was one 240-second run with one seed, with 10 games per pairing, which is little to separate close results. The 24 replayable games are the first two of each pairing, all ended in checkmate, and draws are not among them. The screenshots come from a separate, shorter run of the app (generation 20), and the app's interface is in Portuguese and shows percentages. The repository has no exported network, so you cannot play against it on this page.",
+        "learned": "A network that imitates a search teacher can improve on every chart and still lose every game against a search bot: the gain from 72 to 94 of 192 is real and small, and the games say what the chart does not. Fixing the measure first, with a ladder of bots and games with alternating colors, is what made it possible to say that the strength comes from the search. Next time I would measure the search alone against the same bots, so the network's contribution could be separated, and I would keep a trained network in the repository so the page could let you play it."
+      },
       "ragGrounding": {
         "name": "Grounded answers over reports (RAG)",
         "metaTitle": "Grounded answers over reports (RAG)",
@@ -542,7 +565,11 @@
         "ragAnswer": "… (answer and excerpts omitted)",
         "cnnEpochs2to6": "… (epochs 2 to 6 omitted)",
         "cnnEpochs9to49": "… (epochs 9 to 49 omitted; the warning appears 27 times in all)",
-        "consistencyRows": "… (20 rows with a score spread of 0 omitted)"
+        "consistencyRows": "… (20 rows with a score spread of 0 omitted)",
+        "doodleData": "… (dataset sizes and fingerprints omitted)",
+        "doodleArchitecture": "… (layer table omitted)",
+        "doodleEpochs": "… (epoch lines omitted)",
+        "doodleCompletion": "… (accuracy by how much of the drawing is done omitted)"
       },
       "captions": {
         "rag": "Example of the grounding report, as documented in the repository's README. The program prints in Portuguese; the answer and the excerpts are omitted.",
@@ -552,7 +579,13 @@
         "filters": "The four first-layer filters of the saved model, drawn from its weights. Colors are scaled within each filter.",
         "judgeTable": "The semantic verifier on 30 statements labelled by the author, three repetitions pooled.",
         "loraTable": "Counts on the same 75 reviews used for training, with the adapter off and on. They show what the adapter learned, not how it would do on new reviews.",
-        "miniGpt": "Training log of the saved model, as recorded in the repository, with nothing trimmed. The program prints in English."
+        "miniGpt": "Training log of the saved model, as recorded in the repository, with nothing trimmed. The program prints in English.",
+        "doodleMind": "Training log of the saved model, trimmed to the main lines. Accuracy is shown as counts and confidence as a number from 0 to 1: the original log prints percentages. The program prints in Portuguese.",
+        "invencible": "Output of the repository's evidence script for the 240-second run, with nothing trimmed or converted. The program prints in Portuguese.",
+        "doodleMindApp": "Screenshots of the app running on my machine, drawing with the mouse with the webcam off. The first shows a finished triangle, the second an arc that is still open. The interface is in Portuguese and uses percentages.",
+        "doodleMindModel": "The training panel of the app. Its numbers are the ones in the charts and tables on this page, which show counts instead of percentages. The interface is in Portuguese.",
+        "invencibleApp": "Screenshot of the app during a training run on my machine, at generation 20. The interface is in Portuguese and uses percentages.",
+        "invencibleEvolution": "Left: the best player's network as the app draws it. Right: the app's evolution charts for the first 20 generations of that run, which is not the 240-second run used for the numbers on this page; the curves for all 102 generations are above. The interface is in Portuguese and uses percentages."
       },
       "filters": {
         "alt": "Four 3 by 3 grids of colored squares, one for each filter of the first layer of the network.",
@@ -578,6 +611,9 @@
           "neutral": "Neutral reviews found",
           "neutralAsPositive": "Neutral reviews labelled positive"
         }
+      },
+      "gallery": {
+        "open": "Open full size"
       }
     },
     "diagrams": {
@@ -615,6 +651,245 @@
           "validate": "Validate",
           "repeat": "Repeat whenever the prompt, the model or the indicators change."
         }
+      },
+      "doodleMind": {
+        "caption": "From the camera to a guess, repeated every time the board changes.",
+        "steps": {
+          "webcam": "Webcam frame",
+          "tracking": "Hand tracking (MediaPipe) finds the thumb and the index finger",
+          "pinch": "Pinch gesture, smoothed, starts and ends each stroke",
+          "board": "Strokes on the white board",
+          "preprocess": "Strokes redrawn as a 28 by 28 image, as in training",
+          "network": "ShapeNet: two convolutions and two dense layers",
+          "guess": "Guess when the highest probability is at least 0.6, otherwise not sure yet",
+          "again": "Repeats about every 70 ms while the board changes"
+        }
+      },
+      "invencibleAi": {
+        "caption": "One generation of training, repeated until it is stopped.",
+        "steps": {
+          "teacher": "Teacher: an alpha-beta search labels positions with a move and a score",
+          "learn": "Each of the 6 networks learns the teacher's move (policy) and score (value)",
+          "tournament": "Tournament: all play each other and a reference bot, using only the network",
+          "rating": "Elo updated after every game",
+          "select": "Accuracy on unseen positions picks the best; every 3 generations the worst becomes a mutated copy of it",
+          "ladder": "The reference bot moves up a level when the population beats it comfortably",
+          "forever": "Repeats for ever, until stopped"
+        }
+      }
+    },
+    "images": {
+      "doodleMindApp": "The DoodleMind app with a triangle drawn on the white board; the best guess panel reads triangle with high confidence.",
+      "doodleMindPartial": "The DoodleMind app with an open arc on the board; the best guess panel reads circle with high confidence.",
+      "doodleMindModel": "The model and training panel of DoodleMind: metric cards, training curves, a confusion matrix, accuracy by how much of the drawing is done, and the architecture and hyperparameters.",
+      "invencibleBoard": "The Invencible AI app with a chess board in the starting position and the training panel at generation 20.",
+      "invencibleNetwork": "The app's graph of the best player's network: pieces, two hidden layers and the preferred moves with a value output.",
+      "invencibleEvolution": "Two charts from the app, with the policy accuracy and the Elo rating of the best player, the average and the reference bot over 20 generations."
+    },
+    "labs": {
+      "needsJs": "This demonstration needs JavaScript to run.",
+      "shapeLab": {
+        "title": "Draw and let the network guess",
+        "intro": "Draw a circle, a square or a triangle on the board with the mouse, your finger or a pen. The trained ShapeNet weights run in your browser and the guess changes as you draw, even before the shape is closed. Nothing you draw leaves the page.",
+        "caption": "The same preprocessing and network as in the repository, on the saved weights. The guess says it is not sure yet when the highest probability is below 0.6, as the app does.",
+        "boardLabel": "Drawing board. Draw a circle, a square or a triangle with the pointer.",
+        "hint": "Draw a circle, a square or a triangle.",
+        "undo": "Undo stroke",
+        "clear": "Clear",
+        "loading": "Loading the model weights…",
+        "error": "The weights could not be loaded.",
+        "retry": "Try again",
+        "needInk": "Draw a little more: the network needs a longer stroke.",
+        "guess": "Best guess",
+        "unsure": "Not sure yet",
+        "confidence": "{level}, {value}",
+        "high": "High confidence",
+        "mid": "Medium confidence",
+        "low": "Low confidence",
+        "probabilities": "Probability of each shape (0 to 1)",
+        "timeline": "Probabilities as you draw",
+        "sees": "What the network sees (28 by 28)",
+        "seesNote": "The board is cropped to the drawing and redrawn as a 28 by 28 image, which is all the network receives. The eight small maps are what the 8 filters of the first layer respond to in this drawing, on the same scale.",
+        "maps": "First-layer maps",
+        "mapLabel": "Map {n}",
+        "footer": "Weights fingerprint {hash}, {params} parameters, running in this browser.",
+        "announce": "{shape}, confidence {value}",
+        "classes": {
+          "circle": "Circle",
+          "square": "Square",
+          "triangle": "Triangle"
+        }
+      },
+      "shapeExplorer": {
+        "title": "Cut a drawing at any point",
+        "intro": "Six drawings made by the repository's generator, the kind the network was trained on. Pick one and move the slider to hide the end of the outline: the network answers again at every point, and the strip below shows its guess at 19 points of the outline.",
+        "caption": "The faint line is the part still to be drawn. The shapes are real samples of the generator with their seeds, not drawings by people.",
+        "samples": "Sample drawing",
+        "sample": "{shape} {n}",
+        "seed": "Generator seed {seed}",
+        "fraction": "Outline drawn",
+        "fractionValue": "{value} of the outline",
+        "boardLabel": "A generated drawing, cut at the chosen point of its outline.",
+        "probabilities": "Probability of each shape (0 to 1)",
+        "sees": "What the network sees",
+        "strip": "Guess at each point of the outline",
+        "stripNote": "Each square is the guess for a fraction of the outline from 0.10 to 1.00, in steps of 0.05. The outlined square is the current one.",
+        "settled": "From {value} of the outline on, the guess stays right.",
+        "neverSettled": "The guess is not right at the end of this drawing.",
+        "stepLabel": "{value}: {shape}",
+        "loading": "Loading the model weights…",
+        "error": "The weights could not be loaded.",
+        "retry": "Try again",
+        "classes": {
+          "circle": "Circle",
+          "square": "Square",
+          "triangle": "Triangle"
+        }
+      },
+      "doodleCurves": {
+        "title": "Training curves",
+        "intro": "The loss and the accuracy of the 18 training epochs, as recorded by the repository. Pick a metric, then move along the epochs to read the values.",
+        "caption": "Training accuracy is the mean over the batches with dropout on, as the training log reports it; validation accuracy is how many of the 1,800 validation drawings were right. The marker is the epoch kept, the one with the lowest validation loss.",
+        "metrics": "Metric",
+        "cursor": "Read values at",
+        "xAxis": "Epoch",
+        "table": "Values for each epoch",
+        "point": "Epoch {n}",
+        "countOf": "{count} of {total}",
+        "best": "Epoch kept: {epoch}",
+        "loss": {
+          "label": "Loss",
+          "description": "Cross-entropy loss. Lower is better.",
+          "train": "Training",
+          "validation": "Validation"
+        },
+        "accuracy": {
+          "label": "Accuracy",
+          "description": "Share of right answers, from 0 to 1. Higher is better.",
+          "train": "Training (0 to 1)",
+          "validation": "Validation (count)"
+        }
+      },
+      "doodleEvaluation": {
+        "title": "Evaluation on drawings never seen in training",
+        "intro": "Pick a split to see how many drawings the network got right, where it went wrong and how the accuracy depends on how much of the outline was drawn.",
+        "caption": "Counts from the repository's evaluation file. The splits come from fixed seeds of the same generator.",
+        "splits": "Split",
+        "split": {
+          "val": "Validation",
+          "test": "Test",
+          "testHard": "Harder test"
+        },
+        "splitNote": {
+          "val": "Used to choose the best epoch.",
+          "test": "Not used for any decision before the final score.",
+          "testHard": "More tremor, rounder corners and extreme proportions, to stress the network."
+        },
+        "summary": "{correct} of {total} right, loss {loss}",
+        "matrixTitle": "Confusion matrix",
+        "matrixCaption": "Rows are the real shape, columns the network's answer. Each cell counts drawings; the shade follows the share of its row.",
+        "real": "Real",
+        "predicted": "Answer",
+        "completionTitle": "Accuracy by how much of the outline is drawn",
+        "completionCaption": "Each line is a range of the outline already drawn, and the count is how many drawings in it were right.",
+        "range": "{lo} to {hi}",
+        "rangeFirst": "Up to {hi}",
+        "countOf": "{count} of {total}",
+        "classes": {
+          "circle": "Circle",
+          "square": "Square",
+          "triangle": "Triangle"
+        }
+      },
+      "gameReplay": {
+        "title": "Replay recorded games",
+        "intro": "The first two games of each pairing from the 240-second run, replayed move by move with the repository's own chess engine. The network is always at the bottom of the board, whichever color it plays. Pick a game, step through it, or press play.",
+        "caption": "Each piece is shown as a letter on a disc (K king, Q queen, R rook, B bishop, N knight, P pawn). The 24 games all ended in checkmate; nothing is played or calculated on this page.",
+        "game": "Game",
+        "groupNetwork": "Network alone",
+        "groupSearch": "Network with depth-4 search",
+        "option": "{opponent}, network as {color}: {outcome}",
+        "summary": "{player} against {opponent}. The network plays {color}. Result: {outcome}, in {moves} moves.",
+        "white": "White",
+        "black": "Black",
+        "win": "network wins",
+        "draw": "draw",
+        "loss": "network loses",
+        "bots": [
+          "Random bot",
+          "Greedy bot",
+          "Search 1",
+          "Search 2",
+          "Search 3",
+          "Search 4"
+        ],
+        "boardLabel": "Chess board after half-move {ply} of {total}. Last move: {move}.",
+        "first": "Go to the start",
+        "previous": "Previous move",
+        "play": "Play",
+        "pause": "Pause",
+        "next": "Next move",
+        "last": "Go to the end",
+        "position": "Half-move",
+        "positionValue": "{ply} of {total}",
+        "moves": "Moves",
+        "start": "Starting position",
+        "announce": "Half-move {n}: {move}",
+        "captured": "Pieces each side has captured, from the position on the board.",
+        "capturedBy": "Captured by {side}",
+        "nothing": "nothing yet",
+        "keys": "Left and right arrow keys step through the moves; Home and End jump to the start and the end.",
+        "reducedMotion": "Automatic play is off because your system asks for less motion. Use the arrows or the slider.",
+        "networkSide": "The network plays {side}.",
+        "checkmate": "Checkmate."
+      },
+      "invencibleCurves": {
+        "title": "The 102 generations of the run",
+        "intro": "How the best player changed during the 240-second run: its accuracy on unseen positions, its Elo against the reference bot and the training loss. Pick a metric and move along the generations to read the values.",
+        "caption": "Accuracy is how often the best player picks the teacher's move, in 192 positions it has not seen. The Elo is measured against a reference bot whose level rose during the run, so the start and the end cannot be compared.",
+        "metrics": "Metric",
+        "cursor": "Read values at",
+        "xAxis": "Generation",
+        "table": "Values for each generation",
+        "point": "Generation {n}",
+        "countOf": "{count} of {total}",
+        "peak": "Peak: Elo {rating} in generation {generation}",
+        "accuracy": {
+          "label": "Accuracy",
+          "description": "How often the best player picks the teacher's move, in 192 unseen positions.",
+          "best": "Best player"
+        },
+        "rating": {
+          "label": "Elo",
+          "description": "Elo of the best and of the average player, against the reference bot, whose own Elo is the dotted line.",
+          "best": "Best player",
+          "average": "Average player",
+          "bot": "Reference bot"
+        },
+        "loss": {
+          "label": "Loss",
+          "description": "Mean training loss of the generation. Lower is better.",
+          "value": "Loss"
+        }
+      },
+      "scoreboard": {
+        "caption": "The best network against six reference bots, 10 games each, with the colors alternating.",
+        "opponent": "Opponent",
+        "wins": "Wins",
+        "draws": "Draws",
+        "losses": "Losses",
+        "games": "Distribution of the 10 games",
+        "groupNetwork": "Network alone (beam search of 2 moves)",
+        "groupSearch": "Network with depth-4 search",
+        "bots": [
+          "Random bot",
+          "Greedy bot",
+          "Search 1",
+          "Search 2",
+          "Search 3",
+          "Search 4"
+        ],
+        "legend": "Counts of games, from the repository's summary of the run. In the first group only the network chooses the moves; in the second a depth-4 search is added. The bars show wins, draws and losses of the 10 games."
       }
     }
   },

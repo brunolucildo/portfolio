@@ -271,9 +271,10 @@ test.describe("regras puras da rede (NEU-RF-05 a NEU-RF-08)", () => {
   });
 });
 
-test("o destaque e a numeração EXP seguem a ordem da lista", () => {
-  expect(aiLabExperiments.filter((item) => item.featured)).toHaveLength(1);
+test("os dois destaques e a numeração EXP seguem a ordem da lista", () => {
+  expect(aiLabExperiments.filter((item) => item.featured)).toHaveLength(2);
   expect(aiLabExperiments[0]?.featured).toBe(true);
+  expect(aiLabExperiments[1]?.featured).toBe(true);
   expect(aiLabExperiments.map((item) => experimentNumber(item.key))).toEqual([
     "EXP / 001",
     "EXP / 002",
@@ -285,6 +286,8 @@ test("o destaque e a numeração EXP seguem a ordem da lista", () => {
     "EXP / 008",
     "EXP / 009",
     "EXP / 010",
+    "EXP / 011",
+    "EXP / 012",
   ]);
 });
 
@@ -336,7 +339,7 @@ for (const lab of locales) {
       await expect(page.locator("#philosophy .neural-tile")).toHaveCount(0);
     });
 
-    test("o destaque é o primeiro experimento e a numeração EXP aparece nos itens", async ({
+    test("os dois destaques são os primeiros experimentos e a numeração EXP aparece nos itens", async ({
       page,
     }) => {
       await page.goto(lab.path);
@@ -345,9 +348,11 @@ for (const lab of locales) {
       await expect(tiles).toHaveCount(tileCount);
       await expect(
         page.locator("#ai-lab-list > li[data-featured]"),
-      ).toHaveCount(1);
-      await expect(tiles.first()).toHaveAttribute("data-featured", "true");
-      await expect(tiles.first()).toContainText(lab.experiments.featured);
+      ).toHaveCount(2);
+      for (const index of [0, 1]) {
+        await expect(tiles.nth(index)).toHaveAttribute("data-featured", "true");
+        await expect(tiles.nth(index)).toContainText(lab.experiments.featured);
+      }
 
       for (const [index, item] of aiLabExperiments.entries()) {
         await expect(tiles.nth(index)).toContainText(
@@ -404,28 +409,28 @@ for (const lab of locales) {
       await expect(buttons.first()).toHaveAttribute("aria-pressed", "true");
       await expect(visible).toHaveCount(tileCount);
       await expect(status).toHaveText(
-        `${lab.experiments.showing} 10 ${lab.experiments.of} 10`,
+        `${lab.experiments.showing} 12 ${lab.experiments.of} 12`,
       );
 
       await buttons.nth(1).click();
       await expect(buttons.nth(1)).toHaveAttribute("aria-pressed", "true");
       await expect(buttons.first()).toHaveAttribute("aria-pressed", "false");
-      await expect(visible).toHaveCount(2);
+      await expect(visible).toHaveCount(4);
       await expect(status).toHaveText(
-        `${lab.experiments.showing} 2 ${lab.experiments.of} 10`,
+        `${lab.experiments.showing} 4 ${lab.experiments.of} 12`,
       );
 
       await buttons.nth(2).click();
       await expect(visible).toHaveCount(7);
       await expect(status).toHaveText(
-        `${lab.experiments.showing} 7 ${lab.experiments.of} 10`,
+        `${lab.experiments.showing} 7 ${lab.experiments.of} 12`,
       );
 
       // O Rondo é o único "Completed project" e aparece só sob "Projects".
       await buttons.nth(3).click();
       await expect(visible).toHaveCount(1);
       await expect(status).toHaveText(
-        `${lab.experiments.showing} 1 ${lab.experiments.of} 10`,
+        `${lab.experiments.showing} 1 ${lab.experiments.of} 12`,
       );
 
       await buttons.first().click();
@@ -452,7 +457,7 @@ for (const lab of locales) {
         .evaluateAll((items) =>
           items.map((item) => item.getAttribute("data-filter")),
         );
-      expect(proof).toEqual(["experiments", "experiments"]);
+      expect(proof).toEqual(Array(4).fill("experiments"));
 
       await buttons.getByRole("button").nth(2).click();
       const research = await page
@@ -465,7 +470,7 @@ for (const lab of locales) {
 
       // Os itens escondidos continuam no HTML e saem da ordem de tabulação.
       await expect(page.locator("#ai-lab-list > li")).toHaveCount(tileCount);
-      await expect(page.locator("#ai-lab-list > li[hidden]")).toHaveCount(3);
+      await expect(page.locator("#ai-lab-list > li[hidden]")).toHaveCount(5);
     });
 
     test("os filtros funcionam pelo teclado e têm alvo de toque de 44 px", async ({
@@ -484,7 +489,7 @@ for (const lab of locales) {
       await buttons.nth(1).focus();
       await page.keyboard.press("Enter");
       await expect(buttons.nth(1)).toHaveAttribute("aria-pressed", "true");
-      await expect(page.locator("#ai-lab-list > li:visible")).toHaveCount(2);
+      await expect(page.locator("#ai-lab-list > li:visible")).toHaveCount(4);
 
       await buttons.nth(2).focus();
       await page.keyboard.press("Space");
@@ -948,7 +953,7 @@ test.describe("rede neural: estado, densidade e interação", () => {
 test.describe("sem JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("o conteúdo, o desenho estático e os dez experimentos continuam visíveis", async ({
+  test("o conteúdo, o desenho estático e os doze experimentos continuam visíveis", async ({
     page,
   }) => {
     await page.goto("/en/ai-lab");

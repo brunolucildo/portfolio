@@ -35,6 +35,37 @@ export type ExperimentDiagram = {
 export const aiLabDiagrams: Partial<
   Record<AiLabExperimentKey, ExperimentDiagram>
 > = {
+  // DoodleMind (SPEC-017, LAB-RF-14): o caminho de um gesto até o palpite, em duas linhas.
+  doodleMind: {
+    layout: "flow",
+    columns: 4,
+    rows: 2,
+    steps: [
+      { id: "webcam", col: 1, row: 1, arrow: "right" },
+      { id: "tracking", col: 2, row: 1, arrow: "right" },
+      { id: "pinch", col: 3, row: 1, arrow: "right", check: true },
+      { id: "board", col: 4, row: 1, arrow: "down" },
+      { id: "preprocess", col: 4, row: 2, arrow: "left" },
+      { id: "network", col: 3, row: 2, arrow: "left" },
+      { id: "guess", col: 2, row: 2, arrow: "left", check: true },
+      { id: "again", col: 1, row: 2, note: true },
+    ],
+  },
+  // Invencible AI (SPEC-017, LAB-RF-14): o laço de uma geração de treino.
+  invencibleAi: {
+    layout: "cycle",
+    columns: 3,
+    rows: 3,
+    steps: [
+      { id: "teacher", col: 1, row: 1, arrow: "right" },
+      { id: "learn", col: 2, row: 1, arrow: "right" },
+      { id: "tournament", col: 3, row: 1, arrow: "down" },
+      { id: "rating", col: 3, row: 2, arrow: "left" },
+      { id: "select", col: 2, row: 2, arrow: "left", check: true },
+      { id: "ladder", col: 1, row: 2, arrow: "up" },
+      { id: "forever", col: 1, row: 3, colSpan: 3, note: true },
+    ],
+  },
   analystPersonas: {
     layout: "flow",
     columns: 5,
