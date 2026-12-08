@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { projectHref } from "@/components/projects/href";
 import { ProjectTechnologies } from "@/components/projects/ProjectTechnologies";
@@ -27,8 +28,17 @@ export async function ExperimentTile({
   className,
 }: ExperimentTileProps) {
   const t = await getTranslations("aiLab");
-  const { key, slug, projectPage, type, state, model, technologies, featured } =
-    experiment;
+  const {
+    key,
+    slug,
+    projectPage,
+    type,
+    state,
+    model,
+    technologies,
+    featured,
+    image,
+  } = experiment;
   const name = t(`experiments.${key}.name`);
   // Detalhe do AI Lab, ou a página do projeto quando o card é um projeto (SPEC-014).
   const href = slug
@@ -52,6 +62,16 @@ export async function ExperimentTile({
           featured && "lg:p-10",
         )}
       >
+        {image ? (
+          <Image
+            src={image.src}
+            alt={t(`images.${image.alt}`)}
+            width={image.width}
+            height={image.height}
+            sizes="(min-width: 1024px) 560px, (min-width: 768px) 90vw, 100vw"
+            className="-mx-6 -mt-6 mb-6 aspect-[16/10] w-[calc(100%+3rem)] max-w-none border-b border-border object-cover object-top md:-mx-8 md:-mt-8 md:w-[calc(100%+4rem)] lg:-mx-10 lg:-mt-10 lg:w-[calc(100%+5rem)]"
+          />
+        ) : null}
         <div className="flex items-start justify-between gap-4">
           <p className="text-caption tracking-[0.18em] text-muted">
             {experimentNumber(key)}

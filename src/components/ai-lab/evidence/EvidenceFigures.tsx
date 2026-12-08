@@ -3,7 +3,9 @@ import { type EvidencePlacement, evidenceFor } from "@/config/aiLabEvidence";
 import { CnnFilters } from "./CnnFilters";
 import { CountsTable } from "./CountsTable";
 import { ExperimentDiagram } from "./ExperimentDiagram";
+import { ExperimentGallery } from "./ExperimentGallery";
 import { ExperimentTerminal } from "./ExperimentTerminal";
+import { LabFigure } from "./LabFigure";
 
 type EvidenceFiguresProps = {
   experiment: AiLabExperimentKey;
@@ -26,7 +28,7 @@ export function EvidenceFigures({
   }
 
   return (
-    <div className="space-y-10 pt-2">
+    <div className="space-y-12 pt-2">
       {items.map((item) => {
         if (item.type === "terminal") {
           return <ExperimentTerminal key={item.id} evidence={item} />;
@@ -36,6 +38,12 @@ export function EvidenceFigures({
         }
         if (item.type === "filters") {
           return <CnnFilters key={item.id} />;
+        }
+        if (item.type === "gallery") {
+          return <ExperimentGallery key={item.id} evidence={item} />;
+        }
+        if (item.type === "lab") {
+          return <LabFigure key={item.id} evidence={item} />;
         }
         return <ExperimentDiagram key={item.id} experiment={experiment} />;
       })}

@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { aiLabExperiments } from "../src/config/aiLab";
+import { aiLabEvidence } from "../src/config/aiLabEvidence";
 import { brandColors } from "../src/config/brand";
 import { projects } from "../src/config/projects";
 import { siteConfig } from "../src/config/site";
@@ -60,8 +62,25 @@ function referencedImages(): string[] {
   const demos = projects.flatMap((project) =>
     project.demo ? [project.demo.poster, project.demo.gif] : [],
   );
+  // Capturas dos experimentos do AI Lab: imagem do destaque na lista e galerias do detalhe.
+  const aiLabShots = [
+    ...aiLabExperiments.flatMap((experiment) =>
+      experiment.image ? [experiment.image.src] : [],
+    ),
+    ...Object.values(aiLabEvidence).flatMap((items) =>
+      (items ?? []).flatMap((item) =>
+        item.type === "gallery" ? item.images.map((image) => image.src) : [],
+      ),
+    ),
+  ];
   return [
-    ...new Set([siteConfig.heroPhoto.src, ...screens, ...demos, ...icons]),
+    ...new Set([
+      siteConfig.heroPhoto.src,
+      ...screens,
+      ...demos,
+      ...icons,
+      ...aiLabShots,
+    ]),
   ];
 }
 
@@ -161,7 +180,7 @@ test.describe("arquivos de imagem", () => {
     const files = imageFiles().sort();
     const referenced = referencedImages().sort();
 
-    expect(files.length).toBe(42);
+    expect(files.length).toBe(48);
     expect(
       files.filter((file) => !referenced.includes(file)),
       "arquivos sem uso",
@@ -186,6 +205,15 @@ test.describe("arquivos de imagem", () => {
     );
     expect(screens.length).toBe(22);
     for (const file of screens) {
+      expect(statSync(publicPath(file)).size, file).toBeLessThan(
+        maxBytes.screen,
+      );
+    }
+
+    // Capturas dos experimentos do AI Lab (SPEC-017): as mesmas 300 KB das telas de projeto.
+    const aiLabShots = imageFiles().filter((file) => file.includes("/ai-lab/"));
+    expect(aiLabShots.length).toBe(6);
+    for (const file of aiLabShots) {
       expect(statSync(publicPath(file)).size, file).toBeLessThan(
         maxBytes.screen,
       );

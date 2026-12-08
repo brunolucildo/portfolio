@@ -7,6 +7,8 @@ import type { ProjectKey } from "./projects";
  * conteúdo. Modelo e tecnologias são nomes próprios e não mudam com o idioma.
  */
 export type AiLabExperimentKey =
+  | "doodleMind"
+  | "invencibleAi"
   | "ragGrounding"
   | "outputValidation"
   | "scoreConsistency"
@@ -26,6 +28,17 @@ export type AiLabExperimentKey =
 export type ExperimentType = "study" | "proofOfConcept" | "completed";
 
 export type ExperimentState = "inDevelopment" | "concluded" | "planning";
+
+/**
+ * Captura do aplicativo no destaque da lista (SPEC-017, LAB-RF-02). A chave do texto
+ * alternativo está em `aiLab.images`; o arquivo é o mesmo nos dois idiomas.
+ */
+export type ExperimentImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: "doodleMindApp" | "invencibleBoard";
+};
 
 export type AiLabExperiment = {
   key: AiLabExperimentKey;
@@ -49,13 +62,50 @@ export type AiLabExperiment = {
   repositoryUrl?: string;
   /** Experimento em destaque na lista (SPEC-012, NEU-RF-13). */
   featured?: boolean;
+  /** Captura do app, mostrada no topo do destaque (SPEC-017). */
+  image?: ExperimentImage;
 };
 
 export const aiLabExperiments: readonly AiLabExperiment[] = [
+  // Os dois destaques (SPEC-017): aplicativos completos, com repositório público próprio
+  // e demonstração interativa na página de detalhe.
+  {
+    key: "doodleMind",
+    slug: "doodle-mind",
+    featured: true,
+    type: "proofOfConcept",
+    state: "concluded",
+    model: "ShapeNet",
+    technologies: ["TypeScript"],
+    origin: null,
+    repositoryUrl: "https://github.com/brunolucildo/doodle-mind",
+    image: {
+      src: "/images/ai-lab/doodle-mind-app.jpg",
+      width: 1440,
+      height: 900,
+      alt: "doodleMindApp",
+    },
+  },
+  {
+    key: "invencibleAi",
+    slug: "invencible-ai",
+    featured: true,
+    type: "proofOfConcept",
+    state: "concluded",
+    model: "ChessNet",
+    technologies: ["TypeScript"],
+    origin: null,
+    repositoryUrl: "https://github.com/brunolucildo/invencible-ai",
+    image: {
+      src: "/images/ai-lab/invencible-board.jpg",
+      width: 1440,
+      height: 900,
+      alt: "invencibleBoard",
+    },
+  },
   {
     key: "ragGrounding",
     slug: "rag-grounding",
-    featured: true,
     type: "proofOfConcept",
     state: "inDevelopment",
     model: "gpt-4o-mini, OpenAI embeddings",
