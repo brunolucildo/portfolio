@@ -199,3 +199,11 @@ Tomadas pelo Bruno ao fechar as SPECs 001 a 011.
 | Requisitos Should sem entrega | Serão entregues: TECH-RF-10 (nomes de projeto em Technologies levam à página do projeto) e AIL-RF-16 (anterior e seguinte entre experimentos do AI Lab). | Entregues em 2026-11-08 (SPEC-005 v0.4.0 e SPEC-006 v0.4.0 parcial: AIL-RF-16), com testes. |
 | Material da pós no AI Lab | Entram três itens: o fine-tuning, com enquadramento honesto (os números vêm dos dados de treino e a falha de avaliação foi o aprendizado); o método do framework de testes (M2D4), sem resultados numéricos, porque as 30 execuções foram ilustrativas; e a escolha de abordagem e de modelo do Módulo 1, como estudo. | Entregue em 2026-11-08: SPEC-006 v0.5.0, com os três experimentos novos e os textos aprovados pelo Bruno. |
 | Limpeza local | Apagadas as branches locais já mergeadas e descartada a troca de quebra de linha (CRLF) dos arquivos sem diferença de conteúdo. | Feito em 2026-11-08. |
+
+---
+
+# SPEC-018 — Octopus e Fecha11 em Projects; destaques da Home e tecnologias de IA
+
+**Status:** Done (2026-12-18); implementada e confirmada pelo Bruno. Especificação em [`018-octopus-fecha11.md`](./018-octopus-fecha11.md).
+
+A SPEC adiciona o Octopus e o Fecha11 a Projects, com detalhe e telas reais; a Home passa a destacar Octopus, Rondo, Fecha11 e Reelix (FintaLab e Football Stat Analytics saem dos destaques); a página Technologies ganha as tecnologias dos projetos, sobretudo de engenharia de IA; o sitemap passa a 48 páginas.

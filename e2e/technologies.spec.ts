@@ -14,7 +14,14 @@ import {
   jobSeekingPhrases,
 } from "./support/content-rules";
 
-type Context = "experience" | "football" | "reelix" | "rondo" | "fintalab";
+type Context =
+  | "experience"
+  | "octopus"
+  | "fecha11"
+  | "football"
+  | "reelix"
+  | "rondo"
+  | "fintalab";
 
 /** Ícone esperado: arquivo de marca, monograma ou nenhum. */
 type IconExpectation = { brand: string } | { monogram: string } | "none";
@@ -35,7 +42,11 @@ const categories: CategoryExpectation[] = [
   {
     key: "languages",
     items: [
-      { name: "C#", icon: { brand: "csharp" }, context: ["experience"] },
+      {
+        name: "C#",
+        icon: { brand: "csharp" },
+        context: ["experience", "fecha11"],
+      },
       {
         name: "JavaScript",
         icon: { brand: "javascript" },
@@ -44,7 +55,14 @@ const categories: CategoryExpectation[] = [
       {
         name: "TypeScript",
         icon: { brand: "typescript" },
-        context: ["football", "reelix", "rondo", "fintalab"],
+        context: [
+          "octopus",
+          "rondo",
+          "fecha11",
+          "reelix",
+          "football",
+          "fintalab",
+        ],
       },
       {
         name: "InterSystems Caché",
@@ -59,24 +77,32 @@ const categories: CategoryExpectation[] = [
       {
         name: ".NET",
         icon: { brand: "dotnetcore" },
-        context: ["experience", "reelix"],
+        context: ["experience", "fecha11", "reelix"],
       },
       {
         name: "ASP.NET Core",
         icon: { monogram: "AS" },
-        context: ["experience", "reelix"],
+        context: ["experience", "fecha11", "reelix"],
       },
       {
         name: "Node.js",
         icon: { brand: "nodejs" },
-        context: ["experience", "football", "rondo"],
+        context: ["experience", "rondo", "football"],
+      },
+      {
+        name: "NestJS",
+        icon: { brand: "nestjs" },
+        context: ["octopus", "rondo"],
       },
       {
         name: "Entity Framework Core",
         icon: { brand: "entityframeworkcore" },
-        context: ["experience", "reelix"],
+        context: ["experience", "fecha11", "reelix"],
       },
       { name: "Dapper", icon: { monogram: "Da" }, context: ["experience"] },
+      { name: "Drizzle ORM", icon: { monogram: "Dz" }, context: ["octopus"] },
+      { name: "Hangfire", icon: { monogram: "Hf" }, context: ["fecha11"] },
+      { name: "JWT", icon: { monogram: "JW" }, context: ["fecha11"] },
     ],
   },
   {
@@ -85,23 +111,22 @@ const categories: CategoryExpectation[] = [
       {
         name: "PostgreSQL",
         icon: { brand: "postgresql" },
-        context: ["experience", "reelix", "rondo"],
+        context: ["experience", "octopus", "rondo", "fecha11", "reelix"],
       },
       {
         name: "SQL Server",
         icon: { brand: "microsoftsqlserver" },
         context: ["experience"],
       },
-      {
-        name: "MongoDB",
-        icon: { brand: "mongodb" },
-        context: ["experience"],
-      },
+      { name: "MongoDB", icon: { brand: "mongodb" }, context: ["experience"] },
       {
         name: "SQLite",
         icon: { brand: "sqlite" },
         context: ["football", "fintalab"],
       },
+      { name: "PostGIS", icon: { monogram: "PS" }, context: ["fecha11"] },
+      { name: "Pinecone", icon: { monogram: "Pc" }, context: ["octopus"] },
+      { name: "Weaviate", icon: { monogram: "Wv" }, context: ["rondo"] },
     ],
   },
   {
@@ -112,7 +137,11 @@ const categories: CategoryExpectation[] = [
         icon: { brand: "rabbitmq" },
         context: ["experience"],
       },
-      { name: "Redis", icon: { brand: "redis" }, context: ["experience"] },
+      {
+        name: "Redis",
+        icon: { brand: "redis" },
+        context: ["experience", "octopus"],
+      },
       { name: "Azure Service Bus", icon: { monogram: "SB" }, context: [] },
     ],
   },
@@ -128,6 +157,11 @@ const categories: CategoryExpectation[] = [
         icon: "none",
         context: ["experience"],
       },
+      {
+        name: "Modular monolith",
+        icon: "none",
+        context: ["fecha11", "reelix"],
+      },
       { name: "Automated testing", icon: "none", context: ["football"] },
     ],
   },
@@ -137,13 +171,34 @@ const categories: CategoryExpectation[] = [
       {
         name: "OpenAI API",
         icon: { monogram: "OA" },
-        context: ["football", "rondo", "fintalab"],
+        context: ["octopus", "rondo", "football", "fintalab"],
       },
+      { name: "Gemini API", icon: { monogram: "Ge" }, context: ["rondo"] },
       {
         name: "RAG",
         icon: { monogram: "RG" },
-        context: ["football", "rondo"],
+        context: ["octopus", "rondo", "football"],
       },
+      {
+        name: "AI agents",
+        icon: { monogram: "AA" },
+        context: ["octopus", "rondo"],
+      },
+      { name: "Mastra", icon: { monogram: "Ma" }, context: ["octopus"] },
+      { name: "Vercel AI SDK", icon: { monogram: "AI" }, context: ["octopus"] },
+      { name: "LangGraph.js", icon: { monogram: "LG" }, context: ["rondo"] },
+      {
+        name: "Model Context Protocol",
+        icon: { monogram: "MC" },
+        context: ["octopus"],
+      },
+      { name: "Guardrails", icon: { monogram: "Gr" }, context: ["octopus"] },
+      {
+        name: "Human approval (HITL)",
+        icon: { monogram: "HL" },
+        context: ["octopus"],
+      },
+      { name: "LLM evals", icon: { monogram: "Ev" }, context: ["octopus"] },
     ],
   },
   {
@@ -155,6 +210,23 @@ const categories: CategoryExpectation[] = [
         context: ["reelix"],
       },
       { name: "Expo", icon: { brand: "expo" }, context: ["reelix"] },
+      {
+        name: "React",
+        icon: { brand: "react" },
+        context: ["octopus", "rondo", "fecha11"],
+      },
+      { name: "Next.js", icon: { brand: "nextjs" }, context: ["fecha11"] },
+      {
+        name: "Tailwind CSS",
+        icon: { brand: "tailwindcss" },
+        context: ["rondo", "fecha11"],
+      },
+      {
+        name: "MapLibre GL JS",
+        icon: { monogram: "ML" },
+        context: ["fecha11"],
+      },
+      { name: "Three.js", icon: { brand: "threejs" }, context: ["octopus"] },
     ],
   },
   {
@@ -175,6 +247,24 @@ const categories: CategoryExpectation[] = [
         icon: { brand: "themoviedatabase" },
         context: ["reelix"],
       },
+      { name: "Docker", icon: { brand: "docker" }, context: ["fecha11"] },
+      {
+        name: "GitHub Actions",
+        icon: { brand: "githubactions" },
+        context: ["octopus", "rondo", "fecha11", "reelix"],
+      },
+      {
+        name: "Playwright",
+        icon: { brand: "playwright" },
+        context: ["rondo", "fecha11"],
+      },
+      {
+        name: "OpenTelemetry",
+        icon: { brand: "opentelemetry" },
+        context: ["rondo"],
+      },
+      { name: "Grafana", icon: { brand: "grafana" }, context: ["rondo"] },
+      { name: "k6", icon: { monogram: "k6" }, context: ["rondo"] },
     ],
   },
 ];
@@ -226,6 +316,8 @@ const pages: TechnologiesPage[] = [
     ],
     contextLabels: {
       experience: "Experience",
+      octopus: "Octopus",
+      fecha11: "Fecha11",
       football: "Football Stat Analytics",
       reelix: "Reelix",
       rondo: "Rondo",
@@ -233,6 +325,8 @@ const pages: TechnologiesPage[] = [
     },
     contextPaths: {
       experience: "/en/experience",
+      octopus: "/en/projects/octopus",
+      fecha11: "/en/projects/fecha11",
       football: "/en/projects/football-stat-analytics",
       reelix: "/en/projects/reelix",
       rondo: "/en/projects/rondo",
@@ -275,6 +369,8 @@ const pages: TechnologiesPage[] = [
     ],
     contextLabels: {
       experience: "Experiência",
+      octopus: "Octopus",
+      fecha11: "Fecha11",
       football: "Football Stat Analytics",
       reelix: "Reelix",
       rondo: "Rondo",
@@ -282,6 +378,8 @@ const pages: TechnologiesPage[] = [
     },
     contextPaths: {
       experience: "/pt-BR/experiencia",
+      octopus: "/pt-BR/projetos/octopus",
+      fecha11: "/pt-BR/projetos/fecha11",
       football: "/pt-BR/projetos/football-stat-analytics",
       reelix: "/pt-BR/projetos/reelix",
       rondo: "/pt-BR/projetos/rondo",
@@ -698,7 +796,7 @@ test.describe("Technologies (arquivos de ícone e licenças)", () => {
   );
 
   test("todo ícone de marca existe, é leve e não tem script", () => {
-    expect(brandFiles).toHaveLength(17);
+    expect(brandFiles).toHaveLength(27);
 
     for (const file of brandFiles) {
       const full = path.join(iconDirectory, file);

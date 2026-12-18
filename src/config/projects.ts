@@ -4,7 +4,13 @@
  * detalhes. Nome, categoria, estado e descrição ficam em `projects.items.<key>`
  * nos arquivos de conteúdo.
  */
-export type ProjectKey = "football" | "reelix" | "rondo" | "fintalab";
+export type ProjectKey =
+  | "octopus"
+  | "fecha11"
+  | "football"
+  | "reelix"
+  | "rondo"
+  | "fintalab";
 
 /** Arquivo de imagem, único ou por idioma (o protótipo do FintaLab é bilíngue). */
 export type ProjectImageSource =
@@ -30,6 +36,19 @@ export type ProjectImage = {
     | "rondoGap"
     | "rondoConnections"
     | "rondoHistoryDark"
+    | "octopusRunSteps"
+    | "octopusApproval"
+    | "octopusChain"
+    | "octopusKnowledge"
+    | "octopusLive3d"
+    | "octopusAgents"
+    | "fecha11Explore"
+    | "fecha11Map"
+    | "fecha11MatchApprox"
+    | "fecha11MatchConfirmed"
+    | "fecha11Requests"
+    | "fecha11Chat"
+    | "fecha11Stats"
     | "fintalabLanding"
     | "fintalabEvaluation"
     | "fintalabRoster";
@@ -52,6 +71,8 @@ export type ProjectConfig = {
   key: ProjectKey;
   /** Slug da página de detalhe; `null` quando o projeto só aparece na lista. */
   slug: string | null;
+  /** Aparece nos destaques da Home; a lista de Projects mostra todos. */
+  featured: boolean;
   /** Repositório público no GitHub. */
   repositoryUrl: string;
   /** Tecnologias do que existe hoje nos repositórios (PROJ-RF-07). */
@@ -61,7 +82,7 @@ export type ProjectConfig = {
   /** Imagens da página de detalhe. */
   detailImages: readonly ProjectImage[];
   /** Chave da legenda das imagens em `projects.captions`. */
-  caption: "reelix" | "rondo" | "fintalab" | null;
+  caption: "octopus" | "fecha11" | "reelix" | "rondo" | "fintalab" | null;
   /** GIF de demonstração do app na página de detalhe (SPEC-015); `null` nos demais. */
   demo: ProjectDemoConfig | null;
 };
@@ -182,6 +203,101 @@ const rondoHistoryDark: ProjectImage = {
   height: 800,
 };
 
+/**
+ * Telas capturadas em 2026-12-18 do app em desenvolvimento local, com agentes e
+ * dados fictícios criados só para as capturas (SPEC-018).
+ */
+const octopusRunSteps: ProjectImage = {
+  alt: "octopusRunSteps",
+  src: "/images/projects/octopus-run-steps.png",
+  width: 1440,
+  height: 900,
+};
+
+const octopusApproval: ProjectImage = {
+  alt: "octopusApproval",
+  src: "/images/projects/octopus-approval.png",
+  width: 1440,
+  height: 900,
+};
+
+const octopusChain: ProjectImage = {
+  alt: "octopusChain",
+  src: "/images/projects/octopus-chain.png",
+  width: 1440,
+  height: 900,
+};
+
+const octopusKnowledge: ProjectImage = {
+  alt: "octopusKnowledge",
+  src: "/images/projects/octopus-knowledge-search.png",
+  width: 1440,
+  height: 900,
+};
+
+const octopusLive3d: ProjectImage = {
+  alt: "octopusLive3d",
+  src: "/images/projects/octopus-live-3d.png",
+  width: 1440,
+  height: 900,
+};
+
+const octopusAgents: ProjectImage = {
+  alt: "octopusAgents",
+  src: "/images/projects/octopus-agents.png",
+  width: 1440,
+  height: 560,
+};
+
+const fecha11Explore: ProjectImage = {
+  alt: "fecha11Explore",
+  src: "/images/projects/fecha11-explore.jpg",
+  width: 780,
+  height: 1688,
+};
+
+const fecha11Map: ProjectImage = {
+  alt: "fecha11Map",
+  src: "/images/projects/fecha11-map.jpg",
+  width: 780,
+  height: 1688,
+};
+
+const fecha11MatchApprox: ProjectImage = {
+  alt: "fecha11MatchApprox",
+  src: "/images/projects/fecha11-match-approximate.jpg",
+  width: 780,
+  height: 1688,
+};
+
+const fecha11MatchConfirmed: ProjectImage = {
+  alt: "fecha11MatchConfirmed",
+  src: "/images/projects/fecha11-match-confirmed.jpg",
+  width: 780,
+  height: 1688,
+};
+
+const fecha11Requests: ProjectImage = {
+  alt: "fecha11Requests",
+  src: "/images/projects/fecha11-requests.jpg",
+  width: 780,
+  height: 1688,
+};
+
+const fecha11Chat: ProjectImage = {
+  alt: "fecha11Chat",
+  src: "/images/projects/fecha11-chat.jpg",
+  width: 780,
+  height: 1688,
+};
+
+const fecha11Stats: ProjectImage = {
+  alt: "fecha11Stats",
+  src: "/images/projects/fecha11-stats.jpg",
+  width: 780,
+  height: 1688,
+};
+
 const fintalabImages: readonly ProjectImage[] = [
   {
     alt: "fintalabLanding",
@@ -212,22 +328,124 @@ const fintalabImages: readonly ProjectImage[] = [
   },
 ];
 
-/** Ordem da Home e da lista (PROJ-RF-01 e PROJ-RF-14). */
+/**
+ * Ordem da lista (PROJ-RF-01) e, entre os `featured`, da Home (PROJ-RF-14):
+ * primeiro os projetos em destaque, depois os acadêmicos e o conceito.
+ */
 export const projects: readonly ProjectConfig[] = [
   {
-    key: "football",
-    slug: "football-stat-analytics",
-    repositoryUrl:
-      "https://github.com/brunolucildo/football-stat-analytics-cli",
-    technologies: ["TypeScript", "Node.js", "OpenAI API", "SQLite", "RAG"],
-    listImages: [],
-    detailImages: [],
-    caption: null,
+    key: "octopus",
+    slug: "octopus",
+    featured: true,
+    repositoryUrl: "https://github.com/brunolucildo/octopus",
+    technologies: [
+      "TypeScript",
+      "NestJS",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Redis",
+      "Pinecone",
+      "OpenAI API",
+      "RAG",
+      "AI agents",
+      "Mastra",
+      "Vercel AI SDK",
+      "Model Context Protocol",
+      "Guardrails",
+      "Human approval (HITL)",
+      "LLM evals",
+      "React",
+      "Three.js",
+      "GitHub Actions",
+    ],
+    listImages: [octopusRunSteps, octopusApproval, octopusLive3d],
+    detailImages: [
+      octopusRunSteps,
+      octopusApproval,
+      octopusChain,
+      octopusKnowledge,
+      octopusLive3d,
+      octopusAgents,
+    ],
+    caption: "octopus",
+    demo: null,
+  },
+  {
+    key: "rondo",
+    slug: "rondo",
+    featured: true,
+    repositoryUrl: "https://github.com/brunolucildo/rondo",
+    technologies: [
+      "TypeScript",
+      "Node.js",
+      "NestJS",
+      "React",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Weaviate",
+      "LangGraph.js",
+      "OpenAI API",
+      "Gemini API",
+      "RAG",
+      "AI agents",
+      "OpenTelemetry",
+      "Grafana",
+      "k6",
+      "Playwright",
+      "GitHub Actions",
+    ],
+    listImages: [rondoExpert, rondoAnswer, rondoConnections],
+    detailImages: [
+      rondoExpert,
+      rondoExpertHealth,
+      rondoAnswer,
+      rondoGap,
+      rondoConnections,
+      rondoHistoryDark,
+    ],
+    caption: "rondo",
+    demo: null,
+  },
+  {
+    key: "fecha11",
+    slug: "fecha11",
+    featured: true,
+    repositoryUrl: "https://github.com/brunolucildo/fecha11",
+    technologies: [
+      "C#",
+      "ASP.NET Core (.NET 10)",
+      "Entity Framework Core",
+      "PostgreSQL",
+      "PostGIS",
+      "Hangfire",
+      "JWT",
+      "Modular monolith",
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "MapLibre GL JS",
+      "Docker",
+      "Playwright",
+      "GitHub Actions",
+    ],
+    listImages: [fecha11Explore, fecha11Map, fecha11MatchApprox],
+    detailImages: [
+      fecha11Explore,
+      fecha11Map,
+      fecha11MatchApprox,
+      fecha11MatchConfirmed,
+      fecha11Requests,
+      fecha11Chat,
+      fecha11Stats,
+    ],
+    caption: "fecha11",
     demo: null,
   },
   {
     key: "reelix",
     slug: "reelix",
+    featured: true,
     repositoryUrl: "https://github.com/brunolucildo/reelix",
     technologies: [
       "React Native",
@@ -236,8 +454,10 @@ export const projects: readonly ProjectConfig[] = [
       "ASP.NET Core (.NET 10)",
       "PostgreSQL",
       "Entity Framework Core",
+      "Modular monolith",
       "Supabase Auth",
       "TMDB",
+      "GitHub Actions",
     ],
     listImages: [reelixHome, reelixSearch, reelixWatchlist],
     detailImages: [
@@ -262,27 +482,21 @@ export const projects: readonly ProjectConfig[] = [
     },
   },
   {
-    key: "rondo",
-    slug: "rondo",
-    repositoryUrl: "https://github.com/brunolucildo/rondo",
-    // Só nomes que já constam em Technologies (consistência da SPEC-005); o
-    // restante da stack aparece no texto de Architecture (SPEC-014, seção 7.1).
-    technologies: ["TypeScript", "Node.js", "PostgreSQL", "OpenAI API", "RAG"],
-    listImages: [rondoExpert, rondoAnswer, rondoConnections],
-    detailImages: [
-      rondoExpert,
-      rondoExpertHealth,
-      rondoAnswer,
-      rondoGap,
-      rondoConnections,
-      rondoHistoryDark,
-    ],
-    caption: "rondo",
+    key: "football",
+    slug: "football-stat-analytics",
+    featured: false,
+    repositoryUrl:
+      "https://github.com/brunolucildo/football-stat-analytics-cli",
+    technologies: ["TypeScript", "Node.js", "OpenAI API", "SQLite", "RAG"],
+    listImages: [],
+    detailImages: [],
+    caption: null,
     demo: null,
   },
   {
     key: "fintalab",
     slug: null,
+    featured: false,
     repositoryUrl: "https://github.com/brunolucildo/fintalab",
     technologies: ["TypeScript", "OpenAI API", "SQLite"],
     listImages: fintalabImages,
@@ -293,7 +507,7 @@ export const projects: readonly ProjectConfig[] = [
 ];
 
 export type DetailProject = Omit<ProjectConfig, "key" | "slug"> & {
-  key: "football" | "reelix" | "rondo";
+  key: "octopus" | "fecha11" | "football" | "reelix" | "rondo";
   slug: string;
 };
 

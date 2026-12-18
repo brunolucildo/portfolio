@@ -142,7 +142,7 @@
   "projects": {
     "metadata": {
       "title": "Projetos | Bruno Lucildo",
-      "description": "Projetos de Bruno Lucildo e o estado de cada um: análise de futebol com IA, app de filmes e plataforma de IA para clubes (pessoais) e um conceito de produto."
+      "description": "Projetos de Bruno Lucildo e o estado de cada um: agentes de IA, partidas de futebol amador, filmes e IA para clubes, mais um trabalho acadêmico e um conceito."
     },
     "title": "Projetos",
     "intro": "Projetos acadêmicos, pessoais e conceituais, cada um com seu estado atual e um link para o repositório público.",
@@ -163,7 +163,7 @@
       "reelix": {
         "name": "Reelix",
         "category": "Projeto pessoal",
-        "status": "Em desenvolvimento",
+        "status": "Concluído",
         "description": "Aplicativo para descobrir e acompanhar filmes e séries, registrar o que você assistiu e compartilhar atividades autorizadas com amigos."
       },
       "rondo": {
@@ -177,12 +177,26 @@
         "category": "Conceito de produto",
         "status": "Conceitual",
         "description": "Uma plataforma planejada que transforma observações de partidas em retorno de desempenho fundamentado em evidências para jogadores, agências e clubes. Está em fase de planejamento: o repositório reúne o planejamento do produto, um wireframe estático e um chatbot experimental, e FintaLab é um nome de trabalho."
+      },
+      "octopus": {
+        "name": "Octopus",
+        "category": "Projeto acadêmico",
+        "status": "Concluído",
+        "description": "Uma plataforma privada para criar, executar e acompanhar agentes de IA personalizados: cada um tem instruções, ferramentas e memória próprias, roda em um loop com limites e guardrails, pode disparar outros agentes e pode pausar para aprovação humana."
+      },
+      "fecha11": {
+        "name": "Fecha11",
+        "category": "Projeto pessoal",
+        "status": "Em desenvolvimento",
+        "description": "Uma plataforma para descobrir, organizar e participar de partidas de futebol amador, do recreativo ao campeonato, com reservas, lista de espera, mapa interativo, notificações, chat e estatísticas de jogador."
       }
     },
     "captions": {
       "reelix": "Telas da versão de desenvolvimento, capturadas com dados simulados e pôsteres gerados. A interface do app está em português. Este produto usa o TMDB e as APIs do TMDB, mas não é endossado, certificado nem aprovado de outra forma pelo TMDB.",
       "rondo": "Telas da versão de desenvolvimento local, com respostas do modelo roteirizadas e sem dados reais. A interface do app está em inglês, e as perguntas sugeridas dos especialistas estão em português.",
-      "fintalab": "Telas do protótipo conceitual estático. Todas as pessoas, clubes e números são fictícios."
+      "fintalab": "Telas do protótipo conceitual estático. Todas as pessoas, clubes e números são fictícios.",
+      "octopus": "Telas da versão de desenvolvimento local, com agentes fictícios criados para estas capturas. As execuções exibidas são chamadas reais ao modelo. A interface do app está em português.",
+      "fecha11": "Telas da versão de desenvolvimento local, com pessoas e partidas fictícias. A interface do app está em português."
     },
     "images": {
       "reelixHome": "Tela inicial do Reelix no celular: a aba Séries com a fileira \"Continuar assistindo\", com três séries e o progresso de episódios vistos, a fileira \"Comece por aqui\" e o início da lista de próximos episódios.",
@@ -203,7 +217,20 @@
       "rondoHistoryDark": "Chat do Rondo no tema escuro depois de recarregar a página: a conversa anterior com o Head Coach continua lá, com a caixa Sources e a resposta sem fonte.",
       "fintalabLanding": "Protótipo conceitual do FintaLab, tela inicial: o título \"Cada partida pode levar você mais longe.\" ao lado de uma ilustração de campo de futebol, com o aviso de que pessoas, clubes e números são fictícios.",
       "fintalabEvaluation": "Protótipo conceitual do FintaLab, tela de avaliação: uma carta de jogador em pixel art com notas fictícias e um aviso de que os valores são inventados e não foram gerados pelo motor.",
-      "fintalabRoster": "Protótipo conceitual do FintaLab, tela de elenco: uma tabela com quatro jogadores fictícios, com posição, nacionalidade, vínculo e última avaliação."
+      "fintalabRoster": "Protótipo conceitual do FintaLab, tela de elenco: uma tabela com quatro jogadores fictícios, com posição, nacionalidade, vínculo e última avaliação.",
+      "octopusRunSteps": "Tela de agentes do Octopus com os passos de uma execução abertos em um painel lateral: o objetivo \"E em Recife?\", o status Concluído, duas iterações e 460 tokens, depois a iteração 1 chamando a ferramenta get_temperature com sua entrada e seu resultado, e a resposta final na iteração 2.",
+      "octopusApproval": "Execução do Octopus aguardando aprovação: uma caixa de revisão pendente diz que o agente quer executar uma ferramenta, mostra get_temperature com a entrada proposta para Curitiba, um campo opcional de motivo da rejeição e os botões Aprovar e executar e Rejeitar.",
+      "octopusChain": "Agente Redator do Octopus com suas execuções marcadas como Disparado por agente: cada uma tem como entrada a resposta de outro agente sobre a temperatura em uma cidade e, como saída, uma frase curta escrita a partir dela.",
+      "octopusKnowledge": "Tela da base de conhecimento do Octopus: uma fonte ingerida, um guia de atendimento fictício com 2 trechos, e a caixa Testar a busca com uma pergunta sobre prazo de entrega e troca, que devolve dois trechos com relevância 0,702 e 0,551.",
+      "octopusLive3d": "Visualização 3D ao vivo do Octopus: uma cúpula com o agente Redator, marcado como Concluído, ligada por braços a três nós, Clima e Pesquisador marcados como Executando e Previsão sob aprovação marcado como Aguardando aprovação, com a legenda dos estados na parte de baixo.",
+      "octopusAgents": "Lista de agentes do Octopus com quatro agentes fictícios, Redator, Clima, Pesquisador e Previsão sob aprovação, cada um com modelo, trigger, status e os interruptores Ativo e Aprovação.",
+      "fecha11Explore": "Tela Explorar do Fecha11 no celular: o logotipo, o sino de notificações, o campo de busca Perto de você, uma faixa de dias de 18 a 23, chips de filtro, a alternância Lista e Mapa e o card da partida Society dos Amigos, com categoria, nível, vagas que faltam, horário, preço, barra de preenchimento e botão Entrar.",
+      "fecha11Map": "Tela Explorar do Fecha11 no celular, na visão de mapa: um mapa escuro de São Paulo com pins numerados que agrupam partidas e, abaixo, um card com uma partida do ponto selecionado e o link Ver detalhes.",
+      "fecha11MatchApprox": "Tela de partida do Fecha11 no celular, antes de a vaga ser confirmada: a partida Society Noturno, o organizador, a data, o horário e o preço, uma escalação de doze vagas com seis preenchidas e um aviso de que só a localização aproximada, um bairro, aparece até a vaga ser confirmada, com o botão Quero jogar.",
+      "fecha11MatchConfirmed": "Tela de partida do Fecha11 no celular depois de a vaga do jogador ser confirmada: um banner que informa isso, a escalação, o endereço completo com o link Ver rota, um aviso de pagamento pendente e os botões Cancelar vaga e Chamar a galera.",
+      "fecha11Requests": "Visão do organizador de uma partida do Fecha11 no celular: o painel Pedidos e jogadores com as abas Pedidos pendentes e Confirmados e dois pedidos, cada um com os botões Aprovar, Rejeitar e Mensagem, acima da descrição da partida e das instruções adicionais.",
+      "fecha11Chat": "Chat de uma partida do Fecha11 no celular: uma conversa entre participantes sobre a partida, com o campo de mensagem na parte de baixo.",
+      "fecha11Stats": "Perfil do Fecha11 no celular: a seção Minhas estatísticas com jogos disputados, partidas organizadas e sequência, os totais por categoria e nível, e a seção de emblemas, com dois de oito conquistados."
     },
     "detail": {
       "sections": {
@@ -271,17 +298,17 @@
             "text": "Existe no servidor um classificador automático de spoilers, desativado por padrão enquanto custo e política de dados são definidos; a sinalização manual de spoilers funciona sem ele."
           }
         ],
-        "state": "Em desenvolvimento. O código cobre contas, onboarding, descoberta, acompanhamento, listas, avaliações e comentários, amigos, notificações e conquistas, mas o próprio repositório afirma que isso descreve a implementação e não confirma uma implantação em produção. As notificações push remotas estão desativadas, o widget Android não foi implementado e o app mobile tem testes automatizados, com fluxos end-to-end sobre a versão web, mas sem testes end-to-end em aparelho."
+        "state": "Concluído: o desenvolvimento do projeto terminou. O código cobre contas, onboarding, descoberta, acompanhamento, listas, avaliações e comentários, amigos, notificações e conquistas, mas o próprio repositório afirma que isso descreve a implementação e não confirma uma implantação em produção. As notificações push remotas estão desativadas, o widget Android não foi implementado e o app mobile tem testes automatizados, com fluxos end-to-end sobre a versão web, mas sem testes end-to-end em aparelho."
       },
       "rondo": {
         "metadata": {
           "title": "Rondo | Bruno Lucildo",
           "description": "Plataforma pessoal de especialistas de IA para clubes de futebol que respondem a partir das suas fontes, com citações: arquitetura, decisões e estado atual."
         },
-        "overview": "O Rondo é uma plataforma para conversar com especialistas: agentes de IA especializados nas funções de um clube de futebol, como técnico, analista de desempenho ou médico esportivo. Cada pessoa conecta as próprias fontes (arquivos PDF, de texto e Markdown, imagens, links, áudio e vídeo), e os especialistas respondem a partir delas, citando as fontes que usaram. O projeto se chamava Analytics Personas antes de receber o nome Rondo. O repositório é um monorepo com um app web em React, uma API em Nest.js e uma pilha local de observabilidade. É um projeto pessoal.",
+        "overview": "O Rondo é uma plataforma para conversar com especialistas: agentes de IA especializados nas funções de um clube de futebol, como técnico, analista de desempenho ou médico esportivo. Cada pessoa conecta as próprias fontes (arquivos PDF, de texto e Markdown, imagens, links, áudio e vídeo), e os especialistas respondem a partir delas, citando as fontes que usaram. O projeto se chamava Analytics Personas antes de receber o nome Rondo. O repositório é um monorepo com um app web em React, uma API em NestJS e uma pilha local de observabilidade. É um projeto pessoal.",
         "challenge": "Os clubes de futebol guardam conhecimento em ferramentas dispersas: documentos, wikis, chamados e planilhas. Cada função precisa transformar esse material em decisões rápidas, e uma resposta que não pode ser rastreada até as fontes, ou que inventa dados, é pior do que nenhuma. O desafio foi construir especialistas cujas respostas possam ser auditadas, sobre uma base em que contas e acesso aos dados sejam confiáveis desde o início, e fazer isso pensando em material sensível, como a saúde de atletas.",
         "solution": "São sete especialistas, cada um uma persona com tom, escopo e limites próprios: o técnico não decide contratos, e os especialistas de saúde e de direito declaram que o conteúdo não substitui um profissional habilitado. Uma pergunta passa por um grafo em LangGraph.js que recupera trechos das fontes da própria pessoa e depois responde em streaming. As fontes usadas voltam como citações montadas pelo servidor, e não escritas pelo modelo, e, quando nenhuma fonte cobre a pergunta, o especialista diz isso em vez de inventar dados. Cada conversa é guardada por especialista, a pessoa pode listar e excluir o que conectou, e a interface segue uma identidade visual retrô em 8 bits.",
-        "architecture": "Um monorepo com um app web em React e Vite (TanStack Router e Query), uma API em Nest.js com TypeScript, um site de documentação em Next.js e um pacote de design system compartilhado, construído sobre Tailwind CSS e shadcn/ui. A API é organizada em fatias verticais com camadas de domínio, aplicação, infraestrutura e interface, um request handler por endpoint e um caso de uso por fluxo, e testes de fronteira falham quando uma camada importa o que não deve. Contas, sessões, conversas e registros de conexões ficam em PostgreSQL, acessado com o driver pg e migrations SQL versionadas. O texto de cada fonte conectada é dividido em trechos, transformado em embeddings e guardado no Weaviate, com um tenant por pessoa. Chat, embeddings e leitura de imagens usam modelos da OpenAI, e o Gemini lê áudio e vídeo. A API envia traces, métricas e logs por OpenTelemetry a uma pilha Grafana local (Loki, Tempo e Mimir), incluindo sinais dos agentes, com dashboards e alertas provisionados, e os testes de carga com k6 rodam contra uma instância isolada. Um workflow de CI roda lint, verificação de tipos, build e testes unitários; os testes de integração e end-to-end rodam localmente contra Postgres e Weaviate reais, com modelos roteirizados no lugar dos reais.",
+        "architecture": "Um monorepo com um app web em React e Vite (TanStack Router e Query), uma API em NestJS com TypeScript, um site de documentação em Next.js e um pacote de design system compartilhado, construído sobre Tailwind CSS e shadcn/ui. A API é organizada em fatias verticais com camadas de domínio, aplicação, infraestrutura e interface, um request handler por endpoint e um caso de uso por fluxo, e testes de fronteira falham quando uma camada importa o que não deve. Contas, sessões, conversas e registros de conexões ficam em PostgreSQL, acessado com o driver pg e migrations SQL versionadas. O texto de cada fonte conectada é dividido em trechos, transformado em embeddings e guardado no Weaviate, com um tenant por pessoa. Chat, embeddings e leitura de imagens usam modelos da OpenAI, e o Gemini lê áudio e vídeo. A API envia traces, métricas e logs por OpenTelemetry a uma pilha Grafana local (Loki, Tempo e Mimir), incluindo sinais dos agentes, com dashboards e alertas provisionados, e os testes de carga com k6 rodam contra uma instância isolada. Um workflow de CI roda lint, verificação de tipos, build e testes unitários; os testes de integração e end-to-end rodam localmente contra Postgres e Weaviate reais, com modelos roteirizados no lugar dos reais.",
         "decisions": [
           {
             "title": "Autenticação própria da API.",
@@ -309,6 +336,84 @@
           }
         ],
         "state": "Concluído: o desenvolvimento do projeto terminou. Ele roda de ponta a ponta em uma máquina local, com criação de conta e confirmação por e-mail, entrada e recuperação de senha, chat com sete especialistas e histórico persistente, conexões de cinco tipos de fonte, respostas com citações e observabilidade dos agentes. Não está implantado. A qualidade das respostas não foi avaliada com os modelos reais: os testes automatizados usam modelos roteirizados, e a integração com o Gemini nunca foi chamada com uma chave real. Os limites de requisição e as travas ficam na memória de uma única instância da API, então mais de uma instância exigiria armazenamento compartilhado. A interface está em inglês, e as telas exibidas aqui vêm da versão de desenvolvimento local, com respostas do modelo roteirizadas e sem dados reais."
+      },
+      "octopus": {
+        "metadata": {
+          "title": "Octopus | Bruno Lucildo",
+          "description": "Plataforma acadêmica para criar, executar e acompanhar agentes de IA com ferramentas, memória, guardrails e aprovação humana: arquitetura, decisões e estado."
+        },
+        "overview": "O Octopus é uma plataforma para criar, executar e acompanhar agentes de IA personalizados e privados. Cada agente tem instruções, modelo, ferramentas e memória próprios. Uma execução é um loop de perceber, raciocinar, agir, observar e iterar, com limites de iterações, tempo e tokens. Os agentes podem disparar outros agentes, esperar a aprovação de uma pessoa antes de agir e responder por um chat roteado por um agente-roteador. O repositório é um monorepo com Bun e Turborepo, uma API em NestJS e um app web em React. É um projeto acadêmico.",
+        "challenge": "Prompts, ferramentas e configurações de agentes tendem a se espalhar por arquivos locais, chats e repositórios, o que dificulta saber qual é a versão correta, reproduzir uma execução e evoluir um agente com segurança. E um agente que chama ferramentas pode causar dano de verdade: pode entrar em laço, gastar tokens, vazar um segredo ou obedecer a uma instrução escondida em uma página da web. O desafio foi gerenciar agentes como algo com ciclo de vida (definir, executar, observar, verificar) e colocar limites e controle humano em torno do que eles fazem.",
+        "solution": "Cada execução é registrada com entrada, saída e status, e com um passo por iteração que mostra a decisão, a ferramenta pedida, a observação e os tokens usados. Cada agente só enxerga as ferramentas que lhe foram liberadas. Notas de curto prazo, memória de longo prazo e uma base de conhecimento consultada por embeddings dão contexto aos agentes. Um agente pode disparar outro, passando a própria saída como entrada, até a profundidade cinco e sem ciclos, e um webhook assinado do GitHub pode disparar uma execução. Guardrails conferem entradas e saídas quanto a segredos, injeção de prompt e dados pessoais, um modo de aprovação pausa a execução até uma pessoa decidir, e limites de iterações, tempo, tokens e concorrência contêm o custo. Um agente-roteador chamado Jev escolhe qual agente ativo responde a um chat, uma visão 3D ao vivo mostra os agentes trabalhando, e um agente pessoal atua por texto ou voz em um schema de banco isolado só para ele.",
+        "architecture": "Um monorepo gerenciado com Turborepo e Bun. A API é NestJS em TypeScript, organizada por módulo em camadas: um domínio puro, uma camada de aplicação com ports, adaptadores de infraestrutura e uma interface HTTP. O PostgreSQL guarda agentes, execuções e passos por meio do Drizzle ORM, com migrations versionadas. O loop do agente é código do próprio projeto: o modelo é um port com adaptadores para o Mastra e para o Vercel AI SDK, cada um fazendo uma chamada ao modelo por iteração, enquanto o loop valida a entrada das ferramentas com Zod, executa as ferramentas e decide quando parar. Embeddings da OpenAI alimentam um índice no Pinecone, acessado por REST, para a recuperação de trechos. Um cache em duas camadas guarda decisões do modelo e buscas no Redis e no PostgreSQL. Um servidor Model Context Protocol, desligado por padrão, expõe a gestão de agentes a outros clientes. Os eventos de execução chegam ao navegador por WebSocket e movem uma cena em Three.js. O app web usa React, Vite, Tailwind CSS e TanStack Query. Um workflow do GitHub Actions roda lint, tipos, build e testes, e os evals que chamam o modelo real rodam em agenda ou manualmente.",
+        "decisions": [
+          {
+            "title": "O loop é do projeto, não de um framework.",
+            "text": "O Mastra e o AI SDK só fazem uma chamada ao modelo por iteração. Executar ferramentas, validar a entrada e decidir quando parar ficam no código, com transições de estado explícitas, de modo que o comportamento pode ser testado sem um modelo real."
+          },
+          {
+            "title": "Erros viram observações.",
+            "text": "Uma ferramenta não liberada, uma entrada inválida ou uma ferramenta que falha voltam ao modelo como observação, em vez de derrubar a execução, e assim o agente pode se corrigir."
+          },
+          {
+            "title": "Limites e guardrails por padrão.",
+            "text": "Cinco iterações, sessenta segundos de tempo ativo, orçamentos de tokens e tetos de concorrência por usuário limitam toda execução, e os guardrails conferem entradas e saídas. O modelo-juiz opcional falha fechado: se estiver indisponível, a execução é bloqueada."
+          },
+          {
+            "title": "Aprovação é revisão, não fronteira de segurança.",
+            "text": "No modo de aprovação nada executa até uma pessoa aprovar exatamente o que foi proposto. A documentação diz com clareza que uma ferramenta sensível aprovada mantém todos os seus poderes."
+          },
+          {
+            "title": "Conteúdo externo é dado.",
+            "text": "O que as ferramentas devolvem, memórias e páginas buscadas chegam ao modelo rotulados como dado e não como instrução, e a busca de páginas do agente pessoal bloqueia endereços de rede privada."
+          },
+          {
+            "title": "Isolamento garantido pelo banco.",
+            "text": "O agente pessoal executa seu SQL com um role de banco dedicado, restrito ao próprio schema; assim, as permissões do PostgreSQL, e não só um parser, são a barreira. Comandos destrutivos exigem aprovação e toda instrução é auditada."
+          },
+          {
+            "title": "Evals offline a cada mudança, evals ao vivo em agenda.",
+            "text": "As regras dos guardrails são medidas em um conjunto sintético de ataques e entradas inofensivas, sem chamar modelo, e os evals contra o modelo real rodam em agenda ou manualmente porque gastam tokens."
+          }
+        ],
+        "state": "Concluído: o desenvolvimento do projeto terminou. A plataforma roda de ponta a ponta em uma máquina local: agentes, execuções com passos registrados, ferramentas, memória, base de conhecimento, cadeias de agentes, aprovação, guardrails, limites, chat, a visão 3D ao vivo e o agente pessoal. Não está implantada. O próprio repositório lista seus limites: cadeias em andamento, aprovações pendentes e limites de requisição vivem na memória de uma instância da API e se perdem ao reiniciar; o container local do Pinecone não persiste o índice; as cadeias são lineares, de um agente para o seguinte; uma execução pode terminar como concluída mesmo quando uma ferramenta devolveu erro, porque é o modelo que decide parar; e, sem o modelo-juiz, os guardrails heurísticos podem deixar casos passar. As contas são compartilhadas e não há papéis. A interface está em português, e as telas exibidas aqui vêm da versão de desenvolvimento local, com agentes fictícios."
+      },
+      "fecha11": {
+        "metadata": {
+          "title": "Fecha11 | Bruno Lucildo",
+          "description": "Plataforma pessoal para descobrir e participar de partidas de futebol amador, com reservas, mapa e notificações: arquitetura, decisões e estado atual."
+        },
+        "overview": "O Fecha11 é uma plataforma para descobrir, organizar e participar de partidas de futebol amador: futsal, society e campo, em três níveis de competitividade (recreativo, rachão e campeonato). Ele conecta quem quer jogar mas não tem um grupo fixo a organizadores que têm dificuldade de completar o time, e uma mesma conta pode organizar e jogar. O repositório é um monólito modular com uma API em ASP.NET Core e um app web em Next.js. É um projeto pessoal.",
+        "challenge": "O futebol amador funciona em grupos de mensagens e indicação boca a boca, onde completar as últimas vagas é manual e ninguém sabe quem vai de fato. Uma plataforma precisa ser rígida onde importa: uma partida nunca pode ter mais jogadores confirmados do que vagas, mesmo quando muita gente pede ao mesmo tempo; o endereço de um organizador não pode ser público; e as pessoas precisam saber o que aconteceu com o pedido delas. O desafio foi acertar capacidade, privacidade e notificações antes de acrescentar as funcionalidades sociais.",
+        "solution": "As pessoas descobrem partidas perto delas, pela localização do aparelho ou buscando uma cidade ou um endereço, e filtram por categoria, nível, preço, distância, data e horário. Um pedido é confirmado automaticamente enquanto há vaga ou espera a aprovação do organizador, e, quando a partida está cheia, a pessoa pode entrar na lista de espera. As partidas podem ser recorrentes, com capacidade e participantes próprios em cada data. Antes de a vaga ser confirmada só se mostra uma localização aproximada, e o endereço completo é liberado aos participantes confirmados. As notificações chegam no app, por e-mail e no celular como web push, com um lembrete antes da partida. Em volta disso há um mapa interativo, um chat por partida, mensagens diretas, grupos de amigos, avaliações de organizadores, estatísticas e emblemas de jogador, controle manual de pagamento e uma assinatura do organizador.",
+        "architecture": "Um monólito modular. A API é ASP.NET Core em .NET 10 com Entity Framework Core, dividida em módulos de identidade, usuários, partidas, reservas, notificações, avaliações, conquistas, grupos, chat, mensagens, mídia e assinaturas. Cada módulo tem suas camadas de domínio, aplicação e infraestrutura, e os módulos só conversam por contratos em um projeto compartilhado. Os dados ficam no PostgreSQL com PostGIS para a busca por distância, e o Hangfire executa jobs recorrentes, como lembretes e o envio de e-mail e push. O app web usa Next.js com React, TypeScript, Tailwind CSS e shadcn/ui, instalável como PWA, e desenha o mapa com MapLibre GL JS sobre tiles do OpenStreetMap. A autenticação usa ASP.NET Core Identity e JWT, com o navegador e a API compartilhando uma só origem por meio de um rewrite. Um workflow do GitHub Actions roda lint, build e testes dos dois lados, e o Playwright cobre as jornadas principais contra a API e o banco reais.",
+        "decisions": [
+          {
+            "title": "Capacidade protegida por trava e por constraint.",
+            "text": "Toda alteração em uma reserva ou no contador de confirmados roda em uma transação que primeiro trava a linha da ocorrência, e uma checagem no banco recusa qualquer contagem acima da capacidade; assim, pedidos simultâneos não conseguem lotar uma partida além do limite."
+          },
+          {
+            "title": "Módulos que nunca tocam nos dados uns dos outros.",
+            "text": "Os módulos compartilham só contratos públicos, nunca as entidades de outro módulo. A regra está documentada, e uma verificação automática dela está planejada, mas ainda não existe."
+          },
+          {
+            "title": "Localização aproximada por padrão.",
+            "text": "As listagens trazem coordenadas arredondadas para cerca de um quilômetro, e o endereço completo chega só ao organizador e aos participantes confirmados; o endereço de um organizador nunca é público."
+          },
+          {
+            "title": "Outbox para e-mail e push.",
+            "text": "Uma linha de notificação é a fonte única de cada evento, e jobs recorrentes entregam e-mail e push a partir dela, com reivindicação atômica, novas tentativas e expiração; assim, nenhuma transação de banco fica aberta durante a chamada a um provedor."
+          },
+          {
+            "title": "Web push sem SDK de terceiros.",
+            "text": "O push é enviado direto com chaves VAPID, sem projeto no Firebase, e o servidor só aceita endpoints de push de uma lista de serviços permitidos, para evitar falsificação de requisição no servidor."
+          },
+          {
+            "title": "Cobrança atrás de uma porta, desligada.",
+            "text": "A assinatura do organizador foi construída sobre uma interface de gateway, com webhooks assinados e idempotentes, mas fica desabilitada em produção até existir um provedor de pagamento real."
+          }
+        ],
+        "state": "Em desenvolvimento. O escopo descrito acima está implementado no repositório e coberto por testes de backend, de frontend e de ponta a ponta. A assinatura do organizador fica desligada por padrão, porque não há provedor de pagamento real conectado. O repositório documenta a hospedagem em planos gratuitos (Vercel, Render e Supabase) com implantação manual, e não confirma uma implantação em produção. Ainda não há licença escolhida, e a verificação automática dos limites entre módulos ainda precisa ser construída. A interface está em português, e as telas exibidas aqui vêm da versão de desenvolvimento local, com dados fictícios."
       }
     },
     "demo": {

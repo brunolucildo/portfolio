@@ -7,6 +7,8 @@ import {
   jobSeekingPhrases,
 } from "./support/content-rules";
 
+type DetailKey = "octopus" | "fecha11" | "football" | "reelix" | "rondo";
+
 type ProjectExpectation = {
   name: string;
   category: string;
@@ -31,16 +33,26 @@ type ProjectsPage = {
   alternates: Record<string, string>;
   otherLanguage: { name: string; path: string };
   projects: ProjectExpectation[];
-  captions: { reelix: string; rondo: string; fintalab: string };
+  captions: {
+    octopus: string;
+    fecha11: string;
+    reelix: string;
+    rondo: string;
+    fintalab: string;
+  };
+  octopusAlts: string[];
+  fecha11Alts: string[];
   reelixAlts: string[];
   reelixDemo: typeof reelixDemoEn;
   rondoAlts: string[];
   sectionTitles: string[];
-  detailTitles: { football: string; reelix: string; rondo: string };
-  detailDescriptions: { football: string; reelix: string; rondo: string };
+  detailTitles: Record<DetailKey, string>;
+  detailDescriptions: Record<DetailKey, string>;
 };
 
 const repositories = {
+  octopus: "https://github.com/brunolucildo/octopus",
+  fecha11: "https://github.com/brunolucildo/fecha11",
   football: "https://github.com/brunolucildo/football-stat-analytics-cli",
   reelix: "https://github.com/brunolucildo/reelix",
   rondo: "https://github.com/brunolucildo/rondo",
@@ -48,6 +60,44 @@ const repositories = {
 };
 
 const technologies = {
+  octopus: [
+    "TypeScript",
+    "NestJS",
+    "Drizzle ORM",
+    "PostgreSQL",
+    "Redis",
+    "Pinecone",
+    "OpenAI API",
+    "RAG",
+    "AI agents",
+    "Mastra",
+    "Vercel AI SDK",
+    "Model Context Protocol",
+    "Guardrails",
+    "Human approval (HITL)",
+    "LLM evals",
+    "React",
+    "Three.js",
+    "GitHub Actions",
+  ],
+  fecha11: [
+    "C#",
+    "ASP.NET Core (.NET 10)",
+    "Entity Framework Core",
+    "PostgreSQL",
+    "PostGIS",
+    "Hangfire",
+    "JWT",
+    "Modular monolith",
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "MapLibre GL JS",
+    "Docker",
+    "Playwright",
+    "GitHub Actions",
+  ],
   football: ["TypeScript", "Node.js", "OpenAI API", "SQLite", "RAG"],
   reelix: [
     "React Native",
@@ -56,10 +106,30 @@ const technologies = {
     "ASP.NET Core (.NET 10)",
     "PostgreSQL",
     "Entity Framework Core",
+    "Modular monolith",
     "Supabase Auth",
     "TMDB",
+    "GitHub Actions",
   ],
-  rondo: ["TypeScript", "Node.js", "PostgreSQL", "OpenAI API", "RAG"],
+  rondo: [
+    "TypeScript",
+    "Node.js",
+    "NestJS",
+    "React",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "Weaviate",
+    "LangGraph.js",
+    "OpenAI API",
+    "Gemini API",
+    "RAG",
+    "AI agents",
+    "OpenTelemetry",
+    "Grafana",
+    "k6",
+    "Playwright",
+    "GitHub Actions",
+  ],
   fintalab: ["TypeScript", "OpenAI API", "SQLite"],
 };
 
@@ -150,13 +220,78 @@ const rondoListImages = [
   rondoImages[4],
 ] as string[];
 
+const octopusAltsEn: string[] = [
+  'Octopus agents screen with the steps of a run open in a side panel: the goal "E em Recife?", the status Concluído, two iterations and 460 tokens, then iteration 1 calling the get_temperature tool with its input and result, and the final answer in iteration 2. The app interface is in Portuguese.',
+  "Octopus run waiting for approval: a pending review box says the agent wants to run one tool, shows get_temperature with the proposed input for Curitiba, an optional rejection reason field and the buttons Aprovar e executar and Rejeitar. The app interface is in Portuguese.",
+  "Octopus agent Redator with its runs marked Disparado por agente: each run has as input the answer of another agent about the temperature in a city and, as output, a short sentence written from it. The app interface is in Portuguese.",
+  "Octopus knowledge base screen: one ingested source, a fictional customer service guide with 2 excerpts, and the Testar a busca box with a question about delivery time and exchanges, returning two excerpts with relevance scores of 0,702 and 0,551. The app interface is in Portuguese.",
+  "Octopus live 3D view: a dome with the agent Redator, marked Concluído, connected by arms to three nodes, Clima and Pesquisador marked Executando and Previsão sob aprovação marked Aguardando aprovação, with a legend of states at the bottom. The app interface is in Portuguese.",
+  "Octopus agents list with four fictional agents, Redator, Clima, Pesquisador and Previsão sob aprovação, each with its model, trigger, status and the switches Ativo and Aprovação. The app interface is in Portuguese.",
+];
+
+const octopusAltsPt: string[] = [
+  'Tela de agentes do Octopus com os passos de uma execução abertos em um painel lateral: o objetivo "E em Recife?", o status Concluído, duas iterações e 460 tokens, depois a iteração 1 chamando a ferramenta get_temperature com sua entrada e seu resultado, e a resposta final na iteração 2.',
+  "Execução do Octopus aguardando aprovação: uma caixa de revisão pendente diz que o agente quer executar uma ferramenta, mostra get_temperature com a entrada proposta para Curitiba, um campo opcional de motivo da rejeição e os botões Aprovar e executar e Rejeitar.",
+  "Agente Redator do Octopus com suas execuções marcadas como Disparado por agente: cada uma tem como entrada a resposta de outro agente sobre a temperatura em uma cidade e, como saída, uma frase curta escrita a partir dela.",
+  "Tela da base de conhecimento do Octopus: uma fonte ingerida, um guia de atendimento fictício com 2 trechos, e a caixa Testar a busca com uma pergunta sobre prazo de entrega e troca, que devolve dois trechos com relevância 0,702 e 0,551.",
+  "Visualização 3D ao vivo do Octopus: uma cúpula com o agente Redator, marcado como Concluído, ligada por braços a três nós, Clima e Pesquisador marcados como Executando e Previsão sob aprovação marcado como Aguardando aprovação, com a legenda dos estados na parte de baixo.",
+  "Lista de agentes do Octopus com quatro agentes fictícios, Redator, Clima, Pesquisador e Previsão sob aprovação, cada um com modelo, trigger, status e os interruptores Ativo e Aprovação.",
+];
+
+const fecha11AltsEn: string[] = [
+  "Fecha11 explore screen on a phone: the logo, a notification bell, a search field Perto de você, a strip of days from 18 to 23, filter chips, a Lista and Mapa toggle and the card of the match Society dos Amigos with category, level, spots left, time, price, a fill bar and an Entrar button. The app interface is in Portuguese.",
+  "Fecha11 explore screen on a phone in map view: a dark map of São Paulo with numbered pins that group matches and, below it, a card listing one match at the selected point with a Ver detalhes link. The app interface is in Portuguese.",
+  "Fecha11 match screen on a phone before a spot is confirmed: the match Society Noturno, its organizer, date, time and price, a lineup of twelve spots with six taken and a notice that only the approximate location, a neighborhood, is shown until the spot is confirmed, with a Quero jogar button. The app interface is in Portuguese.",
+  "Fecha11 match screen on a phone after the player's spot is confirmed: a banner saying so, the lineup, the full address with a Ver rota link, a pending payment notice and the buttons Cancelar vaga and Chamar a galera. The app interface is in Portuguese.",
+  "Fecha11 organizer view of a match on a phone: the Pedidos e jogadores panel with the Pedidos pendentes and Confirmados tabs and two requests, each with Aprovar, Rejeitar and Mensagem buttons, above the match description and additional instructions. The app interface is in Portuguese.",
+  "Fecha11 match chat on a phone: a conversation among participants about the match, with a message field at the bottom. The app interface is in Portuguese.",
+  "Fecha11 profile on a phone: a Minhas estatísticas section with games played, matches organized and a streak, the totals by category and level, and a badges section showing two of eight earned. The app interface is in Portuguese.",
+];
+
+const fecha11AltsPt: string[] = [
+  "Tela Explorar do Fecha11 no celular: o logotipo, o sino de notificações, o campo de busca Perto de você, uma faixa de dias de 18 a 23, chips de filtro, a alternância Lista e Mapa e o card da partida Society dos Amigos, com categoria, nível, vagas que faltam, horário, preço, barra de preenchimento e botão Entrar.",
+  "Tela Explorar do Fecha11 no celular, na visão de mapa: um mapa escuro de São Paulo com pins numerados que agrupam partidas e, abaixo, um card com uma partida do ponto selecionado e o link Ver detalhes.",
+  "Tela de partida do Fecha11 no celular, antes de a vaga ser confirmada: a partida Society Noturno, o organizador, a data, o horário e o preço, uma escalação de doze vagas com seis preenchidas e um aviso de que só a localização aproximada, um bairro, aparece até a vaga ser confirmada, com o botão Quero jogar.",
+  "Tela de partida do Fecha11 no celular depois de a vaga do jogador ser confirmada: um banner que informa isso, a escalação, o endereço completo com o link Ver rota, um aviso de pagamento pendente e os botões Cancelar vaga e Chamar a galera.",
+  "Visão do organizador de uma partida do Fecha11 no celular: o painel Pedidos e jogadores com as abas Pedidos pendentes e Confirmados e dois pedidos, cada um com os botões Aprovar, Rejeitar e Mensagem, acima da descrição da partida e das instruções adicionais.",
+  "Chat de uma partida do Fecha11 no celular: uma conversa entre participantes sobre a partida, com o campo de mensagem na parte de baixo.",
+  "Perfil do Fecha11 no celular: a seção Minhas estatísticas com jogos disputados, partidas organizadas e sequência, os totais por categoria e nível, e a seção de emblemas, com dois de oito conquistados.",
+];
+
+const octopusImages = [
+  "/images/projects/octopus-run-steps.png",
+  "/images/projects/octopus-approval.png",
+  "/images/projects/octopus-chain.png",
+  "/images/projects/octopus-knowledge-search.png",
+  "/images/projects/octopus-live-3d.png",
+  "/images/projects/octopus-agents.png",
+];
+
+const octopusListImages = [
+  octopusImages[0],
+  octopusImages[1],
+  octopusImages[4],
+] as string[];
+
+const fecha11Images = [
+  "/images/projects/fecha11-explore.jpg",
+  "/images/projects/fecha11-map.jpg",
+  "/images/projects/fecha11-match-approximate.jpg",
+  "/images/projects/fecha11-match-confirmed.jpg",
+  "/images/projects/fecha11-requests.jpg",
+  "/images/projects/fecha11-chat.jpg",
+  "/images/projects/fecha11-stats.jpg",
+];
+
+const fecha11ListImages = fecha11Images.slice(0, 3);
+
 const pages: ProjectsPage[] = [
   {
     locale: "en",
     path: "/en/projects",
     title: "Projects | Bruno Lucildo",
     description:
-      "Projects by Bruno Lucildo and their current state: AI football analysis, a movie tracking app and a club AI platform (personal), and a product concept.",
+      "Projects by Bruno Lucildo and their current state: AI agents, amateur football matches, movies and club AI platforms, plus academic work and a concept.",
     openGraphLocale: "en_US",
     h1: "Projects",
     labels: {
@@ -172,20 +307,42 @@ const pages: ProjectsPage[] = [
     otherLanguage: { name: "PT, Português", path: "/pt-BR/projetos" },
     projects: [
       {
-        name: "Football Stat Analytics",
+        name: "Octopus",
         category: "Academic project",
+        status: "Concluded",
+        description:
+          "A private platform to create, run and monitor customized AI agents: each one has its own instructions, tools and memory, runs in a loop with limits and guardrails, can trigger other agents and can pause for human approval.",
+        technologies: technologies.octopus,
+        repository: repositories.octopus,
+        detail: "/en/projects/octopus",
+        listImages: octopusListImages,
+      },
+      {
+        name: "Rondo",
+        category: "Personal project",
+        status: "Concluded",
+        description:
+          "A platform to talk to AI experts for the roles of a football club, answering from the sources you connect and citing them. Development is concluded; it runs locally and is not deployed.",
+        technologies: technologies.rondo,
+        repository: repositories.rondo,
+        detail: "/en/projects/rondo",
+        listImages: rondoListImages,
+      },
+      {
+        name: "Fecha11",
+        category: "Personal project",
         status: "In development",
         description:
-          "Analysis of football athlete performance using AI, conversational interaction and information retrieval.",
-        technologies: technologies.football,
-        repository: repositories.football,
-        detail: "/en/projects/football-stat-analytics",
-        listImages: [],
+          "A platform to find, organize and join amateur football matches, from casual games to championships, with reservations, a waiting list, an interactive map, notifications, chat and player statistics.",
+        technologies: technologies.fecha11,
+        repository: repositories.fecha11,
+        detail: "/en/projects/fecha11",
+        listImages: fecha11ListImages,
       },
       {
         name: "Reelix",
         category: "Personal project",
-        status: "In development",
+        status: "Concluded",
         description:
           "An app to discover and track movies and series, record what you have watched and share authorized activity with friends.",
         technologies: technologies.reelix,
@@ -198,15 +355,15 @@ const pages: ProjectsPage[] = [
         ],
       },
       {
-        name: "Rondo",
-        category: "Personal project",
-        status: "Concluded",
+        name: "Football Stat Analytics",
+        category: "Academic project",
+        status: "In development",
         description:
-          "A platform to talk to AI experts for the roles of a football club, answering from the sources you connect and citing them. Development is concluded; it runs locally and is not deployed.",
-        technologies: technologies.rondo,
-        repository: repositories.rondo,
-        detail: "/en/projects/rondo",
-        listImages: rondoListImages,
+          "Analysis of football athlete performance using AI, conversational interaction and information retrieval.",
+        technologies: technologies.football,
+        repository: repositories.football,
+        detail: "/en/projects/football-stat-analytics",
+        listImages: [],
       },
       {
         name: "FintaLab",
@@ -221,6 +378,10 @@ const pages: ProjectsPage[] = [
       },
     ],
     captions: {
+      octopus:
+        "Screens from the local development build, with fictional agents created for these captures. The runs shown are real calls to the model. The app interface is in Portuguese.",
+      fecha11:
+        "Screens from the local development build, with fictional people and matches. The app interface is in Portuguese.",
       reelix:
         "Screens from the development build, captured with simulated data and generated posters. The app interface is in Portuguese. This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.",
       rondo:
@@ -230,6 +391,8 @@ const pages: ProjectsPage[] = [
     },
     reelixAlts: reelixAltsEn,
     reelixDemo: reelixDemoEn,
+    octopusAlts: octopusAltsEn,
+    fecha11Alts: fecha11AltsEn,
     rondoAlts: rondoAltsEn,
     sectionTitles: [
       "Overview",
@@ -241,11 +404,17 @@ const pages: ProjectsPage[] = [
       "Links",
     ],
     detailTitles: {
+      octopus: "Octopus | Bruno Lucildo",
+      fecha11: "Fecha11 | Bruno Lucildo",
       football: "Football Stat Analytics | Bruno Lucildo",
       reelix: "Reelix | Bruno Lucildo",
       rondo: "Rondo | Bruno Lucildo",
     },
     detailDescriptions: {
+      octopus:
+        "An academic platform to create, run and monitor AI agents with tools, memory, guardrails and human approval: architecture, decisions and current state.",
+      fecha11:
+        "A personal platform to find and join amateur football matches, with reservations, a map and notifications: architecture, decisions and current state.",
       football:
         "An academic project that analyzes football athlete performance with AI, retrieval and layered answer checks: architecture, decisions and current state.",
       reelix:
@@ -259,7 +428,7 @@ const pages: ProjectsPage[] = [
     path: "/pt-BR/projetos",
     title: "Projetos | Bruno Lucildo",
     description:
-      "Projetos de Bruno Lucildo e o estado de cada um: análise de futebol com IA, app de filmes e plataforma de IA para clubes (pessoais) e um conceito de produto.",
+      "Projetos de Bruno Lucildo e o estado de cada um: agentes de IA, partidas de futebol amador, filmes e IA para clubes, mais um trabalho acadêmico e um conceito.",
     openGraphLocale: "pt_BR",
     h1: "Projetos",
     labels: {
@@ -275,20 +444,42 @@ const pages: ProjectsPage[] = [
     otherLanguage: { name: "EN, English", path: "/en/projects" },
     projects: [
       {
-        name: "Football Stat Analytics",
+        name: "Octopus",
         category: "Projeto acadêmico",
+        status: "Concluído",
+        description:
+          "Uma plataforma privada para criar, executar e acompanhar agentes de IA personalizados: cada um tem instruções, ferramentas e memória próprias, roda em um loop com limites e guardrails, pode disparar outros agentes e pode pausar para aprovação humana.",
+        technologies: technologies.octopus,
+        repository: repositories.octopus,
+        detail: "/pt-BR/projetos/octopus",
+        listImages: octopusListImages,
+      },
+      {
+        name: "Rondo",
+        category: "Projeto pessoal",
+        status: "Concluído",
+        description:
+          "Uma plataforma para conversar com especialistas de IA para as funções de um clube de futebol, que respondem a partir das fontes que você conecta e as citam. O desenvolvimento está concluído; roda localmente e não está implantado.",
+        technologies: technologies.rondo,
+        repository: repositories.rondo,
+        detail: "/pt-BR/projetos/rondo",
+        listImages: rondoListImages,
+      },
+      {
+        name: "Fecha11",
+        category: "Projeto pessoal",
         status: "Em desenvolvimento",
         description:
-          "Análise de desempenho de atletas de futebol com IA, interação conversacional e recuperação de informações.",
-        technologies: technologies.football,
-        repository: repositories.football,
-        detail: "/pt-BR/projetos/football-stat-analytics",
-        listImages: [],
+          "Uma plataforma para descobrir, organizar e participar de partidas de futebol amador, do recreativo ao campeonato, com reservas, lista de espera, mapa interativo, notificações, chat e estatísticas de jogador.",
+        technologies: technologies.fecha11,
+        repository: repositories.fecha11,
+        detail: "/pt-BR/projetos/fecha11",
+        listImages: fecha11ListImages,
       },
       {
         name: "Reelix",
         category: "Projeto pessoal",
-        status: "Em desenvolvimento",
+        status: "Concluído",
         description:
           "Aplicativo para descobrir e acompanhar filmes e séries, registrar o que você assistiu e compartilhar atividades autorizadas com amigos.",
         technologies: technologies.reelix,
@@ -301,15 +492,15 @@ const pages: ProjectsPage[] = [
         ],
       },
       {
-        name: "Rondo",
-        category: "Projeto pessoal",
-        status: "Concluído",
+        name: "Football Stat Analytics",
+        category: "Projeto acadêmico",
+        status: "Em desenvolvimento",
         description:
-          "Uma plataforma para conversar com especialistas de IA para as funções de um clube de futebol, que respondem a partir das fontes que você conecta e as citam. O desenvolvimento está concluído; roda localmente e não está implantado.",
-        technologies: technologies.rondo,
-        repository: repositories.rondo,
-        detail: "/pt-BR/projetos/rondo",
-        listImages: rondoListImages,
+          "Análise de desempenho de atletas de futebol com IA, interação conversacional e recuperação de informações.",
+        technologies: technologies.football,
+        repository: repositories.football,
+        detail: "/pt-BR/projetos/football-stat-analytics",
+        listImages: [],
       },
       {
         name: "FintaLab",
@@ -324,6 +515,10 @@ const pages: ProjectsPage[] = [
       },
     ],
     captions: {
+      octopus:
+        "Telas da versão de desenvolvimento local, com agentes fictícios criados para estas capturas. As execuções exibidas são chamadas reais ao modelo. A interface do app está em português.",
+      fecha11:
+        "Telas da versão de desenvolvimento local, com pessoas e partidas fictícias. A interface do app está em português.",
       reelix:
         "Telas da versão de desenvolvimento, capturadas com dados simulados e pôsteres gerados. A interface do app está em português. Este produto usa o TMDB e as APIs do TMDB, mas não é endossado, certificado nem aprovado de outra forma pelo TMDB.",
       rondo:
@@ -333,6 +528,8 @@ const pages: ProjectsPage[] = [
     },
     reelixAlts: reelixAltsPt,
     reelixDemo: reelixDemoPt,
+    octopusAlts: octopusAltsPt,
+    fecha11Alts: fecha11AltsPt,
     rondoAlts: rondoAltsPt,
     sectionTitles: [
       "Visão geral",
@@ -344,11 +541,17 @@ const pages: ProjectsPage[] = [
       "Links",
     ],
     detailTitles: {
+      octopus: "Octopus | Bruno Lucildo",
+      fecha11: "Fecha11 | Bruno Lucildo",
       football: "Football Stat Analytics | Bruno Lucildo",
       reelix: "Reelix | Bruno Lucildo",
       rondo: "Rondo | Bruno Lucildo",
     },
     detailDescriptions: {
+      octopus:
+        "Plataforma acadêmica para criar, executar e acompanhar agentes de IA com ferramentas, memória, guardrails e aprovação humana: arquitetura, decisões e estado.",
+      fecha11:
+        "Plataforma pessoal para descobrir e participar de partidas de futebol amador, com reservas, mapa e notificações: arquitetura, decisões e estado atual.",
       football:
         "Projeto acadêmico de análise de desempenho de atletas de futebol com IA, recuperação e checagem de respostas em camadas: arquitetura, decisões e estado atual.",
       reelix:
@@ -369,7 +572,7 @@ async function mainText(page: import("@playwright/test").Page) {
 
 for (const projects of pages) {
   test.describe(`Projects (${projects.locale})`, () => {
-    test("a lista tem um h1 e quatro projetos na ordem prevista", async ({
+    test("a lista tem um h1 e seis projetos na ordem prevista", async ({
       page,
     }) => {
       await page.goto(projects.path);
@@ -388,7 +591,7 @@ for (const projects of pages) {
     }) => {
       await page.goto(projects.path);
       const entries = page.locator("#projects-list > li");
-      await expect(entries).toHaveCount(4);
+      await expect(entries).toHaveCount(6);
 
       for (const [index, project] of projects.projects.entries()) {
         const entry = entries.nth(index);
@@ -466,14 +669,20 @@ for (const projects of pages) {
         }
       }
 
-      await expect(entries.nth(0).locator("figure")).toHaveCount(0);
-      await expect(entries.nth(1).locator("figcaption")).toHaveText(
-        projects.captions.reelix,
+      await expect(entries.nth(0).locator("figcaption")).toHaveText(
+        projects.captions.octopus,
       );
-      await expect(entries.nth(2).locator("figcaption")).toHaveText(
+      await expect(entries.nth(1).locator("figcaption")).toHaveText(
         projects.captions.rondo,
       );
+      await expect(entries.nth(2).locator("figcaption")).toHaveText(
+        projects.captions.fecha11,
+      );
       await expect(entries.nth(3).locator("figcaption")).toHaveText(
+        projects.captions.reelix,
+      );
+      await expect(entries.nth(4).locator("figure")).toHaveCount(0);
+      await expect(entries.nth(5).locator("figcaption")).toHaveText(
         projects.captions.fintalab,
       );
     });
@@ -492,6 +701,8 @@ for (const projects of pages) {
         "reelix-login.png",
         "reelix-demo-poster.jpg",
         ...rondoImages.map((image) => path.basename(image)),
+        ...octopusImages.map((image) => path.basename(image)),
+        ...fecha11Images.map((image) => path.basename(image)),
         ...["landing", "evaluation", "roster"].map(
           (screen) => `fintalab-${screen}.${projects.locale}.png`,
         ),
@@ -510,9 +721,9 @@ for (const projects of pages) {
     }) => {
       for (const target of [
         projects.path,
-        projects.projects[0]?.detail ?? "",
-        projects.projects[1]?.detail ?? "",
-        projects.projects[2]?.detail ?? "",
+        ...projects.projects.flatMap((project) =>
+          project.detail ? [project.detail] : [],
+        ),
       ]) {
         await page.goto(target);
         const text = await mainText(page);
@@ -526,9 +737,9 @@ for (const projects of pages) {
     }) => {
       for (const target of [
         projects.path,
-        projects.projects[0]?.detail ?? "",
-        projects.projects[1]?.detail ?? "",
-        projects.projects[2]?.detail ?? "",
+        ...projects.projects.flatMap((project) =>
+          project.detail ? [project.detail] : [],
+        ),
       ]) {
         await page.goto(target);
         const text = `${await mainText(page)}\n${await page.title()}`;
@@ -593,15 +804,11 @@ for (const projects of pages) {
         if (href.startsWith("mailto:")) break;
       }
 
-      const [football, reelix, rondo, fintalab] = projects.projects;
       const order = [
-        hrefs.indexOf(football?.detail ?? ""),
-        hrefs.indexOf(football?.repository ?? ""),
-        hrefs.indexOf(reelix?.detail ?? ""),
-        hrefs.indexOf(reelix?.repository ?? ""),
-        hrefs.indexOf(rondo?.detail ?? ""),
-        hrefs.indexOf(rondo?.repository ?? ""),
-        hrefs.indexOf(fintalab?.repository ?? ""),
+        ...projects.projects.flatMap((project) => [
+          ...(project.detail ? [hrefs.indexOf(project.detail)] : []),
+          hrefs.indexOf(project.repository),
+        ]),
         hrefs.findIndex((href) => href.startsWith("mailto:")),
       ];
 
@@ -624,7 +831,10 @@ for (const projects of pages) {
       const cards = page.locator("#featured-projects li");
       await expect(cards).toHaveCount(4);
 
-      for (const [index, project] of projects.projects.entries()) {
+      // A Home mostra só os quatro primeiros (em destaque); Football Stat
+      // Analytics e FintaLab ficam apenas na lista.
+      const featured = projects.projects.slice(0, 4);
+      for (const [index, project] of featured.entries()) {
         const card = cards.nth(index);
         await expect(card.getByRole("heading", { level: 3 })).toHaveText(
           project.name,
@@ -664,8 +874,20 @@ for (const projects of pages) {
     });
   });
 
-  for (const key of ["football", "reelix", "rondo"] as const) {
-    const index = { football: 0, reelix: 1, rondo: 2 }[key];
+  for (const key of [
+    "octopus",
+    "fecha11",
+    "football",
+    "reelix",
+    "rondo",
+  ] as const) {
+    const index = {
+      octopus: 0,
+      rondo: 1,
+      fecha11: 2,
+      reelix: 3,
+      football: 4,
+    }[key];
     const project = projects.projects[index];
     const detailPath = project?.detail ?? "";
 
@@ -722,7 +944,9 @@ for (const projects of pages) {
         await page.goto(detailPath);
         const decisions = page.locator("#decisions li");
 
-        await expect(decisions).toHaveCount(key === "rondo" ? 6 : 4);
+        await expect(decisions).toHaveCount(
+          { octopus: 7, fecha11: 6, rondo: 6, reelix: 4, football: 4 }[key],
+        );
         for (const decision of await decisions.all()) {
           await expect(decision.locator("p")).toHaveCount(2);
         }
@@ -734,6 +958,32 @@ for (const projects of pages) {
 
         if (key === "football") {
           await expect(images).toHaveCount(0);
+          return;
+        }
+
+        if (key === "octopus" || key === "fecha11") {
+          const expected = key === "octopus" ? octopusImages : fecha11Images;
+          await expect(images).toHaveCount(expected.length);
+          const sources = await images.evaluateAll((els) =>
+            els.map((el) => {
+              const url = new URL(
+                el.getAttribute("src") ?? "",
+                "http://localhost",
+              );
+              return url.searchParams.get("url") ?? url.pathname;
+            }),
+          );
+          expect(sources).toEqual(expected);
+          expect(
+            await images.evaluateAll((els) =>
+              els.map((el) => el.getAttribute("alt")),
+            ),
+          ).toEqual(
+            key === "octopus" ? projects.octopusAlts : projects.fecha11Alts,
+          );
+          await expect(page.locator("main figcaption")).toHaveText(
+            projects.captions[key],
+          );
           return;
         }
 
@@ -902,7 +1152,7 @@ test("as telas do FintaLab ficam lado a lado em 1440 px e empilhadas em 390 px",
 }) => {
   const tops = async () =>
     page
-      .locator("#projects-list > li:nth-child(4) img")
+      .locator("#projects-list > li:nth-child(6) img")
       .evaluateAll((els) =>
         els.map((el) =>
           Math.round(el.getBoundingClientRect().top + window.scrollY),
@@ -932,7 +1182,7 @@ for (const width of [1440, 390]) {
     await page.goto("/en/projects");
 
     const boxes = await page
-      .locator("#projects-list > li:nth-child(2) img")
+      .locator("#projects-list > li:nth-child(4) img")
       .evaluateAll((els) =>
         els.map((el) => {
           const rect = el.getBoundingClientRect();
@@ -1014,7 +1264,7 @@ test("as telas do Rondo ficam lado a lado em 1440 px e empilhadas em 390 px", as
     );
 
   for (const [path, selector, count, rows] of [
-    ["/en/projects", "#projects-list > li:nth-child(3) img", 3, 1],
+    ["/en/projects", "#projects-list > li:nth-child(2) img", 3, 1],
     ["/en/projects/rondo", "main figure img", 6, 2],
   ] as const) {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -1054,6 +1304,31 @@ test("o Rondo declara o que não tem e não publica números", async ({
   expect(textPt).toContain("não foi avaliada com os modelos reais");
   expect(textPt).toContain("respostas do modelo roteirizadas");
   expect(textPt.match(/Analytics Personas/g)).toHaveLength(1);
+});
+
+// Octopus e Fecha11 dizem o que não têm (não estão implantados, sem cobrança
+// real) e não publicam números nem percentuais (SPEC-018).
+test("o Octopus e o Fecha11 declaram seus limites e não publicam números", async ({
+  page,
+}) => {
+  await page.goto("/en/projects/octopus");
+  const octopus = await mainText(page);
+  expect(octopus).toContain("It is not deployed");
+  expect(octopus).toContain("lost on restart");
+  expect(octopus.match(/\d+\s?%/g)).toBeNull();
+
+  await page.goto("/en/projects/fecha11");
+  const fecha11 = await mainText(page);
+  expect(fecha11).toContain("does not confirm a deployment in production");
+  expect(fecha11).toContain("The organizer subscription is off by default");
+  expect(fecha11.match(/\d+\s?%/g)).toBeNull();
+
+  await page.goto("/pt-BR/projetos/octopus");
+  expect(await mainText(page)).toContain("Não está implantada");
+  await page.goto("/pt-BR/projetos/fecha11");
+  expect(await mainText(page)).toContain(
+    "não confirma uma implantação em produção",
+  );
 });
 
 test("o Football inclui o número de testes, único número de qualidade", async ({
@@ -1189,6 +1464,8 @@ test("só a página do Reelix tem a demonstração em GIF", async ({ page }) => 
     "/en",
     "/en/projects",
     "/en/projects/rondo",
+    "/en/projects/octopus",
+    "/en/projects/fecha11",
     "/en/projects/football-stat-analytics",
     "/pt-BR/projetos",
   ]) {
