@@ -7,9 +7,11 @@ import { projects } from "@/config/projects";
 import { Link } from "@/i18n/navigation";
 
 /**
- * Destaques da Home (HOME-RF-04 e PROJ-RF-14): os mesmos projetos, na mesma
- * ordem e com os mesmos textos da página Projects.
+ * Destaques da Home (HOME-RF-04 e PROJ-RF-14): os projetos marcados como
+ * `featured`, na ordem e com os textos da página Projects.
  */
+const featuredProjects = projects.filter((project) => project.featured);
+
 export async function FeaturedProjects() {
   const t = await getTranslations("home.projects");
   const tProjects = await getTranslations("projects");
@@ -18,7 +20,7 @@ export async function FeaturedProjects() {
   return (
     <Section id="featured-projects" title={t("title")}>
       <ul className="grid gap-6 lg:grid-cols-2">
-        {projects.map(({ key, repositoryUrl }) => (
+        {featuredProjects.map(({ key, repositoryUrl }) => (
           <li key={key} className="flex">
             <Card interactive className="flex w-full flex-col p-8">
               <div className="flex flex-wrap gap-2">

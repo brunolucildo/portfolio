@@ -496,7 +496,7 @@ Um conteúdo poderá ser considerado pronto para publicação quando:
 | Criar apresentação pessoal da seção Sobre | Definido: textos aprovados (SPEC-002) |
 | Revisar histórico profissional | Definido: cargos, datas e textos aprovados (SPEC-003) |
 | Validar conquistas e métricas profissionais | Definido na SPEC-003 (seção 7.3): só as métricas autorizadas por Bruno são publicadas, e só em Experience |
-| Selecionar projetos da primeira versão | Definido na SPEC-004 e na SPEC-014: Football Stat Analytics, Reelix, Rondo e FintaLab |
+| Selecionar projetos da primeira versão | Definido nas SPEC-004, SPEC-014 e SPEC-018: Octopus, Rondo, Fecha11, Reelix, Football Stat Analytics e FintaLab (os quatro primeiros em destaque na Home) |
 | Definir conteúdos iniciais do AI Lab | Definidos na SPEC-006 (aprovados em 2026-11-08); os três itens dos módulos da pós entram pela SPEC-006 v0.5.0 (aprovados em 2026-11-08); o experimento da rede convolucional do zero entra pela SPEC-006 v0.6.0 (2026-11-27, textos aprovados) |
 | Confirmar links públicos dos projetos | Conferidos em 2026-11-08 (GitHub e três repositórios públicos, status 200). Decidido em 2026-11-08: os bancos `.db` do repositório do Football ficam públicos (SPEC-004) |
 | Definir utilização da fotografia | Definido: no Hero, com o tratamento aprovado (SPEC-001 e SPEC-011) |

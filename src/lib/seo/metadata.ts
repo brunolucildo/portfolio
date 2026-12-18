@@ -82,7 +82,9 @@ type PageMetadataNamespace =
   | AiLabExperimentNamespace
   | "projects.detail.football.metadata"
   | "projects.detail.reelix.metadata"
-  | "projects.detail.rondo.metadata";
+  | "projects.detail.rondo.metadata"
+  | "projects.detail.octopus.metadata"
+  | "projects.detail.fecha11.metadata";
 
 function isAiLabExperimentNamespace(
   namespace: PageMetadataNamespace,
@@ -174,6 +176,26 @@ async function pageTexts(
       const t = await getTranslations({
         locale,
         namespace: "projects.detail.rondo",
+      });
+      return {
+        title: t("metadata.title"),
+        description: t("metadata.description"),
+      };
+    }
+    case "projects.detail.octopus.metadata": {
+      const t = await getTranslations({
+        locale,
+        namespace: "projects.detail.octopus",
+      });
+      return {
+        title: t("metadata.title"),
+        description: t("metadata.description"),
+      };
+    }
+    case "projects.detail.fecha11.metadata": {
+      const t = await getTranslations({
+        locale,
+        namespace: "projects.detail.fecha11",
       });
       return {
         title: t("metadata.title"),

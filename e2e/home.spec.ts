@@ -47,10 +47,10 @@ const pages: HomePage[] = [
 ];
 
 const repositories = [
-  "https://github.com/brunolucildo/football-stat-analytics-cli",
-  "https://github.com/brunolucildo/reelix",
+  "https://github.com/brunolucildo/octopus",
   "https://github.com/brunolucildo/rondo",
-  "https://github.com/brunolucildo/fintalab",
+  "https://github.com/brunolucildo/fecha11",
+  "https://github.com/brunolucildo/reelix",
 ];
 
 test("a raiz redireciona para o idioma padrão", async ({ page }) => {
@@ -260,12 +260,21 @@ for (const home of pages) {
 
       const projects = page.locator("#featured-projects li");
       await expect(projects).toHaveCount(4);
-      await expect(projects.nth(0)).toContainText(home.projectStatus);
-      await expect(projects.nth(1)).toContainText(home.projectStatus);
-      await expect(projects.nth(2)).toContainText("Rondo");
-      await expect(projects.nth(2)).toContainText(home.concludedStatus);
-      await expect(projects.nth(3)).toContainText("FintaLab");
-      await expect(projects.nth(3)).toContainText(home.conceptualStatus);
+      await expect(projects.nth(0)).toContainText("Octopus");
+      await expect(projects.nth(0)).toContainText(home.concludedStatus);
+      await expect(projects.nth(1)).toContainText("Rondo");
+      await expect(projects.nth(1)).toContainText(home.concludedStatus);
+      await expect(projects.nth(2)).toContainText("Fecha11");
+      await expect(projects.nth(2)).toContainText(home.projectStatus);
+      await expect(projects.nth(3)).toContainText("Reelix");
+      await expect(projects.nth(3)).toContainText(home.concludedStatus);
+      // Football Stat Analytics e FintaLab (conceito) saíram dos destaques.
+      await expect(page.locator("#featured-projects")).not.toContainText(
+        "FintaLab",
+      );
+      await expect(page.locator("#featured-projects")).not.toContainText(
+        "Football Stat Analytics",
+      );
 
       const links = page
         .locator("#featured-projects")

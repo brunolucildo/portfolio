@@ -5,12 +5,12 @@ logotipos, desenhados pelos seus autores; aqui servem só para identificar a
 tecnologia ao lado do nome. Os logotipos são marcas dos respectivos donos, e a
 página não afirma aprovação nem parceria.
 
-Os arquivos não foram editados. Obtidos em 2026-11-08.
+Os arquivos não foram editados. Obtidos em 2026-11-08 e, os últimos dez da tabela, em 2026-12-18.
 
 ## devicon 2.18.0 (MIT)
 
 Origem: https://github.com/devicons/devicon, pacote `devicon@2.18.0` (variante
-`plain`, exceto `reactnative`, que só existe na variante `original`).
+`plain`, exceto `reactnative`, `react`, `nestjs`, `tailwindcss` e `threejs`, que só existem na variante `original`).
 Licença: `LICENSE-devicon.txt`, neste diretório.
 
 | Arquivo | Tecnologia |
@@ -29,6 +29,16 @@ Licença: `LICENSE-devicon.txt`, neste diretório.
 | `sqlite.svg` | SQLite |
 | `supabase.svg` | Supabase Auth |
 | `reactnative.svg` | React Native |
+| `react.svg` | React |
+| `nextjs.svg` | Next.js |
+| `nestjs.svg` | NestJS |
+| `tailwindcss.svg` | Tailwind CSS |
+| `threejs.svg` | Three.js |
+| `docker.svg` | Docker |
+| `githubactions.svg` | GitHub Actions |
+| `playwright.svg` | Playwright |
+| `grafana.svg` | Grafana |
+| `opentelemetry.svg` | OpenTelemetry |
 
 ## Simple Icons 16.36.0 (CC0 1.0)
 

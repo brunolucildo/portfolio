@@ -180,7 +180,7 @@ test.describe("arquivos de imagem", () => {
     const files = imageFiles().sort();
     const referenced = referencedImages().sort();
 
-    expect(files.length).toBe(48);
+    expect(files.length).toBe(71);
     expect(
       files.filter((file) => !referenced.includes(file)),
       "arquivos sem uso",
@@ -203,7 +203,7 @@ test.describe("arquivos de imagem", () => {
         !file.endsWith(".gif") &&
         !file.includes("-demo-poster"),
     );
-    expect(screens.length).toBe(22);
+    expect(screens.length).toBe(35);
     for (const file of screens) {
       expect(statSync(publicPath(file)).size, file).toBeLessThan(
         maxBytes.screen,
@@ -220,7 +220,7 @@ test.describe("arquivos de imagem", () => {
     }
 
     const icons = imageFiles().filter((file) => file.endsWith(".svg"));
-    expect(icons.length).toBe(17);
+    expect(icons.length).toBe(27);
     for (const file of icons) {
       expect(statSync(publicPath(file)).size, file).toBeLessThan(maxBytes.svg);
     }
@@ -331,18 +331,21 @@ test.describe("arquivos de imagem", () => {
     }
   });
 
-  test("CREDITS.md registra os sete grupos, com origem, direitos e data", () => {
+  test("CREDITS.md registra os dez grupos, com origem, direitos e data", () => {
     const credits = readFileSync(path.join(imagesDir, "CREDITS.md"), "utf8");
     const rows = credits
       .split("\n")
       .filter((line) => line.startsWith("|") && !line.startsWith("|---"))
       .slice(1); // cabeçalho da tabela
 
-    expect(rows).toHaveLength(7);
+    expect(rows).toHaveLength(10);
     for (const [index, marker] of [
       "hero/bruno-lucildo-portrait.png",
       "reelix",
       "rondo",
+      "ai-lab/doodle-mind",
+      "octopus",
+      "fecha11",
       "fintalab",
       "technologies",
       "icon.tsx",
@@ -377,18 +380,22 @@ const imagePages: Record<Locale, { path: string; images: number }[]> = {
   en: [
     { path: "/en", images: 1 },
     { path: "/en/about", images: 0 },
-    { path: "/en/projects", images: 9 },
+    { path: "/en/projects", images: 15 },
     { path: "/en/projects/reelix", images: 11 },
     { path: "/en/projects/rondo", images: 6 },
+    { path: "/en/projects/octopus", images: 6 },
+    { path: "/en/projects/fecha11", images: 7 },
     { path: "/en/projects/football-stat-analytics", images: 0 },
     { path: "/en/technologies", images: 0 },
   ],
   "pt-BR": [
     { path: "/pt-BR", images: 1 },
     { path: "/pt-BR/sobre", images: 0 },
-    { path: "/pt-BR/projetos", images: 9 },
+    { path: "/pt-BR/projetos", images: 15 },
     { path: "/pt-BR/projetos/reelix", images: 11 },
     { path: "/pt-BR/projetos/rondo", images: 6 },
+    { path: "/pt-BR/projetos/octopus", images: 6 },
+    { path: "/pt-BR/projetos/fecha11", images: 7 },
   ],
 };
 
