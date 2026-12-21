@@ -437,6 +437,15 @@
     "intro": "The languages, frameworks, data stores and practices I work with, by category, with where each one was used.",
     "note": "\"Experience\" refers to my professional work. The other names are personal, academic and conceptual projects.",
     "experience": "Experience",
+    "search": {
+      "label": "Search technologies",
+      "placeholder": "Search a technology, e.g. PostgreSQL",
+      "clear": "Clear search",
+      "suggestions": "Suggestions",
+      "showing": "Showing",
+      "of": "of",
+      "empty": "No technology found for this search."
+    },
     "categories": {
       "languages": "Languages",
       "backend": "Backend",

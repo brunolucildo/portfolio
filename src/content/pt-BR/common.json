@@ -437,6 +437,15 @@
     "intro": "As linguagens, os frameworks, os bancos de dados e as práticas com que trabalho, por categoria e com onde cada um foi usado.",
     "note": "\"Experiência\" se refere ao meu trabalho profissional. Os demais nomes são projetos pessoais, acadêmicos e conceituais.",
     "experience": "Experiência",
+    "search": {
+      "label": "Buscar tecnologias",
+      "placeholder": "Busque uma tecnologia, ex.: PostgreSQL",
+      "clear": "Limpar busca",
+      "suggestions": "Sugestões",
+      "showing": "Exibindo",
+      "of": "de",
+      "empty": "Nenhuma tecnologia encontrada para esta busca."
+    },
     "categories": {
       "languages": "Linguagens",
       "backend": "Backend",

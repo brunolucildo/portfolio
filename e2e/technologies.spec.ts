@@ -914,3 +914,39 @@ test.describe("Technologies (consistência com Experience e Projects)", () => {
     }
   });
 });
+
+test.describe("Technologies (busca com autocomplete)", () => {
+  test("sugere, filtra a lista e limpa a busca", async ({ page }) => {
+    await page.goto("/en/technologies");
+    const search = page.getByRole("combobox", { name: "Search technologies" });
+    const items = page.locator("#technologies-list li:visible");
+    const total = await items.count();
+
+    await search.fill("postg");
+    await expect(page.getByRole("option")).toHaveText([
+      "PostgreSQL",
+      "PostGIS",
+    ]);
+    await search.press("ArrowDown");
+    await search.press("Enter");
+    await expect(search).toHaveValue("PostgreSQL");
+    await expect(items).toHaveCount(1);
+    await expect(
+      page.locator("#technologies-list > section:visible"),
+    ).toHaveCount(1);
+
+    await search.fill("nodejs");
+    await expect(items).toHaveText([/Node\.js/]);
+
+    await search.fill("reelix");
+    await expect(page.getByRole("option")).toHaveText(["Reelix"]);
+    await expect(items.filter({ hasText: "React Native" })).toHaveCount(1);
+    await expect(items.filter({ hasText: "RabbitMQ" })).toHaveCount(0);
+
+    await search.fill("zzzz");
+    await expect(page.getByRole("status")).toContainText("No technology found");
+
+    await page.getByRole("button", { name: "Clear search" }).click();
+    await expect(items).toHaveCount(total);
+  });
+});
