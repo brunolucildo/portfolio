@@ -54,7 +54,11 @@ export async function TechnologyCategorySection({
           ];
 
           return (
-            <li key={technology.name} className="flex items-start gap-3">
+            <li
+              key={technology.name}
+              data-technology={technology.name}
+              className="flex items-start gap-3"
+            >
               {technology.icon ? (
                 <span className="mt-0.5">
                   <TechnologyIcon icon={technology.icon} />
